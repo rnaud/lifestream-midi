@@ -12,16 +12,30 @@ test('original hosted demo has playable instrument parts', () => {
   assert.ok(song.notes.length > 200);
 });
 
-test('Pages build contains only app assets and original demo, with subpath-safe URLs', async () => {
+test('Pages build includes playable soundtrack variants and demo with subpath-safe URLs', async () => {
   execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: new URL('..', import.meta.url) });
   const dist = new URL('../dist/', import.meta.url);
   assert.deepEqual((await readdir(dist)).sort(), ['.nojekyll', 'index.html', 'library', 'src']);
-  assert.deepEqual((await readdir(new URL('library/', dist))).sort(), ['first-light.mid', 'index.json']);
   const html = await readFile(new URL('index.html', dist), 'utf8');
   assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/);
   const app = await readFile(new URL('src/app.js', dist), 'utf8');
   assert.doesNotMatch(app, /(?:fetch|Worker)\('\//);
   const library = JSON.parse(await readFile(new URL('library/index.json', dist)));
+  assert.equal(library.length, 385); // 384 playable soundtrack files plus the original demo.
+  assert.equal(library.filter(item => item.variant === 'GM').length, 94);
+  assert.deepEqual([...new Set(library.map(item => item.variant))].sort(), ['AWE', 'Demo', 'GM', 'XG', 'YGM']);
+  assert.ok(!library.some(item => item.original === 'YGM - Bonus - Ygm079.mid'));
+  const files = await readdir(new URL('library/', dist));
+  assert.equal(files.length, library.length + 1);
   const base = new URL('https://example.github.io/lifestream-midi/');
-  assert.equal(new URL(library[0].file, base).pathname, '/lifestream-midi/library/first-light.mid');
+  for (const item of library) {
+    assert.ok(new URL(item.file, base).pathname.startsWith('/lifestream-midi/library/'));
+    const data = await readFile(new URL(item.file, dist));
+    assert.ok(parseMidi(data).notes.length > 0);
+    if (item.variant !== 'Demo') {
+      const original = await readFile(new URL('../public/' + item.file, import.meta.url));
+      assert.deepEqual(data, original);
+    }
+  }
+  assert.ok(library.some(item => item.variant === 'Demo' && item.file === 'library/first-light.mid'));
 });

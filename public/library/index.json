@@ -1,0 +1,3467 @@
+[
+  {
+    "id": "000.mid",
+    "file": "/library/000.mid",
+    "variant": "AWE",
+    "title": "Prelude",
+    "disc": 1,
+    "number": 1,
+    "original": "AWE - 1-01 Prelude.mid"
+  },
+  {
+    "id": "001.mid",
+    "file": "/library/001.mid",
+    "variant": "AWE",
+    "title": "Opening ~ Bombing Mission",
+    "disc": 1,
+    "number": 2,
+    "original": "AWE - 1-02 Opening ~ Bombing Mission.mid"
+  },
+  {
+    "id": "002.mid",
+    "file": "/library/002.mid",
+    "variant": "AWE",
+    "title": "Makou Reactor",
+    "disc": 1,
+    "number": 3,
+    "original": "AWE - 1-03 Makou Reactor.mid"
+  },
+  {
+    "id": "003.mid",
+    "file": "/library/003.mid",
+    "variant": "AWE",
+    "title": "Anxious Heart",
+    "disc": 1,
+    "number": 4,
+    "original": "AWE - 1-04 Anxious Heart.mid"
+  },
+  {
+    "id": "004.mid",
+    "file": "/library/004.mid",
+    "variant": "AWE",
+    "title": "Tifa's Theme",
+    "disc": 1,
+    "number": 5,
+    "original": "AWE - 1-05 Tifa's Theme.mid"
+  },
+  {
+    "id": "005.mid",
+    "file": "/library/005.mid",
+    "variant": "AWE",
+    "title": "Barett's Theme",
+    "disc": 1,
+    "number": 6,
+    "original": "AWE - 1-06 Barett's Theme.mid"
+  },
+  {
+    "id": "006.mid",
+    "file": "/library/006.mid",
+    "variant": "AWE",
+    "title": "Hurry!",
+    "disc": 1,
+    "number": 7,
+    "original": "AWE - 1-07 Hurry!.mid"
+  },
+  {
+    "id": "007.mid",
+    "file": "/library/007.mid",
+    "variant": "AWE",
+    "title": "Lurking in the Darkness",
+    "disc": 1,
+    "number": 8,
+    "original": "AWE - 1-08 Lurking in the Darkness.mid"
+  },
+  {
+    "id": "008.mid",
+    "file": "/library/008.mid",
+    "variant": "AWE",
+    "title": "ShinRa Company",
+    "disc": 1,
+    "number": 9,
+    "original": "AWE - 1-09 ShinRa Company.mid"
+  },
+  {
+    "id": "009.mid",
+    "file": "/library/009.mid",
+    "variant": "AWE",
+    "title": "Fighting",
+    "disc": 1,
+    "number": 10,
+    "original": "AWE - 1-10 Fighting.mid"
+  },
+  {
+    "id": "010.mid",
+    "file": "/library/010.mid",
+    "variant": "AWE",
+    "title": "Fanfare",
+    "disc": 1,
+    "number": 11,
+    "original": "AWE - 1-11 Fanfare.mid"
+  },
+  {
+    "id": "011.mid",
+    "file": "/library/011.mid",
+    "variant": "AWE",
+    "title": "Flowers Blooming in the Chruch",
+    "disc": 1,
+    "number": 12,
+    "original": "AWE - 1-12 Flowers Blooming in the Chruch.mid"
+  },
+  {
+    "id": "012.mid",
+    "file": "/library/012.mid",
+    "variant": "AWE",
+    "title": "Turk's Theme",
+    "disc": 1,
+    "number": 13,
+    "original": "AWE - 1-13 Turk's Theme.mid"
+  },
+  {
+    "id": "013.mid",
+    "file": "/library/013.mid",
+    "variant": "AWE",
+    "title": "Underneath the Rotting Pizza",
+    "disc": 1,
+    "number": 14,
+    "original": "AWE - 1-14 Underneath the Rotting Pizza.mid"
+  },
+  {
+    "id": "014.mid",
+    "file": "/library/014.mid",
+    "variant": "AWE",
+    "title": "Opressed People",
+    "disc": 1,
+    "number": 15,
+    "original": "AWE - 1-15 Opressed People.mid"
+  },
+  {
+    "id": "015.mid",
+    "file": "/library/015.mid",
+    "variant": "AWE",
+    "title": "Honeybee Manor",
+    "disc": 1,
+    "number": 16,
+    "original": "AWE - 1-16 Honeybee Manor.mid"
+  },
+  {
+    "id": "016.mid",
+    "file": "/library/016.mid",
+    "variant": "AWE",
+    "title": "Who Are You",
+    "disc": 1,
+    "number": 17,
+    "original": "AWE - 1-17 Who Are You.mid"
+  },
+  {
+    "id": "017.mid",
+    "file": "/library/017.mid",
+    "variant": "AWE",
+    "title": "Don of the Slums",
+    "disc": 1,
+    "number": 18,
+    "original": "AWE - 1-18 Don of the Slums.mid"
+  },
+  {
+    "id": "018.mid",
+    "file": "/library/018.mid",
+    "variant": "AWE",
+    "title": "Infiltrating ShinRa Tower",
+    "disc": 1,
+    "number": 19,
+    "original": "AWE - 1-19 Infiltrating ShinRa Tower.mid"
+  },
+  {
+    "id": "019.mid",
+    "file": "/library/019.mid",
+    "variant": "AWE",
+    "title": "Still More Fighitng",
+    "disc": 1,
+    "number": 20,
+    "original": "AWE - 1-20 Still More Fighitng.mid"
+  },
+  {
+    "id": "020.mid",
+    "file": "/library/020.mid",
+    "variant": "AWE",
+    "title": "Red XIII's Theme",
+    "disc": 1,
+    "number": 21,
+    "original": "AWE - 1-21 Red XIII's Theme.mid"
+  },
+  {
+    "id": "021.mid",
+    "file": "/library/021.mid",
+    "variant": "AWE",
+    "title": "Crazy Motorcycle",
+    "disc": 1,
+    "number": 22,
+    "original": "AWE - 1-22 Crazy Motorcycle.mid"
+  },
+  {
+    "id": "022.mid",
+    "file": "/library/022.mid",
+    "variant": "AWE",
+    "title": "Holding My Thoughts in My Heart",
+    "disc": 1,
+    "number": 23,
+    "original": "AWE - 1-23 Holding My Thoughts in My Heart.mid"
+  },
+  {
+    "id": "023.mid",
+    "file": "/library/023.mid",
+    "variant": "AWE",
+    "title": "FFVII Main Theme",
+    "disc": 2,
+    "number": 1,
+    "original": "AWE - 2-01 FFVII Main Theme.mid"
+  },
+  {
+    "id": "024.mid",
+    "file": "/library/024.mid",
+    "variant": "AWE",
+    "title": "Ahead on Our Was",
+    "disc": 2,
+    "number": 2,
+    "original": "AWE - 2-02 Ahead on Our Was.mid"
+  },
+  {
+    "id": "025.mid",
+    "file": "/library/025.mid",
+    "variant": "AWE",
+    "title": "Good Night, Until Tommorow",
+    "disc": 2,
+    "number": 3,
+    "original": "AWE - 2-03 Good Night, Until Tommorow.mid"
+  },
+  {
+    "id": "026.mid",
+    "file": "/library/026.mid",
+    "variant": "AWE",
+    "title": "On That Day, 5 Years Ago",
+    "disc": 2,
+    "number": 4,
+    "original": "AWE - 2-04 On That Day, 5 Years Ago.mid"
+  },
+  {
+    "id": "027.mid",
+    "file": "/library/027.mid",
+    "variant": "AWE",
+    "title": "Farm Boy",
+    "disc": 2,
+    "number": 5,
+    "original": "AWE - 2-05 Farm Boy.mid"
+  },
+  {
+    "id": "028.mid",
+    "file": "/library/028.mid",
+    "variant": "AWE",
+    "title": "Waltz de Chocobo",
+    "disc": 2,
+    "number": 6,
+    "original": "AWE - 2-06 Waltz de Chocobo.mid"
+  },
+  {
+    "id": "029.mid",
+    "file": "/library/029.mid",
+    "variant": "AWE",
+    "title": "Electric de Chocobo",
+    "disc": 2,
+    "number": 7,
+    "original": "AWE - 2-07 Electric de Chocobo.mid"
+  },
+  {
+    "id": "030.mid",
+    "file": "/library/030.mid",
+    "variant": "AWE",
+    "title": "Cinco de Chocobo",
+    "disc": 2,
+    "number": 8,
+    "original": "AWE - 2-08 Cinco de Chocobo.mid"
+  },
+  {
+    "id": "031.mid",
+    "file": "/library/031.mid",
+    "variant": "AWE",
+    "title": "Chasing the Black-Caped Man",
+    "disc": 2,
+    "number": 9,
+    "original": "AWE - 2-09 Chasing the Black-Caped Man.mid"
+  },
+  {
+    "id": "032.mid",
+    "file": "/library/032.mid",
+    "variant": "AWE",
+    "title": "Fortress of the Condor",
+    "disc": 2,
+    "number": 10,
+    "original": "AWE - 2-10 Fortress of the Condor.mid"
+  },
+  {
+    "id": "033.mid",
+    "file": "/library/033.mid",
+    "variant": "AWE",
+    "title": "Rufus's Welcoming Ceremony",
+    "disc": 2,
+    "number": 11,
+    "original": "AWE - 2-11 Rufus's Welcoming Ceremony.mid"
+  },
+  {
+    "id": "034.mid",
+    "file": "/library/034.mid",
+    "variant": "AWE",
+    "title": "It's Difficult to Stand on Both Feet, Isn't It",
+    "disc": 2,
+    "number": 12,
+    "original": "AWE - 2-12 It's Difficult to Stand on Both Feet, Isn't It.mid"
+  },
+  {
+    "id": "035.mid",
+    "file": "/library/035.mid",
+    "variant": "AWE",
+    "title": "Trail of Blood",
+    "disc": 2,
+    "number": 13,
+    "original": "AWE - 2-13 Trail of Blood.mid"
+  },
+  {
+    "id": "036.mid",
+    "file": "/library/036.mid",
+    "variant": "AWE",
+    "title": "J-E-N-O-V-A",
+    "disc": 2,
+    "number": 14,
+    "original": "AWE - 2-14 J-E-N-O-V-A.mid"
+  },
+  {
+    "id": "037.mid",
+    "file": "/library/037.mid",
+    "variant": "AWE",
+    "title": "Continue",
+    "disc": 2,
+    "number": 15,
+    "original": "AWE - 2-15 Continue.mid"
+  },
+  {
+    "id": "038.mid",
+    "file": "/library/038.mid",
+    "variant": "AWE",
+    "title": "Costa Del Sol",
+    "disc": 2,
+    "number": 16,
+    "original": "AWE - 2-16 Costa Del Sol.mid"
+  },
+  {
+    "id": "039.mid",
+    "file": "/library/039.mid",
+    "variant": "AWE",
+    "title": "Mark of the Traitor",
+    "disc": 2,
+    "number": 17,
+    "original": "AWE - 2-17 Mark of the Traitor.mid"
+  },
+  {
+    "id": "040.mid",
+    "file": "/library/040.mid",
+    "variant": "AWE",
+    "title": "Mining Town",
+    "disc": 2,
+    "number": 18,
+    "original": "AWE - 2-18 Mining Town.mid"
+  },
+  {
+    "id": "041.mid",
+    "file": "/library/041.mid",
+    "variant": "AWE",
+    "title": "Gold Saucer",
+    "disc": 2,
+    "number": 19,
+    "original": "AWE - 2-19 Gold Saucer.mid"
+  },
+  {
+    "id": "042.mid",
+    "file": "/library/042.mid",
+    "variant": "AWE",
+    "title": "Cait Sith's Theme",
+    "disc": 2,
+    "number": 20,
+    "original": "AWE - 2-20 Cait Sith's Theme.mid"
+  },
+  {
+    "id": "043.mid",
+    "file": "/library/043.mid",
+    "variant": "AWE",
+    "title": "Sandy Badlands",
+    "disc": 2,
+    "number": 21,
+    "original": "AWE - 2-21 Sandy Badlands .mid"
+  },
+  {
+    "id": "044.mid",
+    "file": "/library/044.mid",
+    "variant": "AWE",
+    "title": "Cosmo Canyon",
+    "disc": 3,
+    "number": 1,
+    "original": "AWE - 3-01 Cosmo Canyon.mid"
+  },
+  {
+    "id": "045.mid",
+    "file": "/library/045.mid",
+    "variant": "AWE",
+    "title": "Life Stream",
+    "disc": 3,
+    "number": 2,
+    "original": "AWE - 3-02 Life Stream.mid"
+  },
+  {
+    "id": "046.mid",
+    "file": "/library/046.mid",
+    "variant": "AWE",
+    "title": "Great Warrior",
+    "disc": 3,
+    "number": 3,
+    "original": "AWE - 3-03 Great Warrior.mid"
+  },
+  {
+    "id": "047.mid",
+    "file": "/library/047.mid",
+    "variant": "AWE",
+    "title": "Descendant of Shinobi",
+    "disc": 3,
+    "number": 4,
+    "original": "AWE - 3-04 Descendant of Shinobi.mid"
+  },
+  {
+    "id": "048.mid",
+    "file": "/library/048.mid",
+    "variant": "AWE",
+    "title": "Those Chosen by the Planet",
+    "disc": 3,
+    "number": 5,
+    "original": "AWE - 3-05 Those Chosen by the Planet.mid"
+  },
+  {
+    "id": "049.mid",
+    "file": "/library/049.mid",
+    "variant": "AWE",
+    "title": "The Nightmare's Beginning",
+    "disc": 3,
+    "number": 6,
+    "original": "AWE - 3-06 The Nightmare's Beginning.mid"
+  },
+  {
+    "id": "050.mid",
+    "file": "/library/050.mid",
+    "variant": "AWE",
+    "title": "Cid's Theme",
+    "disc": 3,
+    "number": 7,
+    "original": "AWE - 3-07 Cid's Theme.mid"
+  },
+  {
+    "id": "051.mid",
+    "file": "/library/051.mid",
+    "variant": "AWE",
+    "title": "Steal the Tiny Bronco!",
+    "disc": 3,
+    "number": 8,
+    "original": "AWE - 3-08 Steal the Tiny Bronco!.mid"
+  },
+  {
+    "id": "052.mid",
+    "file": "/library/052.mid",
+    "variant": "AWE",
+    "title": "Wutai",
+    "disc": 3,
+    "number": 9,
+    "original": "AWE - 3-09 Wutai.mid"
+  },
+  {
+    "id": "053.mid",
+    "file": "/library/053.mid",
+    "variant": "AWE",
+    "title": "Stolen Materia",
+    "disc": 3,
+    "number": 10,
+    "original": "AWE - 3-10 Stolen Materia.mid"
+  },
+  {
+    "id": "054.mid",
+    "file": "/library/054.mid",
+    "variant": "AWE",
+    "title": "Racing Chocobos-Place Your Bets",
+    "disc": 3,
+    "number": 11,
+    "original": "AWE - 3-11 Racing Chocobos-Place Your Bets.mid"
+  },
+  {
+    "id": "055.mid",
+    "file": "/library/055.mid",
+    "variant": "AWE",
+    "title": "Fiddle de Chocobo",
+    "disc": 3,
+    "number": 12,
+    "original": "AWE - 3-12 Fiddle de Chocobo.mid"
+  },
+  {
+    "id": "056.mid",
+    "file": "/library/056.mid",
+    "variant": "AWE",
+    "title": "A Great Success",
+    "disc": 3,
+    "number": 13,
+    "original": "AWE - 3-13 A Great Success.mid"
+  },
+  {
+    "id": "057.mid",
+    "file": "/library/057.mid",
+    "variant": "AWE",
+    "title": "Tango of Tears",
+    "disc": 3,
+    "number": 14,
+    "original": "AWE - 3-14 Tango of Tears.mid"
+  },
+  {
+    "id": "058.mid",
+    "file": "/library/058.mid",
+    "variant": "AWE",
+    "title": "Debut",
+    "disc": 3,
+    "number": 15,
+    "original": "AWE - 3-15 Debut.mid"
+  },
+  {
+    "id": "059.mid",
+    "file": "/library/059.mid",
+    "variant": "AWE",
+    "title": "Interupted by Fireworks",
+    "disc": 3,
+    "number": 16,
+    "original": "AWE - 3-16 Interupted by Fireworks.mid"
+  },
+  {
+    "id": "060.mid",
+    "file": "/library/060.mid",
+    "variant": "AWE",
+    "title": "Forested Temple",
+    "disc": 3,
+    "number": 17,
+    "original": "AWE - 3-17 Forested Temple.mid"
+  },
+  {
+    "id": "061.mid",
+    "file": "/library/061.mid",
+    "variant": "AWE",
+    "title": "You Can Hear the Cry of the Planet",
+    "disc": 3,
+    "number": 18,
+    "original": "AWE - 3-18 You Can Hear the Cry of the Planet.mid"
+  },
+  {
+    "id": "062.mid",
+    "file": "/library/062.mid",
+    "variant": "AWE",
+    "title": "Aerith's Theme",
+    "disc": 3,
+    "number": 19,
+    "original": "AWE - 3-19 Aerith's Theme.mid"
+  },
+  {
+    "id": "063.mid",
+    "file": "/library/063.mid",
+    "variant": "AWE",
+    "title": "Buried in the Snow",
+    "disc": 3,
+    "number": 20,
+    "original": "AWE - 3-20 Buried in the Snow.mid"
+  },
+  {
+    "id": "064.mid",
+    "file": "/library/064.mid",
+    "variant": "AWE",
+    "title": "The Great Northern Cave",
+    "disc": 3,
+    "number": 21,
+    "original": "AWE - 3-21 The Great Northern Cave.mid"
+  },
+  {
+    "id": "065.mid",
+    "file": "/library/065.mid",
+    "variant": "AWE",
+    "title": "Reunion",
+    "disc": 3,
+    "number": 22,
+    "original": "AWE - 3-22 Reunion.mid"
+  },
+  {
+    "id": "066.mid",
+    "file": "/library/066.mid",
+    "variant": "AWE",
+    "title": "Who Am I",
+    "disc": 3,
+    "number": 23,
+    "original": "AWE - 3-23 Who Am I.mid"
+  },
+  {
+    "id": "067.mid",
+    "file": "/library/067.mid",
+    "variant": "AWE",
+    "title": "ShinRa Army Wages a Full Scale Attack",
+    "disc": 4,
+    "number": 1,
+    "original": "AWE - 4-01 ShinRa Army Wages a Full Scale Attack.mid"
+  },
+  {
+    "id": "068.mid",
+    "file": "/library/068.mid",
+    "variant": "AWE",
+    "title": "Weapon Raid",
+    "disc": 4,
+    "number": 2,
+    "original": "AWE - 4-02 Weapon Raid.mid"
+  },
+  {
+    "id": "069.mid",
+    "file": "/library/069.mid",
+    "variant": "AWE",
+    "title": "Highwind Takes to the Skies",
+    "disc": 4,
+    "number": 3,
+    "original": "AWE - 4-03 Highwind Takes to the Skies.mid"
+  },
+  {
+    "id": "070.mid",
+    "file": "/library/070.mid",
+    "variant": "AWE",
+    "title": "A Secret, Sleeping in the Deep Sea",
+    "disc": 4,
+    "number": 4,
+    "original": "AWE - 4-04 A Secret, Sleeping in the Deep Sea.mid"
+  },
+  {
+    "id": "071.mid",
+    "file": "/library/071.mid",
+    "variant": "AWE",
+    "title": "Parochial Town",
+    "disc": 4,
+    "number": 5,
+    "original": "AWE - 4-05 Parochial Town.mid"
+  },
+  {
+    "id": "072.mid",
+    "file": "/library/072.mid",
+    "variant": "AWE",
+    "title": "Off the Edge of Dispair",
+    "disc": 4,
+    "number": 6,
+    "original": "AWE - 4-06 Off the Edge of Dispair.mid"
+  },
+  {
+    "id": "073.mid",
+    "file": "/library/073.mid",
+    "variant": "AWE",
+    "title": "On the Other Side of the Mountain",
+    "disc": 4,
+    "number": 7,
+    "original": "AWE - 4-07 On the Other Side of the Mountain.mid"
+  },
+  {
+    "id": "074.mid",
+    "file": "/library/074.mid",
+    "variant": "AWE",
+    "title": "Hurry Faster!",
+    "disc": 4,
+    "number": 8,
+    "original": "AWE - 4-08 Hurry Faster!.mid"
+  },
+  {
+    "id": "075.mid",
+    "file": "/library/075.mid",
+    "variant": "AWE",
+    "title": "Sending a Dream Into the Universe",
+    "disc": 4,
+    "number": 9,
+    "original": "AWE - 4-09 Sending a Dream Into the Universe.mid"
+  },
+  {
+    "id": "076.mid",
+    "file": "/library/076.mid",
+    "variant": "AWE",
+    "title": "The Countdown Begins",
+    "disc": 4,
+    "number": 10,
+    "original": "AWE - 4-10 The Countdown Begins.mid"
+  },
+  {
+    "id": "077.mid",
+    "file": "/library/077.mid",
+    "variant": "AWE",
+    "title": "If You Open Your Heart...",
+    "disc": 4,
+    "number": 11,
+    "original": "AWE - 4-11 If You Open Your Heart....mid"
+  },
+  {
+    "id": "078.mid",
+    "file": "/library/078.mid",
+    "variant": "AWE",
+    "title": "The Makou Cannon is Fired ~ ShinRa Explodes",
+    "disc": 4,
+    "number": 12,
+    "original": "AWE - 4-12 The Makou Cannon is Fired ~ ShinRa Explodes.mid"
+  },
+  {
+    "id": "079.mid",
+    "file": "/library/079.mid",
+    "variant": "AWE",
+    "title": "Judgement Day",
+    "disc": 4,
+    "number": 13,
+    "original": "AWE - 4-13 Judgement Day.mid"
+  },
+  {
+    "id": "080.mid",
+    "file": "/library/080.mid",
+    "variant": "AWE",
+    "title": "Jenova Absolute",
+    "disc": 4,
+    "number": 14,
+    "original": "AWE - 4-14 Jenova Absolute.mid"
+  },
+  {
+    "id": "081.mid",
+    "file": "/library/081.mid",
+    "variant": "AWE",
+    "title": "The Birth of God",
+    "disc": 4,
+    "number": 15,
+    "original": "AWE - 4-15 The Birth of God.mid"
+  },
+  {
+    "id": "082.mid",
+    "file": "/library/082.mid",
+    "variant": "AWE",
+    "title": "One Winged Angel (No Chorus)",
+    "disc": 4,
+    "number": 16,
+    "original": "AWE - 4-16 One Winged Angel (No Chorus).mid"
+  },
+  {
+    "id": "083.mid",
+    "file": "/library/083.mid",
+    "variant": "AWE",
+    "title": "One Winged Angel",
+    "disc": 4,
+    "number": 16,
+    "original": "AWE - 4-16 One Winged Angel.mid"
+  },
+  {
+    "id": "084.mid",
+    "file": "/library/084.mid",
+    "variant": "AWE",
+    "title": "World Crisis",
+    "disc": 4,
+    "number": 17,
+    "original": "AWE - 4-17 World Crisis.mid"
+  },
+  {
+    "id": "085.mid",
+    "file": "/library/085.mid",
+    "variant": "AWE",
+    "title": "Staff Roll",
+    "disc": 4,
+    "number": 18,
+    "original": "AWE - 4-18 Staff Roll.mid"
+  },
+  {
+    "id": "086.mid",
+    "file": "/library/086.mid",
+    "variant": "AWE",
+    "title": "Bonus - Bombing Mission",
+    "disc": 0,
+    "number": 0,
+    "original": "AWE - Bonus - Bombing Mission.mid"
+  },
+  {
+    "id": "087.mid",
+    "file": "/library/087.mid",
+    "variant": "AWE",
+    "title": "Bonus - Comical",
+    "disc": 0,
+    "number": 0,
+    "original": "AWE - Bonus - Comical.mid"
+  },
+  {
+    "id": "088.mid",
+    "file": "/library/088.mid",
+    "variant": "AWE",
+    "title": "Bonus - FFVII Main Theme Second Half",
+    "disc": 0,
+    "number": 0,
+    "original": "AWE - Bonus - FFVII Main Theme Second Half.mid"
+  },
+  {
+    "id": "089.mid",
+    "file": "/library/089.mid",
+    "variant": "AWE",
+    "title": "Bonus - Heartbeat",
+    "disc": 0,
+    "number": 0,
+    "original": "AWE - Bonus - Heartbeat.mid"
+  },
+  {
+    "id": "090.mid",
+    "file": "/library/090.mid",
+    "variant": "AWE",
+    "title": "Bonus - Highwind Takes to the Skies Intro",
+    "disc": 0,
+    "number": 0,
+    "original": "AWE - Bonus - Highwind Takes to the Skies Intro.mid"
+  },
+  {
+    "id": "091.mid",
+    "file": "/library/091.mid",
+    "variant": "AWE",
+    "title": "Bonus - Short Fanfare",
+    "disc": 0,
+    "number": 0,
+    "original": "AWE - Bonus - Short Fanfare.mid"
+  },
+  {
+    "id": "092.mid",
+    "file": "/library/092.mid",
+    "variant": "AWE",
+    "title": "Bonus - Those Chosen by the Planet No Intro",
+    "disc": 0,
+    "number": 0,
+    "original": "AWE - Bonus - Those Chosen by the Planet No Intro.mid"
+  },
+  {
+    "id": "093.mid",
+    "file": "/library/093.mid",
+    "variant": "AWE",
+    "title": "Bonus - Unknown 1",
+    "disc": 0,
+    "number": 0,
+    "original": "AWE - Bonus - Unknown 1.mid"
+  },
+  {
+    "id": "094.mid",
+    "file": "/library/094.mid",
+    "variant": "AWE",
+    "title": "Bonus - Unknown 2",
+    "disc": 0,
+    "number": 0,
+    "original": "AWE - Bonus - Unknown 2.mid"
+  },
+  {
+    "id": "095.mid",
+    "file": "/library/095.mid",
+    "variant": "GM",
+    "title": "Prelude",
+    "disc": 1,
+    "number": 1,
+    "original": "GM - 1-01 Prelude.mid"
+  },
+  {
+    "id": "096.mid",
+    "file": "/library/096.mid",
+    "variant": "GM",
+    "title": "Opening ~ Bombing Mission",
+    "disc": 1,
+    "number": 2,
+    "original": "GM - 1-02 Opening ~ Bombing Mission.mid"
+  },
+  {
+    "id": "097.mid",
+    "file": "/library/097.mid",
+    "variant": "GM",
+    "title": "Makou Reactor",
+    "disc": 1,
+    "number": 3,
+    "original": "GM - 1-03 Makou Reactor.mid"
+  },
+  {
+    "id": "098.mid",
+    "file": "/library/098.mid",
+    "variant": "GM",
+    "title": "Anxious Heart",
+    "disc": 1,
+    "number": 4,
+    "original": "GM - 1-04 Anxious Heart .mid"
+  },
+  {
+    "id": "099.mid",
+    "file": "/library/099.mid",
+    "variant": "GM",
+    "title": "Tifa's Theme",
+    "disc": 1,
+    "number": 5,
+    "original": "GM - 1-05 Tifa's Theme.mid"
+  },
+  {
+    "id": "100.mid",
+    "file": "/library/100.mid",
+    "variant": "GM",
+    "title": "Barett's Theme",
+    "disc": 1,
+    "number": 6,
+    "original": "GM - 1-06 Barett's Theme.mid"
+  },
+  {
+    "id": "101.mid",
+    "file": "/library/101.mid",
+    "variant": "GM",
+    "title": "Hurry!",
+    "disc": 1,
+    "number": 7,
+    "original": "GM - 1-07 Hurry!.mid"
+  },
+  {
+    "id": "102.mid",
+    "file": "/library/102.mid",
+    "variant": "GM",
+    "title": "Lurking in the Darkness",
+    "disc": 1,
+    "number": 8,
+    "original": "GM - 1-08 Lurking in the Darkness.mid"
+  },
+  {
+    "id": "103.mid",
+    "file": "/library/103.mid",
+    "variant": "GM",
+    "title": "ShinRa Company",
+    "disc": 1,
+    "number": 9,
+    "original": "GM - 1-09 ShinRa Company.mid"
+  },
+  {
+    "id": "104.mid",
+    "file": "/library/104.mid",
+    "variant": "GM",
+    "title": "Fighitng",
+    "disc": 1,
+    "number": 10,
+    "original": "GM - 1-10 Fighitng.mid"
+  },
+  {
+    "id": "105.mid",
+    "file": "/library/105.mid",
+    "variant": "GM",
+    "title": "Fanfare",
+    "disc": 1,
+    "number": 11,
+    "original": "GM - 1-11 Fanfare.mid"
+  },
+  {
+    "id": "106.mid",
+    "file": "/library/106.mid",
+    "variant": "GM",
+    "title": "Flowers Blooming in the Church",
+    "disc": 1,
+    "number": 12,
+    "original": "GM - 1-12 Flowers Blooming in the Church.mid"
+  },
+  {
+    "id": "107.mid",
+    "file": "/library/107.mid",
+    "variant": "GM",
+    "title": "Turk's Theme",
+    "disc": 1,
+    "number": 13,
+    "original": "GM - 1-13 Turk's Theme.mid"
+  },
+  {
+    "id": "108.mid",
+    "file": "/library/108.mid",
+    "variant": "GM",
+    "title": "Underneath the Rotting Pizza",
+    "disc": 1,
+    "number": 14,
+    "original": "GM - 1-14 Underneath the Rotting Pizza.mid"
+  },
+  {
+    "id": "109.mid",
+    "file": "/library/109.mid",
+    "variant": "GM",
+    "title": "Opressed People",
+    "disc": 1,
+    "number": 15,
+    "original": "GM - 1-15 Opressed People.mid"
+  },
+  {
+    "id": "110.mid",
+    "file": "/library/110.mid",
+    "variant": "GM",
+    "title": "Honeybee Manor",
+    "disc": 1,
+    "number": 16,
+    "original": "GM - 1-16 Honeybee Manor.mid"
+  },
+  {
+    "id": "111.mid",
+    "file": "/library/111.mid",
+    "variant": "GM",
+    "title": "Who Are You",
+    "disc": 1,
+    "number": 17,
+    "original": "GM - 1-17 Who Are You.mid"
+  },
+  {
+    "id": "112.mid",
+    "file": "/library/112.mid",
+    "variant": "GM",
+    "title": "Don of the Slums",
+    "disc": 1,
+    "number": 18,
+    "original": "GM - 1-18 Don of the Slums.mid"
+  },
+  {
+    "id": "113.mid",
+    "file": "/library/113.mid",
+    "variant": "GM",
+    "title": "Infiltrating ShinRa Tower",
+    "disc": 1,
+    "number": 19,
+    "original": "GM - 1-19 Infiltrating ShinRa Tower.mid"
+  },
+  {
+    "id": "114.mid",
+    "file": "/library/114.mid",
+    "variant": "GM",
+    "title": "Still More Fighting",
+    "disc": 1,
+    "number": 20,
+    "original": "GM - 1-20 Still More Fighting.mid"
+  },
+  {
+    "id": "115.mid",
+    "file": "/library/115.mid",
+    "variant": "GM",
+    "title": "Red XIII's Theme",
+    "disc": 1,
+    "number": 21,
+    "original": "GM - 1-21 Red XIII's Theme.mid"
+  },
+  {
+    "id": "116.mid",
+    "file": "/library/116.mid",
+    "variant": "GM",
+    "title": "Crazy Motorcycle",
+    "disc": 1,
+    "number": 22,
+    "original": "GM - 1-22 Crazy Motorcycle.mid"
+  },
+  {
+    "id": "117.mid",
+    "file": "/library/117.mid",
+    "variant": "GM",
+    "title": "Holding My Thoughts in My Heart",
+    "disc": 1,
+    "number": 23,
+    "original": "GM - 1-23 Holding My Thoughts in My Heart.mid"
+  },
+  {
+    "id": "118.mid",
+    "file": "/library/118.mid",
+    "variant": "GM",
+    "title": "FFVII Main Theme",
+    "disc": 2,
+    "number": 1,
+    "original": "GM - 2-01 FFVII Main Theme.mid"
+  },
+  {
+    "id": "119.mid",
+    "file": "/library/119.mid",
+    "variant": "GM",
+    "title": "Ahead on Our Way",
+    "disc": 2,
+    "number": 2,
+    "original": "GM - 2-02 Ahead on Our Way.mid"
+  },
+  {
+    "id": "120.mid",
+    "file": "/library/120.mid",
+    "variant": "GM",
+    "title": "Good Night, Until Tommorow",
+    "disc": 2,
+    "number": 3,
+    "original": "GM - 2-03 Good Night, Until Tommorow.mid"
+  },
+  {
+    "id": "121.mid",
+    "file": "/library/121.mid",
+    "variant": "GM",
+    "title": "On That Day, 5 Years Ago",
+    "disc": 2,
+    "number": 4,
+    "original": "GM - 2-04 On That Day, 5 Years Ago.mid"
+  },
+  {
+    "id": "122.mid",
+    "file": "/library/122.mid",
+    "variant": "GM",
+    "title": "Farm Boy",
+    "disc": 2,
+    "number": 5,
+    "original": "GM - 2-05 Farm Boy.mid"
+  },
+  {
+    "id": "123.mid",
+    "file": "/library/123.mid",
+    "variant": "GM",
+    "title": "Waltz de Chocobo",
+    "disc": 2,
+    "number": 6,
+    "original": "GM - 2-06 Waltz de Chocobo.mid"
+  },
+  {
+    "id": "124.mid",
+    "file": "/library/124.mid",
+    "variant": "GM",
+    "title": "Electric de Chocobo",
+    "disc": 2,
+    "number": 7,
+    "original": "GM - 2-07 Electric de Chocobo.mid"
+  },
+  {
+    "id": "125.mid",
+    "file": "/library/125.mid",
+    "variant": "GM",
+    "title": "Cinco de Chocobo",
+    "disc": 2,
+    "number": 8,
+    "original": "GM - 2-08 Cinco de Chocobo.mid"
+  },
+  {
+    "id": "126.mid",
+    "file": "/library/126.mid",
+    "variant": "GM",
+    "title": "Chasing the Black-Caped Man",
+    "disc": 2,
+    "number": 9,
+    "original": "GM - 2-09 Chasing the Black-Caped Man.mid"
+  },
+  {
+    "id": "127.mid",
+    "file": "/library/127.mid",
+    "variant": "GM",
+    "title": "Fortress of the Condor",
+    "disc": 2,
+    "number": 10,
+    "original": "GM - 2-10 Fortress of the Condor.mid"
+  },
+  {
+    "id": "128.mid",
+    "file": "/library/128.mid",
+    "variant": "GM",
+    "title": "Rufus's Welcoming Ceremony",
+    "disc": 2,
+    "number": 11,
+    "original": "GM - 2-11 Rufus's Welcoming Ceremony.mid"
+  },
+  {
+    "id": "129.mid",
+    "file": "/library/129.mid",
+    "variant": "GM",
+    "title": "It's Difficult to Stand on Both Feet, Isn't It",
+    "disc": 2,
+    "number": 12,
+    "original": "GM - 2-12 It's Difficult to Stand on Both Feet, Isn't It.mid"
+  },
+  {
+    "id": "130.mid",
+    "file": "/library/130.mid",
+    "variant": "GM",
+    "title": "Trail of Blood",
+    "disc": 2,
+    "number": 13,
+    "original": "GM - 2-13 Trail of Blood.mid"
+  },
+  {
+    "id": "131.mid",
+    "file": "/library/131.mid",
+    "variant": "GM",
+    "title": "J-E-N-O-V-A",
+    "disc": 2,
+    "number": 14,
+    "original": "GM - 2-14 J-E-N-O-V-A.mid"
+  },
+  {
+    "id": "132.mid",
+    "file": "/library/132.mid",
+    "variant": "GM",
+    "title": "Continue",
+    "disc": 2,
+    "number": 15,
+    "original": "GM - 2-15 Continue.mid"
+  },
+  {
+    "id": "133.mid",
+    "file": "/library/133.mid",
+    "variant": "GM",
+    "title": "Costa Del Sol",
+    "disc": 2,
+    "number": 16,
+    "original": "GM - 2-16 Costa Del Sol.mid"
+  },
+  {
+    "id": "134.mid",
+    "file": "/library/134.mid",
+    "variant": "GM",
+    "title": "Mark of the Traitor",
+    "disc": 2,
+    "number": 17,
+    "original": "GM - 2-17 Mark of the Traitor.mid"
+  },
+  {
+    "id": "135.mid",
+    "file": "/library/135.mid",
+    "variant": "GM",
+    "title": "Mining Town",
+    "disc": 2,
+    "number": 18,
+    "original": "GM - 2-18 Mining Town.mid"
+  },
+  {
+    "id": "136.mid",
+    "file": "/library/136.mid",
+    "variant": "GM",
+    "title": "Gold Saucer",
+    "disc": 2,
+    "number": 19,
+    "original": "GM - 2-19 Gold Saucer.mid"
+  },
+  {
+    "id": "137.mid",
+    "file": "/library/137.mid",
+    "variant": "GM",
+    "title": "Cait Sith's Theme",
+    "disc": 2,
+    "number": 20,
+    "original": "GM - 2-20 Cait Sith's Theme.mid"
+  },
+  {
+    "id": "138.mid",
+    "file": "/library/138.mid",
+    "variant": "GM",
+    "title": "Sandy Badlands",
+    "disc": 2,
+    "number": 21,
+    "original": "GM - 2-21 Sandy Badlands.mid"
+  },
+  {
+    "id": "139.mid",
+    "file": "/library/139.mid",
+    "variant": "GM",
+    "title": "Cosmo Canyon",
+    "disc": 3,
+    "number": 1,
+    "original": "GM - 3-01 Cosmo Canyon.mid"
+  },
+  {
+    "id": "140.mid",
+    "file": "/library/140.mid",
+    "variant": "GM",
+    "title": "Life Stream",
+    "disc": 3,
+    "number": 2,
+    "original": "GM - 3-02 Life Stream.mid"
+  },
+  {
+    "id": "141.mid",
+    "file": "/library/141.mid",
+    "variant": "GM",
+    "title": "Great Warrior",
+    "disc": 3,
+    "number": 3,
+    "original": "GM - 3-03 Great Warrior.mid"
+  },
+  {
+    "id": "142.mid",
+    "file": "/library/142.mid",
+    "variant": "GM",
+    "title": "Descendant of Shinobi",
+    "disc": 3,
+    "number": 4,
+    "original": "GM - 3-04 Descendant of Shinobi.mid"
+  },
+  {
+    "id": "143.mid",
+    "file": "/library/143.mid",
+    "variant": "GM",
+    "title": "Those Chosen by the Planet",
+    "disc": 3,
+    "number": 5,
+    "original": "GM - 3-05 Those Chosen by the Planet.mid"
+  },
+  {
+    "id": "144.mid",
+    "file": "/library/144.mid",
+    "variant": "GM",
+    "title": "The Nightmare's Beginning",
+    "disc": 3,
+    "number": 6,
+    "original": "GM - 3-06 The Nightmare's Beginning.mid"
+  },
+  {
+    "id": "145.mid",
+    "file": "/library/145.mid",
+    "variant": "GM",
+    "title": "Cid's Theme",
+    "disc": 3,
+    "number": 7,
+    "original": "GM - 3-07 Cid's Theme.mid"
+  },
+  {
+    "id": "146.mid",
+    "file": "/library/146.mid",
+    "variant": "GM",
+    "title": "Steal the Tiny Bronco!",
+    "disc": 3,
+    "number": 8,
+    "original": "GM - 3-08 Steal the Tiny Bronco!.mid"
+  },
+  {
+    "id": "147.mid",
+    "file": "/library/147.mid",
+    "variant": "GM",
+    "title": "Wutai",
+    "disc": 3,
+    "number": 9,
+    "original": "GM - 3-09 Wutai.mid"
+  },
+  {
+    "id": "148.mid",
+    "file": "/library/148.mid",
+    "variant": "GM",
+    "title": "Stolen Materia",
+    "disc": 3,
+    "number": 10,
+    "original": "GM - 3-10 Stolen Materia.mid"
+  },
+  {
+    "id": "149.mid",
+    "file": "/library/149.mid",
+    "variant": "GM",
+    "title": "Racing Chocobos-Place Your Bets",
+    "disc": 3,
+    "number": 11,
+    "original": "GM - 3-11 Racing Chocobos-Place Your Bets.mid"
+  },
+  {
+    "id": "150.mid",
+    "file": "/library/150.mid",
+    "variant": "GM",
+    "title": "Fiddle de Chocobo",
+    "disc": 3,
+    "number": 12,
+    "original": "GM - 3-12 Fiddle de Chocobo.mid"
+  },
+  {
+    "id": "151.mid",
+    "file": "/library/151.mid",
+    "variant": "GM",
+    "title": "A Great Success",
+    "disc": 3,
+    "number": 13,
+    "original": "GM - 3-13 A Great Success.mid"
+  },
+  {
+    "id": "152.mid",
+    "file": "/library/152.mid",
+    "variant": "GM",
+    "title": "Tango of Tears",
+    "disc": 3,
+    "number": 14,
+    "original": "GM - 3-14 Tango of Tears.mid"
+  },
+  {
+    "id": "153.mid",
+    "file": "/library/153.mid",
+    "variant": "GM",
+    "title": "Debut",
+    "disc": 3,
+    "number": 15,
+    "original": "GM - 3-15 Debut.mid"
+  },
+  {
+    "id": "154.mid",
+    "file": "/library/154.mid",
+    "variant": "GM",
+    "title": "Interupted by Fireworks",
+    "disc": 3,
+    "number": 16,
+    "original": "GM - 3-16 Interupted by Fireworks.mid"
+  },
+  {
+    "id": "155.mid",
+    "file": "/library/155.mid",
+    "variant": "GM",
+    "title": "Forested Temple",
+    "disc": 3,
+    "number": 17,
+    "original": "GM - 3-17 Forested Temple.mid"
+  },
+  {
+    "id": "156.mid",
+    "file": "/library/156.mid",
+    "variant": "GM",
+    "title": "You Can Hear the Cry of the Planet",
+    "disc": 3,
+    "number": 18,
+    "original": "GM - 3-18 You Can Hear the Cry of the Planet.mid"
+  },
+  {
+    "id": "157.mid",
+    "file": "/library/157.mid",
+    "variant": "GM",
+    "title": "Aerith's Theme",
+    "disc": 3,
+    "number": 19,
+    "original": "GM - 3-19 Aerith's Theme.mid"
+  },
+  {
+    "id": "158.mid",
+    "file": "/library/158.mid",
+    "variant": "GM",
+    "title": "Buried in the Snow",
+    "disc": 3,
+    "number": 20,
+    "original": "GM - 3-20 Buried in the Snow.mid"
+  },
+  {
+    "id": "159.mid",
+    "file": "/library/159.mid",
+    "variant": "GM",
+    "title": "The Great Northern Cave",
+    "disc": 3,
+    "number": 21,
+    "original": "GM - 3-21 The Great Northern Cave .mid"
+  },
+  {
+    "id": "160.mid",
+    "file": "/library/160.mid",
+    "variant": "GM",
+    "title": "Reunion",
+    "disc": 3,
+    "number": 22,
+    "original": "GM - 3-22 Reunion.mid"
+  },
+  {
+    "id": "161.mid",
+    "file": "/library/161.mid",
+    "variant": "GM",
+    "title": "Who Am I",
+    "disc": 3,
+    "number": 23,
+    "original": "GM - 3-23 Who Am I.mid"
+  },
+  {
+    "id": "162.mid",
+    "file": "/library/162.mid",
+    "variant": "GM",
+    "title": "ShinRa Army Wages a Full Scale Attack",
+    "disc": 4,
+    "number": 1,
+    "original": "GM - 4-01 ShinRa Army Wages a Full Scale Attack.mid"
+  },
+  {
+    "id": "163.mid",
+    "file": "/library/163.mid",
+    "variant": "GM",
+    "title": "Weapon Raid",
+    "disc": 4,
+    "number": 2,
+    "original": "GM - 4-02 Weapon Raid.mid"
+  },
+  {
+    "id": "164.mid",
+    "file": "/library/164.mid",
+    "variant": "GM",
+    "title": "Highwind Takes to the Skies",
+    "disc": 4,
+    "number": 3,
+    "original": "GM - 4-03 Highwind Takes to the Skies.mid"
+  },
+  {
+    "id": "165.mid",
+    "file": "/library/165.mid",
+    "variant": "GM",
+    "title": "A Secret, Sleeping in the Deep Sea",
+    "disc": 4,
+    "number": 4,
+    "original": "GM - 4-04 A Secret, Sleeping in the Deep Sea.mid"
+  },
+  {
+    "id": "166.mid",
+    "file": "/library/166.mid",
+    "variant": "GM",
+    "title": "Parochial Town",
+    "disc": 4,
+    "number": 5,
+    "original": "GM - 4-05 Parochial Town.mid"
+  },
+  {
+    "id": "167.mid",
+    "file": "/library/167.mid",
+    "variant": "GM",
+    "title": "Off the Edge of Dispair",
+    "disc": 4,
+    "number": 6,
+    "original": "GM - 4-06 Off the Edge of Dispair.mid"
+  },
+  {
+    "id": "168.mid",
+    "file": "/library/168.mid",
+    "variant": "GM",
+    "title": "On the Other Side of the Mountain",
+    "disc": 4,
+    "number": 7,
+    "original": "GM - 4-07 On the Other Side of the Mountain.mid"
+  },
+  {
+    "id": "169.mid",
+    "file": "/library/169.mid",
+    "variant": "GM",
+    "title": "Hurry Faster!",
+    "disc": 4,
+    "number": 8,
+    "original": "GM - 4-08 Hurry Faster!.mid"
+  },
+  {
+    "id": "170.mid",
+    "file": "/library/170.mid",
+    "variant": "GM",
+    "title": "Sending a Dream Into the Universe",
+    "disc": 4,
+    "number": 9,
+    "original": "GM - 4-09 Sending a Dream Into the Universe.mid"
+  },
+  {
+    "id": "171.mid",
+    "file": "/library/171.mid",
+    "variant": "GM",
+    "title": "The Countdown Begins",
+    "disc": 4,
+    "number": 10,
+    "original": "GM - 4-10 The Countdown Begins.mid"
+  },
+  {
+    "id": "172.mid",
+    "file": "/library/172.mid",
+    "variant": "GM",
+    "title": "If You Open Your Heart...",
+    "disc": 4,
+    "number": 11,
+    "original": "GM - 4-11 If You Open Your Heart....mid"
+  },
+  {
+    "id": "173.mid",
+    "file": "/library/173.mid",
+    "variant": "GM",
+    "title": "The Makou Cannon is Fired ~ ShinRa Explodes",
+    "disc": 4,
+    "number": 12,
+    "original": "GM - 4-12 The Makou Cannon is Fired ~ ShinRa Explodes.mid"
+  },
+  {
+    "id": "174.mid",
+    "file": "/library/174.mid",
+    "variant": "GM",
+    "title": "Judgement Day",
+    "disc": 4,
+    "number": 13,
+    "original": "GM - 4-13 Judgement Day.mid"
+  },
+  {
+    "id": "175.mid",
+    "file": "/library/175.mid",
+    "variant": "GM",
+    "title": "Jenova Absolute",
+    "disc": 4,
+    "number": 14,
+    "original": "GM - 4-14 Jenova Absolute.mid"
+  },
+  {
+    "id": "176.mid",
+    "file": "/library/176.mid",
+    "variant": "GM",
+    "title": "The Birth of God",
+    "disc": 4,
+    "number": 15,
+    "original": "GM - 4-15 The Birth of God.mid"
+  },
+  {
+    "id": "177.mid",
+    "file": "/library/177.mid",
+    "variant": "GM",
+    "title": "One Winged Angel",
+    "disc": 4,
+    "number": 16,
+    "original": "GM - 4-16 One Winged Angel.mid"
+  },
+  {
+    "id": "178.mid",
+    "file": "/library/178.mid",
+    "variant": "GM",
+    "title": "World Crisis",
+    "disc": 4,
+    "number": 17,
+    "original": "GM - 4-17 World Crisis.mid"
+  },
+  {
+    "id": "179.mid",
+    "file": "/library/179.mid",
+    "variant": "GM",
+    "title": "Staff Roll",
+    "disc": 4,
+    "number": 18,
+    "original": "GM - 4-18 Staff Roll.mid"
+  },
+  {
+    "id": "180.mid",
+    "file": "/library/180.mid",
+    "variant": "GM",
+    "title": "Bonus - Bombing Mission",
+    "disc": 0,
+    "number": 0,
+    "original": "GM - Bonus - Bombing Mission.mid"
+  },
+  {
+    "id": "181.mid",
+    "file": "/library/181.mid",
+    "variant": "GM",
+    "title": "Bonus - Comical",
+    "disc": 0,
+    "number": 0,
+    "original": "GM - Bonus - Comical.mid"
+  },
+  {
+    "id": "182.mid",
+    "file": "/library/182.mid",
+    "variant": "GM",
+    "title": "Bonus - FFVII Main Theme Second Half",
+    "disc": 0,
+    "number": 0,
+    "original": "GM - Bonus - FFVII Main Theme Second Half.mid"
+  },
+  {
+    "id": "183.mid",
+    "file": "/library/183.mid",
+    "variant": "GM",
+    "title": "Bonus - Heartbeat",
+    "disc": 0,
+    "number": 0,
+    "original": "GM - Bonus - Heartbeat.mid"
+  },
+  {
+    "id": "184.mid",
+    "file": "/library/184.mid",
+    "variant": "GM",
+    "title": "Bonus - Highwind Takes to the Skies Intro",
+    "disc": 0,
+    "number": 0,
+    "original": "GM - Bonus - Highwind Takes to the Skies Intro.mid"
+  },
+  {
+    "id": "185.mid",
+    "file": "/library/185.mid",
+    "variant": "GM",
+    "title": "Bonus - Short Fanfare",
+    "disc": 0,
+    "number": 0,
+    "original": "GM - Bonus - Short Fanfare.mid"
+  },
+  {
+    "id": "186.mid",
+    "file": "/library/186.mid",
+    "variant": "GM",
+    "title": "Bonus - Those Chosen by the Planet No Intro",
+    "disc": 0,
+    "number": 0,
+    "original": "GM - Bonus - Those Chosen by the Planet No Intro.mid"
+  },
+  {
+    "id": "187.mid",
+    "file": "/library/187.mid",
+    "variant": "GM",
+    "title": "Bonus - Unknown 1",
+    "disc": 0,
+    "number": 0,
+    "original": "GM - Bonus - Unknown 1.mid"
+  },
+  {
+    "id": "188.mid",
+    "file": "/library/188.mid",
+    "variant": "GM",
+    "title": "Bonus - Unknown 2",
+    "disc": 0,
+    "number": 0,
+    "original": "GM - Bonus - Unknown 2.mid"
+  },
+  {
+    "id": "189.mid",
+    "file": "/library/189.mid",
+    "variant": "XG",
+    "title": "Prelude",
+    "disc": 1,
+    "number": 1,
+    "original": "XG - 1-01 Prelude.mid"
+  },
+  {
+    "id": "190.mid",
+    "file": "/library/190.mid",
+    "variant": "XG",
+    "title": "Opening ~ Bombing Mission",
+    "disc": 1,
+    "number": 2,
+    "original": "XG - 1-02 Opening ~ Bombing Mission.mid"
+  },
+  {
+    "id": "191.mid",
+    "file": "/library/191.mid",
+    "variant": "XG",
+    "title": "Makou Reactor",
+    "disc": 1,
+    "number": 3,
+    "original": "XG - 1-03 Makou Reactor.mid"
+  },
+  {
+    "id": "192.mid",
+    "file": "/library/192.mid",
+    "variant": "XG",
+    "title": "Anxious Heart",
+    "disc": 1,
+    "number": 4,
+    "original": "XG - 1-04 Anxious Heart.mid"
+  },
+  {
+    "id": "193.mid",
+    "file": "/library/193.mid",
+    "variant": "XG",
+    "title": "Tifa's Theme",
+    "disc": 1,
+    "number": 5,
+    "original": "XG - 1-05 Tifa's Theme.mid"
+  },
+  {
+    "id": "194.mid",
+    "file": "/library/194.mid",
+    "variant": "XG",
+    "title": "Barett's Theme",
+    "disc": 1,
+    "number": 6,
+    "original": "XG - 1-06 Barett's Theme.mid"
+  },
+  {
+    "id": "195.mid",
+    "file": "/library/195.mid",
+    "variant": "XG",
+    "title": "Hurry!",
+    "disc": 1,
+    "number": 7,
+    "original": "XG - 1-07 Hurry!.mid"
+  },
+  {
+    "id": "196.mid",
+    "file": "/library/196.mid",
+    "variant": "XG",
+    "title": "Lurking in the Darkness",
+    "disc": 1,
+    "number": 8,
+    "original": "XG - 1-08 Lurking in the Darkness.mid"
+  },
+  {
+    "id": "197.mid",
+    "file": "/library/197.mid",
+    "variant": "XG",
+    "title": "ShinRa Company",
+    "disc": 1,
+    "number": 9,
+    "original": "XG - 1-09 ShinRa Company.mid"
+  },
+  {
+    "id": "198.mid",
+    "file": "/library/198.mid",
+    "variant": "XG",
+    "title": "Fighting",
+    "disc": 1,
+    "number": 10,
+    "original": "XG - 1-10 Fighting.mid"
+  },
+  {
+    "id": "199.mid",
+    "file": "/library/199.mid",
+    "variant": "XG",
+    "title": "Fanfare",
+    "disc": 1,
+    "number": 11,
+    "original": "XG - 1-11 Fanfare.mid"
+  },
+  {
+    "id": "200.mid",
+    "file": "/library/200.mid",
+    "variant": "XG",
+    "title": "Flowers Blooming in the Church",
+    "disc": 1,
+    "number": 12,
+    "original": "XG - 1-12 Flowers Blooming in the Church.mid"
+  },
+  {
+    "id": "201.mid",
+    "file": "/library/201.mid",
+    "variant": "XG",
+    "title": "Turk's Theme",
+    "disc": 1,
+    "number": 13,
+    "original": "XG - 1-13 Turk's Theme.mid"
+  },
+  {
+    "id": "202.mid",
+    "file": "/library/202.mid",
+    "variant": "XG",
+    "title": "Underneath the Rotting Pizza",
+    "disc": 1,
+    "number": 14,
+    "original": "XG - 1-14 Underneath the Rotting Pizza.mid"
+  },
+  {
+    "id": "203.mid",
+    "file": "/library/203.mid",
+    "variant": "XG",
+    "title": "Opressed People",
+    "disc": 1,
+    "number": 15,
+    "original": "XG - 1-15 Opressed People.mid"
+  },
+  {
+    "id": "204.mid",
+    "file": "/library/204.mid",
+    "variant": "XG",
+    "title": "Honeybee Manor",
+    "disc": 1,
+    "number": 16,
+    "original": "XG - 1-16 Honeybee Manor.mid"
+  },
+  {
+    "id": "205.mid",
+    "file": "/library/205.mid",
+    "variant": "XG",
+    "title": "Who Are You",
+    "disc": 1,
+    "number": 17,
+    "original": "XG - 1-17 Who Are You.mid"
+  },
+  {
+    "id": "206.mid",
+    "file": "/library/206.mid",
+    "variant": "XG",
+    "title": "Don of the Slums",
+    "disc": 1,
+    "number": 18,
+    "original": "XG - 1-18 Don of the Slums.mid"
+  },
+  {
+    "id": "207.mid",
+    "file": "/library/207.mid",
+    "variant": "XG",
+    "title": "Infiltrating ShinRa Tower",
+    "disc": 1,
+    "number": 19,
+    "original": "XG - 1-19 Infiltrating ShinRa Tower.mid"
+  },
+  {
+    "id": "208.mid",
+    "file": "/library/208.mid",
+    "variant": "XG",
+    "title": "Still More Fighitng",
+    "disc": 1,
+    "number": 20,
+    "original": "XG - 1-20 Still More Fighitng.mid"
+  },
+  {
+    "id": "209.mid",
+    "file": "/library/209.mid",
+    "variant": "XG",
+    "title": "Red XIII's Theme",
+    "disc": 1,
+    "number": 21,
+    "original": "XG - 1-21 Red XIII's Theme.mid"
+  },
+  {
+    "id": "210.mid",
+    "file": "/library/210.mid",
+    "variant": "XG",
+    "title": "Crazy Motorcycle",
+    "disc": 1,
+    "number": 22,
+    "original": "XG - 1-22 Crazy Motorcycle.mid"
+  },
+  {
+    "id": "211.mid",
+    "file": "/library/211.mid",
+    "variant": "XG",
+    "title": "Holding My Thoughts in My Heart",
+    "disc": 1,
+    "number": 23,
+    "original": "XG - 1-23 Holding My Thoughts in My Heart.mid"
+  },
+  {
+    "id": "212.mid",
+    "file": "/library/212.mid",
+    "variant": "XG",
+    "title": "FFVII Main Theme",
+    "disc": 2,
+    "number": 1,
+    "original": "XG - 2-01 FFVII Main Theme.mid"
+  },
+  {
+    "id": "213.mid",
+    "file": "/library/213.mid",
+    "variant": "XG",
+    "title": "Ahead on Our Way",
+    "disc": 2,
+    "number": 2,
+    "original": "XG - 2-02 Ahead on Our Way.mid"
+  },
+  {
+    "id": "214.mid",
+    "file": "/library/214.mid",
+    "variant": "XG",
+    "title": "Good Night, Until Tommorow",
+    "disc": 2,
+    "number": 3,
+    "original": "XG - 2-03 Good Night, Until Tommorow.mid"
+  },
+  {
+    "id": "215.mid",
+    "file": "/library/215.mid",
+    "variant": "XG",
+    "title": "On That Day, 5 Years Ago",
+    "disc": 2,
+    "number": 4,
+    "original": "XG - 2-04 On That Day, 5 Years Ago.mid"
+  },
+  {
+    "id": "216.mid",
+    "file": "/library/216.mid",
+    "variant": "XG",
+    "title": "Farm Boy",
+    "disc": 2,
+    "number": 5,
+    "original": "XG - 2-05 Farm Boy.mid"
+  },
+  {
+    "id": "217.mid",
+    "file": "/library/217.mid",
+    "variant": "XG",
+    "title": "Waltz de Chocobo",
+    "disc": 2,
+    "number": 6,
+    "original": "XG - 2-06 Waltz de Chocobo.mid"
+  },
+  {
+    "id": "218.mid",
+    "file": "/library/218.mid",
+    "variant": "XG",
+    "title": "Electric de Chocobo",
+    "disc": 2,
+    "number": 7,
+    "original": "XG - 2-07 Electric de Chocobo.mid"
+  },
+  {
+    "id": "219.mid",
+    "file": "/library/219.mid",
+    "variant": "XG",
+    "title": "Cinco de Chocobo",
+    "disc": 2,
+    "number": 8,
+    "original": "XG - 2-08 Cinco de Chocobo.mid"
+  },
+  {
+    "id": "220.mid",
+    "file": "/library/220.mid",
+    "variant": "XG",
+    "title": "Chasing the Black-Caped Man",
+    "disc": 2,
+    "number": 9,
+    "original": "XG - 2-09 Chasing the Black-Caped Man.mid"
+  },
+  {
+    "id": "221.mid",
+    "file": "/library/221.mid",
+    "variant": "XG",
+    "title": "Fortress of the Condor",
+    "disc": 2,
+    "number": 10,
+    "original": "XG - 2-10 Fortress of the Condor.mid"
+  },
+  {
+    "id": "222.mid",
+    "file": "/library/222.mid",
+    "variant": "XG",
+    "title": "Rufus's Welcoming Ceremony",
+    "disc": 2,
+    "number": 11,
+    "original": "XG - 2-11 Rufus's Welcoming Ceremony.mid"
+  },
+  {
+    "id": "223.mid",
+    "file": "/library/223.mid",
+    "variant": "XG",
+    "title": "It's Difficult to Stand on Both Feet, Isn't It",
+    "disc": 2,
+    "number": 12,
+    "original": "XG - 2-12 It's Difficult to Stand on Both Feet, Isn't It.mid"
+  },
+  {
+    "id": "224.mid",
+    "file": "/library/224.mid",
+    "variant": "XG",
+    "title": "Trail of Blood",
+    "disc": 2,
+    "number": 13,
+    "original": "XG - 2-13 Trail of Blood.mid"
+  },
+  {
+    "id": "225.mid",
+    "file": "/library/225.mid",
+    "variant": "XG",
+    "title": "J-E-N-O-V-A",
+    "disc": 2,
+    "number": 14,
+    "original": "XG - 2-14 J-E-N-O-V-A.mid"
+  },
+  {
+    "id": "226.mid",
+    "file": "/library/226.mid",
+    "variant": "XG",
+    "title": "Conitnue",
+    "disc": 2,
+    "number": 15,
+    "original": "XG - 2-15 Conitnue.mid"
+  },
+  {
+    "id": "227.mid",
+    "file": "/library/227.mid",
+    "variant": "XG",
+    "title": "Costa Del Sol",
+    "disc": 2,
+    "number": 16,
+    "original": "XG - 2-16 Costa Del Sol.mid"
+  },
+  {
+    "id": "228.mid",
+    "file": "/library/228.mid",
+    "variant": "XG",
+    "title": "Mark of the Traitor",
+    "disc": 2,
+    "number": 17,
+    "original": "XG - 2-17 Mark of the Traitor.mid"
+  },
+  {
+    "id": "229.mid",
+    "file": "/library/229.mid",
+    "variant": "XG",
+    "title": "Mining Town",
+    "disc": 2,
+    "number": 18,
+    "original": "XG - 2-18 Mining Town.mid"
+  },
+  {
+    "id": "230.mid",
+    "file": "/library/230.mid",
+    "variant": "XG",
+    "title": "Gold Saucer",
+    "disc": 2,
+    "number": 19,
+    "original": "XG - 2-19 Gold Saucer.mid"
+  },
+  {
+    "id": "231.mid",
+    "file": "/library/231.mid",
+    "variant": "XG",
+    "title": "Cait Sith's Theme",
+    "disc": 2,
+    "number": 20,
+    "original": "XG - 2-20 Cait Sith's Theme.mid"
+  },
+  {
+    "id": "232.mid",
+    "file": "/library/232.mid",
+    "variant": "XG",
+    "title": "Sandy Badlands",
+    "disc": 2,
+    "number": 21,
+    "original": "XG - 2-21 Sandy Badlands.mid"
+  },
+  {
+    "id": "233.mid",
+    "file": "/library/233.mid",
+    "variant": "XG",
+    "title": "Cosmo Canyon",
+    "disc": 3,
+    "number": 1,
+    "original": "XG - 3-01 Cosmo Canyon.mid"
+  },
+  {
+    "id": "234.mid",
+    "file": "/library/234.mid",
+    "variant": "XG",
+    "title": "Life Stream",
+    "disc": 3,
+    "number": 2,
+    "original": "XG - 3-02 Life Stream.mid"
+  },
+  {
+    "id": "235.mid",
+    "file": "/library/235.mid",
+    "variant": "XG",
+    "title": "Great Warrior",
+    "disc": 3,
+    "number": 3,
+    "original": "XG - 3-03 Great Warrior.mid"
+  },
+  {
+    "id": "236.mid",
+    "file": "/library/236.mid",
+    "variant": "XG",
+    "title": "Descendant of Shinobi",
+    "disc": 3,
+    "number": 4,
+    "original": "XG - 3-04 Descendant of Shinobi .mid"
+  },
+  {
+    "id": "237.mid",
+    "file": "/library/237.mid",
+    "variant": "XG",
+    "title": "Those Chosen by the Planet",
+    "disc": 3,
+    "number": 5,
+    "original": "XG - 3-05 Those Chosen by the Planet .mid"
+  },
+  {
+    "id": "238.mid",
+    "file": "/library/238.mid",
+    "variant": "XG",
+    "title": "The Nightmare's Beginning",
+    "disc": 3,
+    "number": 6,
+    "original": "XG - 3-06 The Nightmare's Beginning.mid"
+  },
+  {
+    "id": "239.mid",
+    "file": "/library/239.mid",
+    "variant": "XG",
+    "title": "Cid's Theme",
+    "disc": 3,
+    "number": 7,
+    "original": "XG - 3-07 Cid's Theme.mid"
+  },
+  {
+    "id": "240.mid",
+    "file": "/library/240.mid",
+    "variant": "XG",
+    "title": "Steal the Tiny Bronco!",
+    "disc": 3,
+    "number": 8,
+    "original": "XG - 3-08 Steal the Tiny Bronco!.mid"
+  },
+  {
+    "id": "241.mid",
+    "file": "/library/241.mid",
+    "variant": "XG",
+    "title": "Wutai",
+    "disc": 3,
+    "number": 9,
+    "original": "XG - 3-09 Wutai.mid"
+  },
+  {
+    "id": "242.mid",
+    "file": "/library/242.mid",
+    "variant": "XG",
+    "title": "Stolen Materia",
+    "disc": 3,
+    "number": 10,
+    "original": "XG - 3-10 Stolen Materia.mid"
+  },
+  {
+    "id": "243.mid",
+    "file": "/library/243.mid",
+    "variant": "XG",
+    "title": "Racing Chocobos-Place Your Bets",
+    "disc": 3,
+    "number": 11,
+    "original": "XG - 3-11 Racing Chocobos-Place Your Bets.mid"
+  },
+  {
+    "id": "244.mid",
+    "file": "/library/244.mid",
+    "variant": "XG",
+    "title": "Fiddle de Chocobo",
+    "disc": 3,
+    "number": 12,
+    "original": "XG - 3-12 Fiddle de Chocobo.mid"
+  },
+  {
+    "id": "245.mid",
+    "file": "/library/245.mid",
+    "variant": "XG",
+    "title": "A Great Success",
+    "disc": 3,
+    "number": 13,
+    "original": "XG - 3-13 A Great Success.mid"
+  },
+  {
+    "id": "246.mid",
+    "file": "/library/246.mid",
+    "variant": "XG",
+    "title": "Tango of Tears",
+    "disc": 3,
+    "number": 14,
+    "original": "XG - 3-14 Tango of Tears.mid"
+  },
+  {
+    "id": "247.mid",
+    "file": "/library/247.mid",
+    "variant": "XG",
+    "title": "Debut",
+    "disc": 3,
+    "number": 15,
+    "original": "XG - 3-15 Debut.mid"
+  },
+  {
+    "id": "248.mid",
+    "file": "/library/248.mid",
+    "variant": "XG",
+    "title": "Interupted by Fireworks",
+    "disc": 3,
+    "number": 16,
+    "original": "XG - 3-16 Interupted by Fireworks.mid"
+  },
+  {
+    "id": "249.mid",
+    "file": "/library/249.mid",
+    "variant": "XG",
+    "title": "Forested Temple",
+    "disc": 3,
+    "number": 17,
+    "original": "XG - 3-17 Forested Temple.mid"
+  },
+  {
+    "id": "250.mid",
+    "file": "/library/250.mid",
+    "variant": "XG",
+    "title": "You Can Hear the Cry of the Planet",
+    "disc": 3,
+    "number": 18,
+    "original": "XG - 3-18 You Can Hear the Cry of the Planet.mid"
+  },
+  {
+    "id": "251.mid",
+    "file": "/library/251.mid",
+    "variant": "XG",
+    "title": "Aerith's Theme",
+    "disc": 3,
+    "number": 19,
+    "original": "XG - 3-19 Aerith's Theme.mid"
+  },
+  {
+    "id": "252.mid",
+    "file": "/library/252.mid",
+    "variant": "XG",
+    "title": "Buried in the Snow",
+    "disc": 3,
+    "number": 20,
+    "original": "XG - 3-20 Buried in the Snow.mid"
+  },
+  {
+    "id": "253.mid",
+    "file": "/library/253.mid",
+    "variant": "XG",
+    "title": "The Great Northern Cave",
+    "disc": 3,
+    "number": 21,
+    "original": "XG - 3-21 The Great Northern Cave.mid"
+  },
+  {
+    "id": "254.mid",
+    "file": "/library/254.mid",
+    "variant": "XG",
+    "title": "Reunion",
+    "disc": 3,
+    "number": 22,
+    "original": "XG - 3-22 Reunion.mid"
+  },
+  {
+    "id": "255.mid",
+    "file": "/library/255.mid",
+    "variant": "XG",
+    "title": "Who Am I",
+    "disc": 3,
+    "number": 23,
+    "original": "XG - 3-23 Who Am I.mid"
+  },
+  {
+    "id": "256.mid",
+    "file": "/library/256.mid",
+    "variant": "XG",
+    "title": "ShinRa Army Wages a Full Scale Attack",
+    "disc": 4,
+    "number": 1,
+    "original": "XG - 4-01 ShinRa Army Wages a Full Scale Attack .mid"
+  },
+  {
+    "id": "257.mid",
+    "file": "/library/257.mid",
+    "variant": "XG",
+    "title": "Weapon Raid",
+    "disc": 4,
+    "number": 2,
+    "original": "XG - 4-02 Weapon Raid.mid"
+  },
+  {
+    "id": "258.mid",
+    "file": "/library/258.mid",
+    "variant": "XG",
+    "title": "Highwind Takes to the Skies",
+    "disc": 4,
+    "number": 3,
+    "original": "XG - 4-03 Highwind Takes to the Skies.mid"
+  },
+  {
+    "id": "259.mid",
+    "file": "/library/259.mid",
+    "variant": "XG",
+    "title": "A Secret, Sleeping in the Deep Sea",
+    "disc": 4,
+    "number": 4,
+    "original": "XG - 4-04 A Secret, Sleeping in the Deep Sea .mid"
+  },
+  {
+    "id": "260.mid",
+    "file": "/library/260.mid",
+    "variant": "XG",
+    "title": "Parochial Town",
+    "disc": 4,
+    "number": 5,
+    "original": "XG - 4-05 Parochial Town.mid"
+  },
+  {
+    "id": "261.mid",
+    "file": "/library/261.mid",
+    "variant": "XG",
+    "title": "Off the Edge of Dispair",
+    "disc": 4,
+    "number": 6,
+    "original": "XG - 4-06 Off the Edge of Dispair.mid"
+  },
+  {
+    "id": "262.mid",
+    "file": "/library/262.mid",
+    "variant": "XG",
+    "title": "On the Other Side of the Mountain",
+    "disc": 4,
+    "number": 7,
+    "original": "XG - 4-07 On the Other Side of the Mountain.mid"
+  },
+  {
+    "id": "263.mid",
+    "file": "/library/263.mid",
+    "variant": "XG",
+    "title": "Hurry Faster!",
+    "disc": 4,
+    "number": 8,
+    "original": "XG - 4-08 Hurry Faster!.mid"
+  },
+  {
+    "id": "264.mid",
+    "file": "/library/264.mid",
+    "variant": "XG",
+    "title": "Sending a Dream Into the Universe",
+    "disc": 4,
+    "number": 9,
+    "original": "XG - 4-09 Sending a Dream Into the Universe.mid"
+  },
+  {
+    "id": "265.mid",
+    "file": "/library/265.mid",
+    "variant": "XG",
+    "title": "The Countdown Begins",
+    "disc": 4,
+    "number": 10,
+    "original": "XG - 4-10 The Countdown Begins.mid"
+  },
+  {
+    "id": "266.mid",
+    "file": "/library/266.mid",
+    "variant": "XG",
+    "title": "If You Open Your Heart...",
+    "disc": 4,
+    "number": 11,
+    "original": "XG - 4-11 If You Open Your Heart....mid"
+  },
+  {
+    "id": "267.mid",
+    "file": "/library/267.mid",
+    "variant": "XG",
+    "title": "The Makou Cannon is Fired ~ ShinRa Explodes",
+    "disc": 4,
+    "number": 12,
+    "original": "XG - 4-12 The Makou Cannon is Fired ~ ShinRa Explodes.mid"
+  },
+  {
+    "id": "268.mid",
+    "file": "/library/268.mid",
+    "variant": "XG",
+    "title": "Judgement Day",
+    "disc": 4,
+    "number": 13,
+    "original": "XG - 4-13 Judgement Day.mid"
+  },
+  {
+    "id": "269.mid",
+    "file": "/library/269.mid",
+    "variant": "XG",
+    "title": "Jenova Absolute",
+    "disc": 4,
+    "number": 14,
+    "original": "XG - 4-14 Jenova Absolute.mid"
+  },
+  {
+    "id": "270.mid",
+    "file": "/library/270.mid",
+    "variant": "XG",
+    "title": "The Birth of God",
+    "disc": 4,
+    "number": 15,
+    "original": "XG - 4-15 The Birth of God.mid"
+  },
+  {
+    "id": "271.mid",
+    "file": "/library/271.mid",
+    "variant": "XG",
+    "title": "One Winged Angel",
+    "disc": 4,
+    "number": 16,
+    "original": "XG - 4-16 One Winged Angel.mid"
+  },
+  {
+    "id": "272.mid",
+    "file": "/library/272.mid",
+    "variant": "XG",
+    "title": "World Crisis",
+    "disc": 4,
+    "number": 17,
+    "original": "XG - 4-17 World Crisis.mid"
+  },
+  {
+    "id": "273.mid",
+    "file": "/library/273.mid",
+    "variant": "XG",
+    "title": "Staff Roll",
+    "disc": 4,
+    "number": 18,
+    "original": "XG - 4-18 Staff Roll.mid"
+  },
+  {
+    "id": "274.mid",
+    "file": "/library/274.mid",
+    "variant": "XG",
+    "title": "Bonus - Bombing Mission",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Bombing Mission.mid"
+  },
+  {
+    "id": "275.mid",
+    "file": "/library/275.mid",
+    "variant": "XG",
+    "title": "Bonus - Comical",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Comical.mid"
+  },
+  {
+    "id": "276.mid",
+    "file": "/library/276.mid",
+    "variant": "XG",
+    "title": "Bonus - FFVII Main Theme Second Half",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - FFVII Main Theme Second Half.mid"
+  },
+  {
+    "id": "277.mid",
+    "file": "/library/277.mid",
+    "variant": "XG",
+    "title": "Bonus - Heartbeat",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Heartbeat.mid"
+  },
+  {
+    "id": "278.mid",
+    "file": "/library/278.mid",
+    "variant": "XG",
+    "title": "Bonus - Highwind Takes to the Skies Intro",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Highwind Takes to the Skies Intro.mid"
+  },
+  {
+    "id": "279.mid",
+    "file": "/library/279.mid",
+    "variant": "XG",
+    "title": "Bonus - Short Fanfare",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Short Fanfare.mid"
+  },
+  {
+    "id": "280.mid",
+    "file": "/library/280.mid",
+    "variant": "XG",
+    "title": "Bonus - Those Chosen by the Planet No Intro",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Those Chosen by the Planet No Intro.mid"
+  },
+  {
+    "id": "281.mid",
+    "file": "/library/281.mid",
+    "variant": "XG",
+    "title": "Bonus - Unknown 1",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Unknown 1.mid"
+  },
+  {
+    "id": "282.mid",
+    "file": "/library/282.mid",
+    "variant": "XG",
+    "title": "Bonus - Unknown 2",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Unknown 2.mid"
+  },
+  {
+    "id": "283.mid",
+    "file": "/library/283.mid",
+    "variant": "XG",
+    "title": "Bonus - Unknown 3",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Unknown 3.mid"
+  },
+  {
+    "id": "284.mid",
+    "file": "/library/284.mid",
+    "variant": "XG",
+    "title": "Bonus - Xg023",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Xg023.mid"
+  },
+  {
+    "id": "285.mid",
+    "file": "/library/285.mid",
+    "variant": "XG",
+    "title": "Bonus - Xg025",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Xg025.mid"
+  },
+  {
+    "id": "286.mid",
+    "file": "/library/286.mid",
+    "variant": "XG",
+    "title": "Bonus - Xg061",
+    "disc": 0,
+    "number": 0,
+    "original": "XG - Bonus - Xg061.mid"
+  },
+  {
+    "id": "287.mid",
+    "file": "/library/287.mid",
+    "variant": "YGM",
+    "title": "Prelude",
+    "disc": 1,
+    "number": 1,
+    "original": "YGM - 1-01 Prelude.mid"
+  },
+  {
+    "id": "288.mid",
+    "file": "/library/288.mid",
+    "variant": "YGM",
+    "title": "Opening ~ Bombing Mission",
+    "disc": 1,
+    "number": 2,
+    "original": "YGM - 1-02 Opening ~ Bombing Mission.mid"
+  },
+  {
+    "id": "289.mid",
+    "file": "/library/289.mid",
+    "variant": "YGM",
+    "title": "Makou Reactor",
+    "disc": 1,
+    "number": 3,
+    "original": "YGM - 1-03 Makou Reactor.mid"
+  },
+  {
+    "id": "290.mid",
+    "file": "/library/290.mid",
+    "variant": "YGM",
+    "title": "Anxious Heart",
+    "disc": 1,
+    "number": 4,
+    "original": "YGM - 1-04 Anxious Heart.mid"
+  },
+  {
+    "id": "291.mid",
+    "file": "/library/291.mid",
+    "variant": "YGM",
+    "title": "Tifa's Theme",
+    "disc": 1,
+    "number": 5,
+    "original": "YGM - 1-05 Tifa's Theme.mid"
+  },
+  {
+    "id": "292.mid",
+    "file": "/library/292.mid",
+    "variant": "YGM",
+    "title": "Barett's Theme",
+    "disc": 1,
+    "number": 6,
+    "original": "YGM - 1-06 Barett's Theme.mid"
+  },
+  {
+    "id": "293.mid",
+    "file": "/library/293.mid",
+    "variant": "YGM",
+    "title": "Hurry!",
+    "disc": 1,
+    "number": 7,
+    "original": "YGM - 1-07 Hurry!.mid"
+  },
+  {
+    "id": "294.mid",
+    "file": "/library/294.mid",
+    "variant": "YGM",
+    "title": "Lurking in the Darkness",
+    "disc": 1,
+    "number": 8,
+    "original": "YGM - 1-08 Lurking in the Darkness.mid"
+  },
+  {
+    "id": "295.mid",
+    "file": "/library/295.mid",
+    "variant": "YGM",
+    "title": "ShinRa Company",
+    "disc": 1,
+    "number": 9,
+    "original": "YGM - 1-09 ShinRa Company.mid"
+  },
+  {
+    "id": "296.mid",
+    "file": "/library/296.mid",
+    "variant": "YGM",
+    "title": "Fighitng",
+    "disc": 1,
+    "number": 10,
+    "original": "YGM - 1-10 Fighitng.mid"
+  },
+  {
+    "id": "297.mid",
+    "file": "/library/297.mid",
+    "variant": "YGM",
+    "title": "Famfare",
+    "disc": 1,
+    "number": 11,
+    "original": "YGM - 1-11 Famfare.mid"
+  },
+  {
+    "id": "298.mid",
+    "file": "/library/298.mid",
+    "variant": "YGM",
+    "title": "Flowers Blooming in the Church",
+    "disc": 1,
+    "number": 12,
+    "original": "YGM - 1-12 Flowers Blooming in the Church.mid"
+  },
+  {
+    "id": "299.mid",
+    "file": "/library/299.mid",
+    "variant": "YGM",
+    "title": "Turk's Theme",
+    "disc": 1,
+    "number": 13,
+    "original": "YGM - 1-13 Turk's Theme.mid"
+  },
+  {
+    "id": "300.mid",
+    "file": "/library/300.mid",
+    "variant": "YGM",
+    "title": "Underneath the Rotting Pizza",
+    "disc": 1,
+    "number": 14,
+    "original": "YGM - 1-14 Underneath the Rotting Pizza.mid"
+  },
+  {
+    "id": "301.mid",
+    "file": "/library/301.mid",
+    "variant": "YGM",
+    "title": "Opressed People",
+    "disc": 1,
+    "number": 15,
+    "original": "YGM - 1-15 Opressed People.mid"
+  },
+  {
+    "id": "302.mid",
+    "file": "/library/302.mid",
+    "variant": "YGM",
+    "title": "Honeybee Manor",
+    "disc": 1,
+    "number": 16,
+    "original": "YGM - 1-16 Honeybee Manor.mid"
+  },
+  {
+    "id": "303.mid",
+    "file": "/library/303.mid",
+    "variant": "YGM",
+    "title": "Who Are You",
+    "disc": 1,
+    "number": 17,
+    "original": "YGM - 1-17 Who Are You.mid"
+  },
+  {
+    "id": "304.mid",
+    "file": "/library/304.mid",
+    "variant": "YGM",
+    "title": "Don of the Slums",
+    "disc": 1,
+    "number": 18,
+    "original": "YGM - 1-18 Don of the Slums.mid"
+  },
+  {
+    "id": "305.mid",
+    "file": "/library/305.mid",
+    "variant": "YGM",
+    "title": "Inflitrating ShinRa Tower",
+    "disc": 1,
+    "number": 19,
+    "original": "YGM - 1-19 Inflitrating ShinRa Tower.mid"
+  },
+  {
+    "id": "306.mid",
+    "file": "/library/306.mid",
+    "variant": "YGM",
+    "title": "Still More Fighting",
+    "disc": 1,
+    "number": 20,
+    "original": "YGM - 1-20 Still More Fighting.mid"
+  },
+  {
+    "id": "307.mid",
+    "file": "/library/307.mid",
+    "variant": "YGM",
+    "title": "Red XIII's Theme",
+    "disc": 1,
+    "number": 21,
+    "original": "YGM - 1-21 Red XIII's Theme.mid"
+  },
+  {
+    "id": "308.mid",
+    "file": "/library/308.mid",
+    "variant": "YGM",
+    "title": "Crazy Motorcycle",
+    "disc": 1,
+    "number": 22,
+    "original": "YGM - 1-22 Crazy Motorcycle.mid"
+  },
+  {
+    "id": "309.mid",
+    "file": "/library/309.mid",
+    "variant": "YGM",
+    "title": "Holding My Thoughts in My Heart",
+    "disc": 1,
+    "number": 23,
+    "original": "YGM - 1-23 Holding My Thoughts in My Heart.mid"
+  },
+  {
+    "id": "310.mid",
+    "file": "/library/310.mid",
+    "variant": "YGM",
+    "title": "FFVII Main Theme",
+    "disc": 2,
+    "number": 1,
+    "original": "YGM - 2-01 FFVII Main Theme.mid"
+  },
+  {
+    "id": "311.mid",
+    "file": "/library/311.mid",
+    "variant": "YGM",
+    "title": "Ahead on Our Way",
+    "disc": 2,
+    "number": 2,
+    "original": "YGM - 2-02 Ahead on Our Way.mid"
+  },
+  {
+    "id": "312.mid",
+    "file": "/library/312.mid",
+    "variant": "YGM",
+    "title": "Good Night, Until Tommorow",
+    "disc": 2,
+    "number": 3,
+    "original": "YGM - 2-03 Good Night, Until Tommorow.mid"
+  },
+  {
+    "id": "313.mid",
+    "file": "/library/313.mid",
+    "variant": "YGM",
+    "title": "On That Day, 5 Years Ago",
+    "disc": 2,
+    "number": 4,
+    "original": "YGM - 2-04 On That Day, 5 Years Ago.mid"
+  },
+  {
+    "id": "314.mid",
+    "file": "/library/314.mid",
+    "variant": "YGM",
+    "title": "Farm Boy",
+    "disc": 2,
+    "number": 5,
+    "original": "YGM - 2-05 Farm Boy.mid"
+  },
+  {
+    "id": "315.mid",
+    "file": "/library/315.mid",
+    "variant": "YGM",
+    "title": "Waltz de Chocobo",
+    "disc": 2,
+    "number": 6,
+    "original": "YGM - 2-06 Waltz de Chocobo.mid"
+  },
+  {
+    "id": "316.mid",
+    "file": "/library/316.mid",
+    "variant": "YGM",
+    "title": "Electric de Chocobo",
+    "disc": 2,
+    "number": 7,
+    "original": "YGM - 2-07 Electric de Chocobo.mid"
+  },
+  {
+    "id": "317.mid",
+    "file": "/library/317.mid",
+    "variant": "YGM",
+    "title": "Cinco de Chocobo",
+    "disc": 2,
+    "number": 8,
+    "original": "YGM - 2-08 Cinco de Chocobo.mid"
+  },
+  {
+    "id": "318.mid",
+    "file": "/library/318.mid",
+    "variant": "YGM",
+    "title": "Chasing the Black-Caped Man",
+    "disc": 2,
+    "number": 9,
+    "original": "YGM - 2-09 Chasing the Black-Caped Man.mid"
+  },
+  {
+    "id": "319.mid",
+    "file": "/library/319.mid",
+    "variant": "YGM",
+    "title": "Fortress of the Condor",
+    "disc": 2,
+    "number": 10,
+    "original": "YGM - 2-10 Fortress of the Condor.mid"
+  },
+  {
+    "id": "320.mid",
+    "file": "/library/320.mid",
+    "variant": "YGM",
+    "title": "Rufus's Welcoming Ceremony",
+    "disc": 2,
+    "number": 11,
+    "original": "YGM - 2-11 Rufus's Welcoming Ceremony.mid"
+  },
+  {
+    "id": "321.mid",
+    "file": "/library/321.mid",
+    "variant": "YGM",
+    "title": "It's Difficult to Stand on Both Feet, Isn't It",
+    "disc": 2,
+    "number": 12,
+    "original": "YGM - 2-12 It's Difficult to Stand on Both Feet, Isn't It.mid"
+  },
+  {
+    "id": "322.mid",
+    "file": "/library/322.mid",
+    "variant": "YGM",
+    "title": "Trail of Blood",
+    "disc": 2,
+    "number": 13,
+    "original": "YGM - 2-13 Trail of Blood.mid"
+  },
+  {
+    "id": "323.mid",
+    "file": "/library/323.mid",
+    "variant": "YGM",
+    "title": "J-E-N-O-V-A",
+    "disc": 2,
+    "number": 14,
+    "original": "YGM - 2-14 J-E-N-O-V-A.mid"
+  },
+  {
+    "id": "324.mid",
+    "file": "/library/324.mid",
+    "variant": "YGM",
+    "title": "Conitnue",
+    "disc": 2,
+    "number": 15,
+    "original": "YGM - 2-15 Conitnue.mid"
+  },
+  {
+    "id": "325.mid",
+    "file": "/library/325.mid",
+    "variant": "YGM",
+    "title": "Costa Del Sol",
+    "disc": 2,
+    "number": 16,
+    "original": "YGM - 2-16 Costa Del Sol.mid"
+  },
+  {
+    "id": "326.mid",
+    "file": "/library/326.mid",
+    "variant": "YGM",
+    "title": "Mark of the Traitor",
+    "disc": 2,
+    "number": 17,
+    "original": "YGM - 2-17 Mark of the Traitor.mid"
+  },
+  {
+    "id": "327.mid",
+    "file": "/library/327.mid",
+    "variant": "YGM",
+    "title": "Mining Town",
+    "disc": 2,
+    "number": 18,
+    "original": "YGM - 2-18 Mining Town.mid"
+  },
+  {
+    "id": "328.mid",
+    "file": "/library/328.mid",
+    "variant": "YGM",
+    "title": "Gold Saucer",
+    "disc": 2,
+    "number": 19,
+    "original": "YGM - 2-19 Gold Saucer.mid"
+  },
+  {
+    "id": "329.mid",
+    "file": "/library/329.mid",
+    "variant": "YGM",
+    "title": "Cait Sith's Theme",
+    "disc": 2,
+    "number": 20,
+    "original": "YGM - 2-20 Cait Sith's Theme.mid"
+  },
+  {
+    "id": "330.mid",
+    "file": "/library/330.mid",
+    "variant": "YGM",
+    "title": "Sandy Badlands",
+    "disc": 2,
+    "number": 21,
+    "original": "YGM - 2-21 Sandy Badlands.mid"
+  },
+  {
+    "id": "331.mid",
+    "file": "/library/331.mid",
+    "variant": "YGM",
+    "title": "Cosmo Canyon",
+    "disc": 3,
+    "number": 1,
+    "original": "YGM - 3-01 Cosmo Canyon.mid"
+  },
+  {
+    "id": "332.mid",
+    "file": "/library/332.mid",
+    "variant": "YGM",
+    "title": "Life Stream",
+    "disc": 3,
+    "number": 2,
+    "original": "YGM - 3-02 Life Stream.mid"
+  },
+  {
+    "id": "333.mid",
+    "file": "/library/333.mid",
+    "variant": "YGM",
+    "title": "Great Warrior",
+    "disc": 3,
+    "number": 3,
+    "original": "YGM - 3-03 Great Warrior.mid"
+  },
+  {
+    "id": "334.mid",
+    "file": "/library/334.mid",
+    "variant": "YGM",
+    "title": "Descendant of Shinobi",
+    "disc": 3,
+    "number": 4,
+    "original": "YGM - 3-04 Descendant of Shinobi.mid"
+  },
+  {
+    "id": "335.mid",
+    "file": "/library/335.mid",
+    "variant": "YGM",
+    "title": "Those Chosen by the Planet",
+    "disc": 3,
+    "number": 5,
+    "original": "YGM - 3-05 Those Chosen by the Planet.mid"
+  },
+  {
+    "id": "336.mid",
+    "file": "/library/336.mid",
+    "variant": "YGM",
+    "title": "The Nightmare's Beginning",
+    "disc": 3,
+    "number": 6,
+    "original": "YGM - 3-06 The Nightmare's Beginning.mid"
+  },
+  {
+    "id": "337.mid",
+    "file": "/library/337.mid",
+    "variant": "YGM",
+    "title": "Cid's Theme",
+    "disc": 3,
+    "number": 7,
+    "original": "YGM - 3-07 Cid's Theme.mid"
+  },
+  {
+    "id": "338.mid",
+    "file": "/library/338.mid",
+    "variant": "YGM",
+    "title": "Steal the Tiny Bronco!",
+    "disc": 3,
+    "number": 8,
+    "original": "YGM - 3-08 Steal the Tiny Bronco!.mid"
+  },
+  {
+    "id": "339.mid",
+    "file": "/library/339.mid",
+    "variant": "YGM",
+    "title": "Wuati",
+    "disc": 3,
+    "number": 9,
+    "original": "YGM - 3-09 Wuati.mid"
+  },
+  {
+    "id": "340.mid",
+    "file": "/library/340.mid",
+    "variant": "YGM",
+    "title": "Stolen Materia",
+    "disc": 3,
+    "number": 10,
+    "original": "YGM - 3-10 Stolen Materia.mid"
+  },
+  {
+    "id": "341.mid",
+    "file": "/library/341.mid",
+    "variant": "YGM",
+    "title": "Racing Chocobos-Place Your Bets",
+    "disc": 3,
+    "number": 11,
+    "original": "YGM - 3-11 Racing Chocobos-Place Your Bets.mid"
+  },
+  {
+    "id": "342.mid",
+    "file": "/library/342.mid",
+    "variant": "YGM",
+    "title": "Fiddle de Chocobo",
+    "disc": 3,
+    "number": 12,
+    "original": "YGM - 3-12 Fiddle de Chocobo.mid"
+  },
+  {
+    "id": "343.mid",
+    "file": "/library/343.mid",
+    "variant": "YGM",
+    "title": "A Great Success",
+    "disc": 3,
+    "number": 13,
+    "original": "YGM - 3-13 A Great Success.mid"
+  },
+  {
+    "id": "344.mid",
+    "file": "/library/344.mid",
+    "variant": "YGM",
+    "title": "Tango of Tears",
+    "disc": 3,
+    "number": 14,
+    "original": "YGM - 3-14 Tango of Tears.mid"
+  },
+  {
+    "id": "345.mid",
+    "file": "/library/345.mid",
+    "variant": "YGM",
+    "title": "Debut",
+    "disc": 3,
+    "number": 15,
+    "original": "YGM - 3-15 Debut.mid"
+  },
+  {
+    "id": "346.mid",
+    "file": "/library/346.mid",
+    "variant": "YGM",
+    "title": "Interupted by Fireworks",
+    "disc": 3,
+    "number": 16,
+    "original": "YGM - 3-16 Interupted by Fireworks.mid"
+  },
+  {
+    "id": "347.mid",
+    "file": "/library/347.mid",
+    "variant": "YGM",
+    "title": "Forested Temple",
+    "disc": 3,
+    "number": 17,
+    "original": "YGM - 3-17 Forested Temple.mid"
+  },
+  {
+    "id": "348.mid",
+    "file": "/library/348.mid",
+    "variant": "YGM",
+    "title": "You Can Hear the Cry of the Planet",
+    "disc": 3,
+    "number": 18,
+    "original": "YGM - 3-18 You Can Hear the Cry of the Planet.mid"
+  },
+  {
+    "id": "349.mid",
+    "file": "/library/349.mid",
+    "variant": "YGM",
+    "title": "Aerith's Theme",
+    "disc": 3,
+    "number": 19,
+    "original": "YGM - 3-19 Aerith's Theme.mid"
+  },
+  {
+    "id": "350.mid",
+    "file": "/library/350.mid",
+    "variant": "YGM",
+    "title": "Buried in the Snow",
+    "disc": 3,
+    "number": 20,
+    "original": "YGM - 3-20 Buried in the Snow.mid"
+  },
+  {
+    "id": "351.mid",
+    "file": "/library/351.mid",
+    "variant": "YGM",
+    "title": "The Great Northern Cave",
+    "disc": 3,
+    "number": 21,
+    "original": "YGM - 3-21 The Great Northern Cave.mid"
+  },
+  {
+    "id": "352.mid",
+    "file": "/library/352.mid",
+    "variant": "YGM",
+    "title": "Reunion",
+    "disc": 3,
+    "number": 22,
+    "original": "YGM - 3-22 Reunion.mid"
+  },
+  {
+    "id": "353.mid",
+    "file": "/library/353.mid",
+    "variant": "YGM",
+    "title": "Who Am I",
+    "disc": 3,
+    "number": 23,
+    "original": "YGM - 3-23 Who Am I.mid"
+  },
+  {
+    "id": "354.mid",
+    "file": "/library/354.mid",
+    "variant": "YGM",
+    "title": "ShinRa Army Wages a Full Scale Attack",
+    "disc": 4,
+    "number": 1,
+    "original": "YGM - 4-01 ShinRa Army Wages a Full Scale Attack.mid"
+  },
+  {
+    "id": "355.mid",
+    "file": "/library/355.mid",
+    "variant": "YGM",
+    "title": "Weapon Raid",
+    "disc": 4,
+    "number": 2,
+    "original": "YGM - 4-02 Weapon Raid.mid"
+  },
+  {
+    "id": "356.mid",
+    "file": "/library/356.mid",
+    "variant": "YGM",
+    "title": "Highwind Takes to the Skies",
+    "disc": 4,
+    "number": 3,
+    "original": "YGM - 4-03 Highwind Takes to the Skies.mid"
+  },
+  {
+    "id": "357.mid",
+    "file": "/library/357.mid",
+    "variant": "YGM",
+    "title": "A Secret, Sleeping in the Deep Sea",
+    "disc": 4,
+    "number": 4,
+    "original": "YGM - 4-04 A Secret, Sleeping in the Deep Sea.mid"
+  },
+  {
+    "id": "358.mid",
+    "file": "/library/358.mid",
+    "variant": "YGM",
+    "title": "Parochial Town",
+    "disc": 4,
+    "number": 5,
+    "original": "YGM - 4-05 Parochial Town.mid"
+  },
+  {
+    "id": "359.mid",
+    "file": "/library/359.mid",
+    "variant": "YGM",
+    "title": "Off the Edge of Dispair",
+    "disc": 4,
+    "number": 6,
+    "original": "YGM - 4-06 Off the Edge of Dispair.mid"
+  },
+  {
+    "id": "360.mid",
+    "file": "/library/360.mid",
+    "variant": "YGM",
+    "title": "On the Other Side of the Mountain",
+    "disc": 4,
+    "number": 7,
+    "original": "YGM - 4-07 On the Other Side of the Mountain.mid"
+  },
+  {
+    "id": "361.mid",
+    "file": "/library/361.mid",
+    "variant": "YGM",
+    "title": "Hurry Faster!",
+    "disc": 4,
+    "number": 8,
+    "original": "YGM - 4-08 Hurry Faster!.mid"
+  },
+  {
+    "id": "362.mid",
+    "file": "/library/362.mid",
+    "variant": "YGM",
+    "title": "Sending a Dream Into the Universe",
+    "disc": 4,
+    "number": 9,
+    "original": "YGM - 4-09 Sending a Dream Into the Universe.mid"
+  },
+  {
+    "id": "363.mid",
+    "file": "/library/363.mid",
+    "variant": "YGM",
+    "title": "The Countdown Begins",
+    "disc": 4,
+    "number": 10,
+    "original": "YGM - 4-10 The Countdown Begins.mid"
+  },
+  {
+    "id": "364.mid",
+    "file": "/library/364.mid",
+    "variant": "YGM",
+    "title": "If You Open Your Heart...",
+    "disc": 4,
+    "number": 11,
+    "original": "YGM - 4-11 If You Open Your Heart....mid"
+  },
+  {
+    "id": "365.mid",
+    "file": "/library/365.mid",
+    "variant": "YGM",
+    "title": "The Makou Cannon is Fired ~ ShinRa Explodes",
+    "disc": 4,
+    "number": 12,
+    "original": "YGM - 4-12 The Makou Cannon is Fired ~ ShinRa Explodes.mid"
+  },
+  {
+    "id": "366.mid",
+    "file": "/library/366.mid",
+    "variant": "YGM",
+    "title": "Judgement Day",
+    "disc": 4,
+    "number": 13,
+    "original": "YGM - 4-13 Judgement Day.mid"
+  },
+  {
+    "id": "367.mid",
+    "file": "/library/367.mid",
+    "variant": "YGM",
+    "title": "Jenova Absolute",
+    "disc": 4,
+    "number": 14,
+    "original": "YGM - 4-14 Jenova Absolute.mid"
+  },
+  {
+    "id": "368.mid",
+    "file": "/library/368.mid",
+    "variant": "YGM",
+    "title": "The Birth of God",
+    "disc": 4,
+    "number": 15,
+    "original": "YGM - 4-15 The Birth of God.mid"
+  },
+  {
+    "id": "369.mid",
+    "file": "/library/369.mid",
+    "variant": "YGM",
+    "title": "One Winged Angel",
+    "disc": 4,
+    "number": 16,
+    "original": "YGM - 4-16 One Winged Angel.mid"
+  },
+  {
+    "id": "370.mid",
+    "file": "/library/370.mid",
+    "variant": "YGM",
+    "title": "World Crisis",
+    "disc": 4,
+    "number": 17,
+    "original": "YGM - 4-17 World Crisis.mid"
+  },
+  {
+    "id": "371.mid",
+    "file": "/library/371.mid",
+    "variant": "YGM",
+    "title": "Staff Roll",
+    "disc": 4,
+    "number": 18,
+    "original": "YGM - 4-18 Staff Roll.mid"
+  },
+  {
+    "id": "372.mid",
+    "file": "/library/372.mid",
+    "variant": "YGM",
+    "title": "Bonus - Bombing Mission",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Bombing Mission.mid"
+  },
+  {
+    "id": "373.mid",
+    "file": "/library/373.mid",
+    "variant": "YGM",
+    "title": "Bonus - Comical",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Comical.mid"
+  },
+  {
+    "id": "374.mid",
+    "file": "/library/374.mid",
+    "variant": "YGM",
+    "title": "Bonus - FFVII Main Theme Second Half",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - FFVII Main Theme Second Half.mid"
+  },
+  {
+    "id": "375.mid",
+    "file": "/library/375.mid",
+    "variant": "YGM",
+    "title": "Bonus - Hearthbeat",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Hearthbeat.mid"
+  },
+  {
+    "id": "376.mid",
+    "file": "/library/376.mid",
+    "variant": "YGM",
+    "title": "Bonus - Highwind Takes to the Skies Intro",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Highwind Takes to the Skies Intro.mid"
+  },
+  {
+    "id": "377.mid",
+    "file": "/library/377.mid",
+    "variant": "YGM",
+    "title": "Bonus - Short Fanfare",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Short Fanfare.mid"
+  },
+  {
+    "id": "378.mid",
+    "file": "/library/378.mid",
+    "variant": "YGM",
+    "title": "Bonus - Those Chosen by the Planet No Intro",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Those Chosen by the Planet No Intro.mid"
+  },
+  {
+    "id": "379.mid",
+    "file": "/library/379.mid",
+    "variant": "YGM",
+    "title": "Bonus - Unknown 1",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Unknown 1.mid"
+  },
+  {
+    "id": "380.mid",
+    "file": "/library/380.mid",
+    "variant": "YGM",
+    "title": "Bonus - Unknown 2",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Unknown 2.mid"
+  },
+  {
+    "id": "381.mid",
+    "file": "/library/381.mid",
+    "variant": "YGM",
+    "title": "Bonus - Unknown 3",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Unknown 3.mid"
+  },
+  {
+    "id": "382.mid",
+    "file": "/library/382.mid",
+    "variant": "YGM",
+    "title": "Bonus - Ygm060",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Ygm060.mid"
+  },
+  {
+    "id": "383.mid",
+    "file": "/library/383.mid",
+    "variant": "YGM",
+    "title": "Bonus - Ygm061",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Ygm061.mid"
+  },
+  {
+    "id": "384.mid",
+    "file": "/library/384.mid",
+    "variant": "YGM",
+    "title": "Bonus - Ygm079",
+    "disc": 0,
+    "number": 0,
+    "original": "YGM - Bonus - Ygm079.mid"
+  }
+]
