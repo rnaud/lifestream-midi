@@ -25,6 +25,15 @@ test('Pages build includes playable soundtrack variants and demo with subpath-sa
     const module = new URL('src/'+file,dist), source=await readFile(module,'utf8');
     for(const match of source.matchAll(/from ['"](\.\/?[^'"]+)['"]/g)) await readFile(new URL(match[1],module));
   }
+  assert.ok(WebAssembly.validate(await readFile(new URL('src/voice.wasm',dist))));
+  const version=html.match(/app\.js\?v=([a-f0-9]{12})/)[1];
+  for(const file of ['index.html',...(await readdir(new URL('src/',dist))).filter(f=>f.endsWith('.js')).map(f=>'src/'+f)]){
+    const path=new URL(file,dist),source=await readFile(path,'utf8');
+    for(const match of source.matchAll(/['"](\.\/?[^'"\s]+\.(?:js|css|wasm))(?:\?v=([^'"\s]+))?['"]/g)){
+      assert.equal(match[2],version,`${file}: dependency must use deployment revision`);
+      await readFile(new URL(match[1],path));
+    }
+  }
   const library = JSON.parse(await readFile(new URL('library/index.json', dist)));
   assert.equal(library.length, 556); // 384 FFVII + 171 OoT + original demo.
   assert.equal(library.filter(item => item.collection === 'oot').length, 171);

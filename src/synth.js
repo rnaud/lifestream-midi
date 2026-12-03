@@ -24,13 +24,13 @@ export function createRenderPlan(song,options={}){
 }
 
 // Full offline rendering remains intentional. No streaming, caching, or listening-lab UI.
-export function renderAudio(song,options={},onProgress=()=>{}){
+export function renderAudio(song,options={},onProgress=()=>{},accelerator=null){
   const sampleRate=options.sampleRate||32000;
   if(!Number.isFinite(sampleRate)||sampleRate<8000||sampleRate>96000)throw new Error('Unsupported sample rate.');
   const maxDuration=Math.min(song.duration,options.maxDuration??song.duration),duration=maxDuration+4;
   if(!Number.isFinite(duration)||duration<=0||duration*sampleRate>18000000)throw new Error('This render is too long for the selected quality. Try a shorter MIDI file.');
-  const length=Math.ceil(duration*sampleRate),left=new Float32Array(length),right=new Float32Array(length);
-  const wood=new Float32Array(length),metal=new Float32Array(length);
+  const length=Math.ceil(duration*sampleRate);
+  const {left,right,wood,metal}=accelerator?accelerator.allocate(length,sampleRate,SINE):{left:new Float32Array(length),right:new Float32Array(length),wood:new Float32Array(length),metal:new Float32Array(length)};
   const {analysis,palette,plan}=createRenderPlan(song,options);
   const brilliance=clamp(options.brightness??palette.brightness,0,1),space=clamp(options.space??palette.space,0,1);
   const resonance=clamp(options.resonance??.4,0,1),mix=options.mix||{},smart=options.arrangement!==false;
@@ -75,9 +75,8 @@ export function renderAudio(song,options={},onProgress=()=>{}){
       const ring=new Float32Array(ringSize);let ringPos=0,ringFilter=0;
       if(ringSize)for(let i=0;i<ringSize;i++)ring[i]=noise()*(.5+.4*e.excitation)*Math.sin(Math.PI*i/ringSize);
       const body=voice.body==='metal'?metal:wood;
-      for(let j=0;j<count;j++){
+      function updateControls(j,transientAtBlock){
         const t=j/sampleRate,at=note.start+t;
-        if((j&63)===0){
           while(ai+1<auto.length&&auto[ai+1].time<=at)state=auto[++ai];
           const vibrato=sustained?(.005+.12*e.vibrato)*Math.min(1,t*2):.002;
           const glide=glideTime?Math.min(1,t/glideTime):1;
@@ -98,10 +97,28 @@ export function renderAudio(song,options={},onProgress=()=>{}){
               const freq=ratio*hz,formant=650+sin(at*.3)*90;
               weight*=.35+1.2*Math.exp(-(((freq-formant)/330)**2))+.8*Math.exp(-(((freq-1250)/550)**2));
             }
-            if(voice.engine==='brass')weight*=h?(.3+.7*Math.min(1,t/.09))*(.6+.4*transient):1;
+            if(voice.engine==='brass')weight*=h?(.3+.7*Math.min(1,t/.09))*(.6+.4*transientAtBlock):1;
             weights[h]=weight;
           }
+      }
+      if(accelerator){
+        const controls=accelerator.prepare(count,ratios,voice.harmonics,partials,partialDecay,ring),stride=6+ratios.length;
+        for(let j=0;j<count;j+=64){
+          updateControls(j,Math.pow(transientFactor,j));
+          const at=(j>>6)*stride;
+          controls.set([increment,targetVolume,panL,panR,timbre,swell],at);controls.set(weights,at+6);
         }
+        // Packed f64 config: sustained, hold, attack, amp, release/attack/transient/sustain
+        // factors, initial volume/phase, detune, drive, send, frequency, FM ratio/index,
+        // excitation, onset, ring length, partial count, RNG seed, decay time.
+        const initialState=auto.findLast(s=>s.time<=note.start)||auto[0];
+        accelerator.render([+sustained,hold,attack,amp,releaseFactor,attackNoiseFactor,transientFactor,sustainFactor,
+          initialState.volume*initialState.expression,(note.channel*.137)%1,1+(voice.detune||0)*(.6+palette.motion),
+          (voice.drive||0)+palette.drive,voice.send,baseHz,voice.ratio||1,voice.index||0,e.excitation,note.start,
+          ringSize,ratios.length,((index+1)*2654435761+note.pitch*97)>>>0,decayTime],voice.engine,voice.body==='metal'?'metal':'wood',start,count,sampleRate);
+      }else for(let j=0;j<count;j++){
+        const t=j/sampleRate,at=note.start+t;
+        if((j&63)===0)updateControls(j,transient);
         volume+=(targetVolume-volume)*.003;
         const attackEnv=Math.min(1,t/Math.max(.001,attack));
         if(t>hold)tailEnv*=releaseFactor;
@@ -164,7 +181,7 @@ export function renderAudio(song,options={},onProgress=()=>{}){
   for(let i=0;i<length;i++){const fade=Math.min(1,(length-1-i)/(sampleRate*.1));left[i]*=masterGain*fade;right[i]*=masterGain*fade;}
   left[length-1]=0;right[length-1]=0;
   onProgress({progress:1,stage:'Ready to play'});
-  return {left,right,sampleRate,duration,stats:{peak:peak*masterGain,rms:Math.sqrt(energy/(length*2))*masterGain,renderedNotes,voiceCounts,expressionParameters:expressionModelInfo.parameters}};
+  return {left:accelerator?left.slice():left,right:accelerator?right.slice():right,sampleRate,duration,stats:{backend:accelerator?'wasm':'javascript',peak:peak*masterGain,rms:Math.sqrt(energy/(length*2))*masterGain,renderedNotes,voiceCounts,expressionParameters:expressionModelInfo.parameters}};
 }
 
 // Two common nonlinear soundboards: every overlapping note excites the same state.

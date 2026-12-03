@@ -6,11 +6,11 @@ A local MIDI listening room with a fully procedural sound engine. The first prot
 
 The [hosted player](https://rnaud.github.io/lifestream-midi/) includes **384 playable Final Fantasy VII MIDI files** across GM, AWE, XG, and YGM variants, **171 Ocarina of Time MIDI arrangements and remixes** from [Zelda Dungeon](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Midis), plus **First light**, a short original demo. It opens on the GM version of Prelude. Use the Collection selector to switch soundtracks, then pick a track and press Play. Zelda opens on Title Theme 1; its variant selector filters Arrangements or Remixes. FFVII retains its GM/AWE/XG/YGM editions. You can also use **Import your MIDI**; imported files remain in browser memory and are not uploaded to GitHub or another service.
 
-Every push to `main` runs tests, builds an allowlisted static bundle, and deploys it using `.github/workflows/pages.yml`. The repository's Pages source must be **GitHub Actions**. `npm run build` writes `dist/`, containing the app, indexed playable soundtrack files, and the original demo. The ZIP archive and rendered recordings remain excluded from both Git and deployment.
+Every push to `main` recompiles and verifies the checked-in WebAssembly module, runs tests, builds an allowlisted static bundle, and deploys it using `.github/workflows/pages.yml`. The repository's Pages source must be **GitHub Actions**. `npm run build` writes `dist/`, containing the app, indexed playable soundtrack files, and the original demo. The ZIP archive and rendered recordings remain excluded from both Git and deployment.
 
 ## Run
 
-Requires Node.js 20 or later. No npm packages or external sound assets are required.
+Requires Node.js 20 or later. The shipped player has no runtime npm dependencies or external sound assets. The precompiled WebAssembly module is included, so ordinary development and static builds need only Node.js. Recompiling it requires the pinned development compiler (`npm ci`).
 
 ```sh
 npm run dev
@@ -51,7 +51,9 @@ The ZIP archive is ignored by Git; the extracted MIDI files and index are tracke
 
 **The expression controller is a trained 872-parameter neural network**, with 18 inputs, 32 hidden units, and eight outputs controlling brightness, excitation, attack, release, vibrato, swell, decay, and legato. It was trained on 4,096 synthetic examples from a designed articulation teacher, with 768 held-out examples. It has not learned from recordings or human preferences; validation measures reproduction of the teacher, not perceived musical quality. See the [model card](models/README.md) and [validation report](models/expression-report.json).
 
-`src/render-worker.js` keeps the interface responsive during full offline rendering. Playback uses a stereo Web Audio buffer, preserving note tails and effect state when seeking. A peak-based master gain keeps output below 0.88 full scale. Sound edits require a new render; there is no streaming render cache or listening-lab feature.
+`assembly/voice.ts` compiles to the approximately 5 KB `src/voice.wasm` module. It accelerates the sample loops for all 19 pitched instruments. JavaScript prepares MIDI automation and learned articulation controls every 64 samples; each note crosses into WebAssembly once. Percussion, arrangement analysis, shared resonance, and room effects remain JavaScript. Synthesis uses double precision state and float32 audio buffers to preserve the reference sound.
+
+`src/render-worker.js` keeps the interface responsive during full offline rendering. It loads WebAssembly automatically, falls back to JavaScript if loading, compilation, memory allocation, or execution fails, and reports the selected engine and render time. Its memory arena is reused within a render, bounded at 512 MiB, and released with the worker. Stereo output is copied once into transferable buffers; memory use still scales with song length. No shared memory, additional hosting headers, or model server is needed. Deployment revisions cover the entire JS/worker/WASM dependency graph to prevent stale browser assets mixing releases. Playback uses a stereo Web Audio buffer, preserving note tails and effect state when seeking. A peak-based master gain keeps output below 0.88 full scale. Sound edits require a new render; there is no streaming render cache or listening-lab feature.
 
 ## Scope and limitations
 
@@ -70,7 +72,7 @@ npm run inspect
 npm run benchmark
 ```
 
-The tests cover MIDI parsing and the full archive, role changes, connected phrases, piano-roll geometry, trained model validation, all 19 distinct voices, shared-body coupling, percussion choking, determinism, mute/solo, peak limits, WAV encoding, and complete static deployment dependencies.
+The 27 tests cover MIDI parsing and the full archive, role changes, connected phrases, piano-roll geometry, trained model validation, all 19 distinct voices, shared-body coupling, percussion choking, determinism, mute/solo, peak limits, WAV encoding, complete static deployment dependencies, WebAssembly parity across instruments/palettes/sample rates, buffer reuse/transfer, and JavaScript fallback after failures.
 
 The full-song 32 kHz benchmark rendered Prelude in 2.6 seconds, Tifa's Theme in 1.8 seconds, and Opening / Bombing Mission in 2.7 seconds on the development machine. Those are Node measurements, not device guarantees. Generated WAVs and measurements go into ignored `artifacts/`.
 
@@ -84,3 +86,14 @@ npm test
 Training regenerates the shipped weights and validation report with a fixed seed. The useful next research step is to gather listening feedback and improve the teacher or training targets; a low prediction error alone cannot establish better sound.
 
 The supplied archive credits Nobuo Uematsu, various MIDI sequencers, and Mirsoft. The soundtrack is included in the repository and hosted player at the project owner's request. See [collection attribution](public/library/README.md).
+
+## WebAssembly development
+
+```sh
+npm ci
+npm run build:wasm
+npm test
+npm run benchmark:wasm
+```
+
+AssemblyScript is pinned in the lockfile and used only during development/CI. The `.wasm` binary is committed; CI recompiles it and checks for drift. The benchmark alternates JavaScript and WASM render order over three full-song trials for six FFVII/Zelda tracks at 32 kHz, compares every output sample, and records medians and raw timings in `artifacts/wasm-benchmark.json`. Timings include arena allocation and output copies; network latency is excluded. See [benchmark measurements](assembly/BENCHMARK.md).

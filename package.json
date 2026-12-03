@@ -10,7 +10,14 @@
     "train:expression": "node scripts/train-expression.mjs",
     "test": "node --test test/*.test.mjs",
     "inspect": "node scripts/inspect.mjs",
-    "benchmark": "node scripts/benchmark.mjs --full"
+    "benchmark": "node scripts/benchmark.mjs --full",
+    "build:wasm": "asc assembly/voice.ts --outFile src/voice.wasm --runtime stub --optimizeLevel 3 --shrinkLevel 0 --maximumMemory 8192",
+    "benchmark:wasm": "node scripts/benchmark-wasm.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "assemblyscript": "0.28.21"
+  }
 }

@@ -20,6 +20,9 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - run: npm ci
+      - run: npm run build:wasm
+      - run: git diff --exit-code -- src/voice.wasm
       - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5

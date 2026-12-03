@@ -49,6 +49,7 @@ function updatePlayButton() {
 function cancelRender() { if (worker) { worker.terminate(); worker = null; } $('#render-progress').style.width = '0'; updatePlayButton(); }
 function invalidate(message = 'Sound updated · press play to render') {
   pause(); cancelRender(); rendered = null; audioBuffer = null; wavePeaks = null; offset = 0;
+  updatePlayButton(); $('#engine-name').textContent = 'Synthesis + learned expression';
   $('#export').disabled = true; status(message); $('#visual-status').textContent = 'READY TO RENDER';
 }
 async function loadSong(item) {
@@ -175,6 +176,7 @@ function renderSong() {
     if (data.type === 'error') { cancelRender(); notice(data.message); status('Render failed · try another piece'); $('#visual-status').textContent = 'RENDER FAILED'; }
     if (data.type === 'complete') {
       worker.terminate(); worker = null; rendered = data;
+      $('#engine-name').textContent = `${data.stats.backend === 'wasm' ? 'WebAssembly' : 'JavaScript'} · ${data.stats.renderSeconds.toFixed(1)}s render`;
       audioBuffer = audioContext.createBuffer(2, data.left.length, data.sampleRate);
       audioBuffer.copyToChannel(data.left, 0); audioBuffer.copyToChannel(data.right, 1);
       $('#seek').max = audioBuffer.duration; $('#duration').textContent = formatTime(audioBuffer.duration);

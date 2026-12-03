@@ -1,0 +1,137 @@
+{
+  "runtime": "v24.22.2",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "wasmBytes": 5042,
+  "compileMilliseconds": 0.1419169999999994,
+  "rounds": 3,
+  "sampleRate": 32000,
+  "results": [
+    {
+      "title": "Prelude",
+      "audioSeconds": 160.5609375000001,
+      "javascriptSeconds": 2.6194130000000007,
+      "wasmSeconds": 1.4119610000000002,
+      "speedup": 1.8551595971843415,
+      "peakSampleDifference": 0,
+      "rmsSampleDifference": 0,
+      "trials": {
+        "javascript": [
+          2.6863715829999997,
+          2.6070745830000006,
+          2.6194130000000007
+        ],
+        "wasm": [
+          1.4087851669999996,
+          1.4119610000000002,
+          1.4140147909999996
+        ]
+      }
+    },
+    {
+      "title": "Tifa's Theme",
+      "audioSeconds": 151.00000000000006,
+      "javascriptSeconds": 1.9556372499999997,
+      "wasmSeconds": 0.9506804159999992,
+      "speedup": 2.0570921805966824,
+      "peakSampleDifference": 0,
+      "rmsSampleDifference": 0,
+      "trials": {
+        "javascript": [
+          1.9556372499999997,
+          1.9576822080000003,
+          1.9437959169999994
+        ],
+        "wasm": [
+          0.9517091250000013,
+          0.948158125,
+          0.9506804159999992
+        ]
+      }
+    },
+    {
+      "title": "Opening ~ Bombing Mission",
+      "audioSeconds": 226.4887359999917,
+      "javascriptSeconds": 2.96451425,
+      "wasmSeconds": 1.5900124159999978,
+      "speedup": 1.8644598118660252,
+      "peakSampleDifference": 0,
+      "rmsSampleDifference": 0,
+      "trials": {
+        "javascript": [
+          3.0510200000000003,
+          2.96451425,
+          2.962437958999999
+        ],
+        "wasm": [
+          1.5956012499999996,
+          1.5891856249999983,
+          1.5900124159999978
+        ]
+      }
+    },
+    {
+      "title": "Title Theme 1",
+      "audioSeconds": 85.08109999999985,
+      "javascriptSeconds": 0.7020241660000028,
+      "wasmSeconds": 0.3946114579999994,
+      "speedup": 1.7790263099760368,
+      "peakSampleDifference": 0,
+      "rmsSampleDifference": 0,
+      "trials": {
+        "javascript": [
+          1.028804250000001,
+          0.6647078330000004,
+          0.7020241660000028
+        ],
+        "wasm": [
+          0.3946114579999994,
+          0.3671589999999996,
+          0.40433341600000133
+        ]
+      }
+    },
+    {
+      "title": "Gerudo Valley 1",
+      "audioSeconds": 161.99999999999943,
+      "javascriptSeconds": 2.240345291999998,
+      "wasmSeconds": 1.3832614580000009,
+      "speedup": 1.6196108689670414,
+      "peakSampleDifference": 0,
+      "rmsSampleDifference": 0,
+      "trials": {
+        "javascript": [
+          3.4270360419999997,
+          2.2359965410000004,
+          2.240345291999998
+        ],
+        "wasm": [
+          1.4505902910000004,
+          1.3810069579999982,
+          1.3832614580000009
+        ]
+      }
+    },
+    {
+      "title": "Lost Woods 2",
+      "audioSeconds": 386.978799999984,
+      "javascriptSeconds": 12.407628041999997,
+      "wasmSeconds": 4.618481874999998,
+      "speedup": 2.686516560596008,
+      "peakSampleDifference": 0,
+      "rmsSampleDifference": 0,
+      "trials": {
+        "javascript": [
+          11.778446666999997,
+          12.407628041999997,
+          12.479416041999997
+        ],
+        "wasm": [
+          4.617068500000001,
+          4.618481874999998,
+          4.632013334000003
+        ]
+      }
+    }
+  ]
+}
