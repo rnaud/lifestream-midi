@@ -1,4 +1,4 @@
-import { instruments, palettes, resolvePalette, chooseInstrument } from './instruments.js';
+import { instruments, palettes, resolvePalette, instrumentFor, shapeVoice } from './instruments.js';
 import { analyzeSong, roleAt, balanceAt } from './arrangement.js';
 import { predictExpression, expressionModelInfo } from './expression.js';
 export { palettes } from './instruments.js';
@@ -14,7 +14,7 @@ export function createRenderPlan(song,options={}){
   const analysis=song.analysis || analyzeSong(song), palette=resolvePalette(options.palette),mix=options.mix||{};
   const plan=song.notes.map((note,index)=>{
     const role=roleAt(analysis,note.channel,note.start,mix[note.channel]?.role);
-    const instrument=chooseInstrument(note,role,palette,mix[note.channel]?.instrument);
+    const instrument=instrumentFor(note,analysis,palette,mix[note.channel]);
     const context=analysis.contexts[index];
     const bin=analysis.bins[Math.min(analysis.bins.length-1,Math.floor(note.start/analysis.window))];
     const expression=predictExpression(note,context,role,instruments[instrument]?.engine || 'drums',bin?.density||0,options.expression??.75);
@@ -50,17 +50,17 @@ export function renderAudio(song,options={},onProgress=()=>{},accelerator=null){
       if(note.pitch===46){const at=hatTimes.find(t=>t>note.start+.001);if(at!==undefined)choke=at-note.start;}
       renderDrum(note,{left,right,start,sampleRate,palette,automation:song.automation[note.channel],gain:(setting.gain??1)*palette.balance.percussion,choke});
     }else{
-      const sustained=isSustained(voice.engine);
+      const sustained=isSustained(voice.engine),shape=shapeVoice(voice,note);
       const hold=Math.min(note.duration,maxDuration-note.start);
-      const tail=voice.release*palette.release*(.55+e.release*.9);
+      const tail=voice.release*shape.release*palette.release*(.55+e.release*.9);
       const count=Math.min(length-start,Math.ceil((hold+tail)*sampleRate));
       const noise=rng((index+1)*2654435761+note.pitch*97);
       const baseHz=440*2**((note.pitch-69)/12),previousHz=context.legatoFrom===null?baseHz:440*2**((context.legatoFrom-69)/12);
       const linked=sustained&&context.legatoFrom!==null;
       const glideTime=linked?(.012+e.legato*.03):0;
-      const attack=voice.attack*(.45+e.attack*1.4)*(linked?.35:1);
-      const amp=note.velocity**1.25*voice.level*(setting.gain??1)*.2;
-      const decayTime=voice.decay*(.65+e.decay*.8),releaseFactor=Math.exp(-9/(tail*sampleRate));
+      const attack=voice.attack*shape.attack*(.45+e.attack*1.4)*(linked?.35:1);
+      const amp=note.velocity**1.25*voice.level*shape.level*(setting.gain??1)*.2;
+      const decayTime=voice.decay*shape.decay*(.65+e.decay*.8),releaseFactor=Math.exp(-9/(tail*sampleRate));
       const attackNoiseFactor=Math.exp(-1/(sampleRate*(.008+e.excitation*.024)));
       const transientFactor=Math.exp(-1/(sampleRate*(.055+e.excitation*.12)));
       let tailEnv=1,attackNoise=1,transient=1,noiseLP=0,phase=0,phase2=(note.channel*.137)%1;
@@ -74,6 +74,12 @@ export function renderAudio(song,options={},onProgress=()=>{},accelerator=null){
       const ringSize=voice.engine==='string'?Math.ceil(sampleRate/Math.max(8,Math.min(baseHz,previousHz)))+4:0;
       const ring=new Float32Array(ringSize);let ringPos=0,ringFilter=0;
       if(ringSize)for(let i=0;i<ringSize;i++)ring[i]=noise()*(.5+.4*e.excitation)*Math.sin(Math.PI*i/ringSize);
+      if(ringSize){
+        // Remove DC from the excitation so a pluck does not start with a low thump.
+        const mean=ring.reduce((a,b)=>a+b,0)/ring.length;
+        for(let i=0;i<ring.length;i++)ring[i]-=mean;
+      }
+      let stringDelay=2,stringFeedback=0;
       const body=voice.body==='metal'?metal:wood;
       function updateControls(j,transientAtBlock){
         const t=j/sampleRate,at=note.start+t;
@@ -87,8 +93,13 @@ export function renderAudio(song,options={},onProgress=()=>{},accelerator=null){
           targetVolume=state.volume*state.expression*roleGain;
           const pan=role==='bass'&&smart?.5+(state.pan-.5)*.25:state.pan;
           panL=Math.cos(pan*Math.PI/2);panR=Math.sin(pan*Math.PI/2);
-          timbre=clamp(brilliance*.45+voice.brightness*.25+e.brightness*.3,0,1);
+          timbre=clamp(brilliance*.45+voice.brightness*.25+e.brightness*.3+shape.brightness,0,1);
           if(smart&&(role==='harmony'||role==='texture'))timbre*=.88;
+          if(voice.engine==='string'){
+            const alpha=.45+timbre*.48;
+            stringDelay=clamp(1/increment-(1-alpha)/alpha,2,ringSize-2);
+            stringFeedback=Math.exp(-3/(decayTime*Math.max(10,increment*sampleRate)));
+          }
           swell=sustained?1+(e.swell-.35)*.32*Math.sin(Math.PI*Math.min(1,t/Math.max(.2,hold))):1;
           for(let h=0;h<ratios.length;h++){
             const ratio=ratios[h];
@@ -102,20 +113,20 @@ export function renderAudio(song,options={},onProgress=()=>{},accelerator=null){
           }
       }
       if(accelerator){
-        const controls=accelerator.prepare(count,ratios,voice.harmonics,partials,partialDecay,ring),stride=6+ratios.length;
+        const controls=accelerator.prepare(count,ratios,voice.harmonics,partials,partialDecay,ring),stride=8+ratios.length;
         for(let j=0;j<count;j+=64){
           updateControls(j,Math.pow(transientFactor,j));
           const at=(j>>6)*stride;
-          controls.set([increment,targetVolume,panL,panR,timbre,swell],at);controls.set(weights,at+6);
+          controls.set([increment,targetVolume,panL,panR,timbre,swell,stringDelay,stringFeedback],at);controls.set(weights,at+8);
         }
         // Packed f64 config: sustained, hold, attack, amp, release/attack/transient/sustain
         // factors, initial volume/phase, detune, drive, send, frequency, FM ratio/index,
-        // excitation, onset, ring length, partial count, RNG seed, decay time.
+        // excitation, onset, ring length, partial count, RNG seed, decay time, attack noise level, breath level.
         const initialState=auto.findLast(s=>s.time<=note.start)||auto[0];
         accelerator.render([+sustained,hold,attack,amp,releaseFactor,attackNoiseFactor,transientFactor,sustainFactor,
           initialState.volume*initialState.expression,(note.channel*.137)%1,1+(voice.detune||0)*(.6+palette.motion),
           (voice.drive||0)+palette.drive,voice.send,baseHz,voice.ratio||1,voice.index||0,e.excitation,note.start,
-          ringSize,ratios.length,((index+1)*2654435761+note.pitch*97)>>>0,decayTime],voice.engine,voice.body==='metal'?'metal':'wood',start,count,sampleRate);
+          ringSize,ratios.length,((index+1)*2654435761+note.pitch*97)>>>0,decayTime,shape.noise,shape.breath],voice.engine,voice.body==='metal'?'metal':'wood',start,count,sampleRate);
       }else for(let j=0;j<count;j++){
         const t=j/sampleRate,at=note.start+t;
         if((j&63)===0)updateControls(j,transient);
@@ -131,11 +142,11 @@ export function renderAudio(song,options={},onProgress=()=>{},accelerator=null){
           sample=sin(phase+indexFM*sin(phase*voice.ratio))*sustainDecay;
           if(baseHz*3<sampleRate*.42)sample+=sin(phase*3)*.06*timbre*transient;
         }else if(voice.engine==='string'){
-          const delay=clamp(1/increment-.5,2,ringSize-2);
+          const delay=stringDelay;
           let read=(ringPos-delay+ringSize)%ringSize;const a=Math.floor(read),f=read-a;
           sample=ring[a]*(1-f)+ring[(a+1)%ringSize]*f;
           ringFilter+=(sample-ringFilter)*(.45+timbre*.48);
-          ring[ringPos]=ringFilter*Math.exp(-3/(decayTime*Math.max(10,increment*sampleRate)));
+          ring[ringPos]=ringFilter*stringFeedback;
           ringPos=(ringPos+1)%ringSize;
           sample*=1.6;
         }else if(voice.engine==='modal'){
@@ -153,8 +164,8 @@ export function renderAudio(song,options={},onProgress=()=>{},accelerator=null){
         if(voice.engine==='air'||voice.engine==='bow'||attackNoise>.001){
           const raw=noise();noiseLP+=(raw-noiseLP)*(.08+timbre*.22);
           const high=raw-noiseLP;
-          sample+=noiseLP*(voice.engine==='air'?.1:voice.engine==='bow'?.055:0);
-          sample+=(high*.4+noiseLP*.6)*attackNoise*(.015+.04*e.excitation)*(voice.engine==='string'?0:1);
+          sample+=noiseLP*shape.breath;
+          sample+=(high*.4+noiseLP*.6)*attackNoise*(.015+.04*e.excitation)*(voice.engine==='string'?0:shape.noise);
         }
         sample=saturate(sample,(voice.drive||0)+palette.drive)*env*amp*volume;
         left[start+j]+=sample*panL;right[start+j]+=sample*panR;

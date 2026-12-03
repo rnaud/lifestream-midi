@@ -1,4 +1,4 @@
-import { instruments, chooseInstrument, resolvePalette } from './instruments.js';
+import { instruments, instrumentFor, resolvePalette } from './instruments.js';
 import { roleAt } from './arrangement.js';
 export const partColors=['#a8e8bc','#a5cfe7','#d6bfec','#f1cc9a','#a1dbc8','#ebafae','#b5c3ee','#cce39a','#e9b9d9','#8ed7d7','#e0dcaa','#a5b8df','#c1dcae','#e7bba5','#beb3e6','#b3e7d8'];
 const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
@@ -24,7 +24,7 @@ export function createVisualizer(canvas,onIsolate){
     if(!song||!analysis)return;
     const solo=Object.values(mix).some(m=>m.solo),enabled=ch=>!mix[ch]?.mute&&(!solo||mix[ch]?.solo);
     const color=ch=>partColors[Math.max(0,song.parts.findIndex(p=>p.channel===ch))%partColors.length];
-    const voiceName=ch=>{const p=song.parts.find(p=>p.channel===ch),role=roleAt(analysis,ch,time,mix[ch]?.role);const key=chooseInstrument({channel:ch,program:p.programs[0]},role,palette,mix[ch]?.instrument);return instruments[key]?.name||`${palette.kit} drums`;};
+    const voiceName=(ch,program)=>{const p=song.parts.find(p=>p.channel===ch);const key=instrumentFor({channel:ch,program:program??(p.programs.length===1?p.programs[0]:song.notes.findLast(n=>n.channel===ch&&n.start<=time)?.program??p.programs[0])},analysis,palette,mix[ch]);return instruments[key]?.name||`${palette.kit} drums`;};
     if(mode==='piano'){
       const pitches=song.notes.filter(n=>n.channel!==9).map(n=>n.pitch);
       const min=pitches.reduce((m,p)=>Math.min(m,p),60),max=pitches.reduce((m,p)=>Math.max(m,p),72);
@@ -45,7 +45,7 @@ export function createVisualizer(canvas,onIsolate){
         ctx.globalAlpha=enabled(n.channel)?active?1:.65:.12;ctx.fillStyle=color(n.channel);ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=active&&!reducedMotion?8:0;
         ctx.fillRect(box.x,box.y,box.w,box.h);ctx.shadowBlur=0;
         const clipped={x:Math.max(47,box.x),y:Math.max(108,box.y),w:Math.max(0,Math.min(w-18,box.x+box.w)-Math.max(47,box.x)),h:box.h};
-        if(clipped.w>0)hits.push({...clipped,channel:n.channel,label:`${voiceName(n.channel)} · ${pitchName(n.pitch)}`});
+        if(clipped.w>0)hits.push({...clipped,channel:n.channel,label:`${voiceName(n.channel,n.program)} · ${pitchName(n.pitch)}`});
       }
       ctx.globalAlpha=1;ctx.restore();const playX=48+(time-origin)/span*(w-66);ctx.strokeStyle='#d7f8df';ctx.beginPath();ctx.moveTo(playX,108);ctx.lineTo(playX,h-40);ctx.stroke();
     }else{

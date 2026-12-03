@@ -235,3 +235,5 @@ dialog a { color:var(--mint); }
   .library-tools .search { flex:1; }
   .library-tools select { width:134px; }
 }
+
+.interpretation{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px;margin:24px 0;border:1px solid #315249;border-radius:12px;background:#11231f}.interpretation[hidden]{display:none}.interpretation h2{margin:8px 0;font-size:19px}.interpretation p{margin:0;color:#a8bbb5;font-size:13px;line-height:1.6}.interpretation button{flex-shrink:0}@media(max-width:600px){.interpretation{align-items:flex-start;flex-direction:column;gap:16px;padding:18px}}

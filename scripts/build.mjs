@@ -9,7 +9,7 @@ await rm(output, { recursive: true, force: true });
 await mkdir(new URL('src/', output), { recursive: true });
 await mkdir(new URL('library/', output), { recursive: true });
 // Explicit allowlist: publish app assets and indexed MIDI, not archives or recordings.
-const assets = ['index.html', 'src/app.js', 'src/wasm-synth.js', 'src/render-engine.js', 'src/voice.wasm', 'src/collections.js', 'src/midi.js', 'src/synth.js', 'src/render-worker.js', 'src/style.css', 'src/instruments.js', 'src/arrangement.js', 'src/expression.js', 'src/expression-features.js', 'src/expression-model.js', 'src/visualizer.js'];
+const assets = ['index.html', 'src/app.js', 'src/interpretations.js', 'src/wasm-synth.js', 'src/render-engine.js', 'src/voice.wasm', 'src/collections.js', 'src/midi.js', 'src/synth.js', 'src/render-worker.js', 'src/style.css', 'src/instruments.js', 'src/arrangement.js', 'src/expression.js', 'src/expression-features.js', 'src/expression-model.js', 'src/visualizer.js'];
 const content=await Promise.all(assets.map(file=>readFile(new URL('../'+file,import.meta.url))));
 const version=createHash('sha256');for(const bytes of content)version.update(bytes);
 const revision=version.digest('hex').slice(0,12);

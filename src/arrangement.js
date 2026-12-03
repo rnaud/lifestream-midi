@@ -29,7 +29,7 @@ export function analyzeSong(song) {
         const {n,index}=group[i], prev=group[i-1]?.n, next=group[i+1]?.n;
         contexts[index]={prevGap:prev ? n.start-prev.start-prev.duration : 2,nextGap:next ? next.start-n.start-n.duration : 2,
           interval:prev ? n.pitch-prev.pitch : 0,phase:(n.start-start)/Math.max(.1,end-start),
-          legatoFrom:monophonic && prev && n.start-prev.start-prev.duration<.07 && Math.abs(n.pitch-prev.pitch)<=7 ? prev.pitch : null};
+          legatoFrom:monophonic && prev && prev.program===n.program && n.start-prev.start-prev.duration<.07 && Math.abs(n.pitch-prev.pitch)<=7 ? prev.pitch : null};
       }
     }
     for(const {n} of entries) {
@@ -67,6 +67,14 @@ export function analyzeSong(song) {
     const votes={}; for(const b of bins) { const s=b.parts[p.channel]; if(s)votes[s.role]=(votes[s.role]||0)+s.energy+.1; }
     p.role=Object.entries(votes).sort((a,b)=>b[1]-a[1])[0]?.[0] || 'harmony';
   }
+  // A MIDI channel/program is one player. Role estimates may evolve, its identity does not.
+  const voiceRoles={};
+  for(const n of song.notes){
+    const key=`${n.channel}:${n.program}`,votes=voiceRoles[key] ||= {};
+    const role=bins[Math.min(count-1,Math.floor(n.start/window))]?.parts[n.channel]?.role || 'harmony';
+    votes[role]=(votes[role]||0)+Math.min(n.duration,4)*n.velocity+.02;
+  }
+  for(const key of Object.keys(voiceRoles))voiceRoles[key]=Object.entries(voiceRoles[key]).sort((a,b)=>b[1]-a[1])[0][0];
   const average=bins.reduce((a,b)=>a+b.energy,0)/bins.length;
   const sections=[];
   bins.forEach((bin,i)=>{
@@ -79,7 +87,7 @@ export function analyzeSong(song) {
   if(sections.length>1 && sections.at(-1).label==='Flow') sections.at(-1).label='Closing';
   const pitchClasses=Array(12).fill(0);
   for(const n of song.notes) if(n.channel!==9) pitchClasses[n.pitch%12]+=Math.min(n.duration,3)*n.velocity;
-  return {window,bins,parts,contexts,phrases,sections,pitchClasses};
+  return {window,bins,parts,contexts,phrases,sections,pitchClasses,voiceRoles};
 }
 export function roleAt(analysis,channel,time,override) {
   if(channel===9)return 'percussion';
@@ -93,4 +101,10 @@ export function balanceAt(analysis,channel,time,role,palette,enabled=true) {
   const supporting=role==='harmony'||role==='texture'||role==='arpeggio';
   const duck=supporting && peers.some(p=>p.role==='melody') ? 1-clamp((peers.length-3)*.025,0,.22) : 1;
   return (palette.balance[role]||1)*duck/Math.pow(Math.max(1,same),supporting?.2:.08);
+}
+
+export function identityRole(analysis,channel,program,override){
+  if(channel===9)return 'percussion';
+  if(roles.includes(override))return override;
+  return analysis.voiceRoles?.[`${channel}:${program}`] || analysis.parts.find(p=>p.channel===channel)?.role || 'harmony';
 }

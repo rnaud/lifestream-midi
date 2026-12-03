@@ -13,7 +13,7 @@ export function createWasmSynth(instance){
     for(const name of ['left','right','wood','metal'])reserve(name,frames*4);
     reserve('table',sine.byteLength);reserve('config',32*8);
     for(const name of ['ratios','harmonics','partials','decays'])reserve(name,MAX_PARTIALS*8);
-    reserve('controls',Math.ceil(frames/64)*(6+MAX_PARTIALS)*8);
+    reserve('controls',Math.ceil(frames/64)*(8+MAX_PARTIALS)*8);
     reserve('ring',(Math.ceil(sampleRate/8)+4)*4);
     const pages=Math.ceil(at/65536);
     if(pages>8192)throw new Error('Synthesis memory limit exceeded.');
@@ -28,7 +28,7 @@ export function createWasmSynth(instance){
     if(count>length||harmonics.length>MAX_PARTIALS)throw new Error('Voice exceeds synthesis arena.');
     for(const [key,values] of Object.entries({ratios,harmonics,partials,decays}))new Float64Array(memory.buffer,offsets[key],values.length).set(values);
     new Float32Array(memory.buffer,offsets.ring,ring.length).set(ring);
-    return new Float64Array(memory.buffer,offsets.controls,Math.ceil(count/64)*(6+harmonics.length));
+    return new Float64Array(memory.buffer,offsets.controls,Math.ceil(count/64)*(8+harmonics.length));
   }
   function render(config,engine,body,start,count,sampleRate){
     if(start<0||count<0||start+count>length)throw new Error('Voice exceeds output buffer.');

@@ -1,7 +1,8 @@
 import { collections, collectionOf, collectionTracks, collectionVariants } from './collections.js';
+import { interpretationFor, interpretationMix, releaseAuthoredVoices } from './interpretations.js';
 import { parseMidi } from './midi.js';
 import { encodeWav } from './synth.js';
-import { instruments, palettes, chooseInstrument } from './instruments.js';
+import { instruments, palettes, instrumentFor } from './instruments.js';
 import { analyzeSong, roles, roleNames } from './arrangement.js';
 import { createVisualizer, partColors } from './visualizer.js';
 const $ = s => document.querySelector(s);
@@ -13,6 +14,7 @@ let library = [], imported = [], current = null, song = null, songToken = 0;
 let palette = 'crystal', mix = {}, worker = null, rendered = null, audioBuffer = null;
 let audioContext = null, output = null, source = null, playing = false, offset = 0, startedAt = 0, looping = false;
 let wavePeaks = null, noticeTimer;
+let interpretation = null, manualVoices = new Set();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const formatTime = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
 function notice(message) { $('#notice').textContent = message; $('#notice').hidden = false; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => $('#notice').hidden = true, 6500); }
@@ -47,6 +49,17 @@ function updatePlayButton() {
   $('#play').setAttribute('aria-label', worker ? 'Cancel rendering' : playing ? 'Pause' : rendered ? 'Play' : 'Render and play');
 }
 function cancelRender() { if (worker) { worker.terminate(); worker = null; } $('#render-progress').style.width = '0'; updatePlayButton(); }
+function customized(){ if(interpretation) $('#interpretation-state').textContent = 'Customized'; }
+function syncPalette(){ document.querySelectorAll('[data-palette]').forEach(b=>{const selected=b.dataset.palette===palette;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));}); }
+function applyInterpretation(){
+  if(!interpretation)return;
+  palette=interpretation.palette; mix=interpretationMix(interpretation,song); manualVoices.clear();
+  for(const id of ['brightness','space','expression','resonance']){ $('#'+id).value=interpretation[id]; $('#'+id+'-value').textContent=Math.round(interpretation[id]*100)+'%'; }
+  $('#smart-balance').checked=true; syncPalette();
+  $('#interpretation-name').textContent=interpretation.name; $('#interpretation-description').textContent=interpretation.description;
+  $('#interpretation-state').textContent='Track sound'; $('#track-description').textContent=interpretation.description;
+}
+$('#restore-interpretation').onclick=()=>{ applyInterpretation(); invalidate('Track sound restored · press play to render'); renderParts(); };
 function invalidate(message = 'Sound updated · press play to render') {
   pause(); cancelRender(); rendered = null; audioBuffer = null; wavePeaks = null; offset = 0;
   updatePlayButton(); $('#engine-name').textContent = 'Synthesis + learned expression';
@@ -61,11 +74,11 @@ async function loadSong(item) {
     if (response && !response.ok) throw new Error('This MIDI file could not be loaded.');
     const next = parseMidi(item.bytes || await response.arrayBuffer(), item.original || item.title);
     if (token !== songToken) return;
-    song = next; song.analysis = analyzeSong(song); current = item; mix = {}; displayLibrary(); renderParts(); renderSections();
+    song = next; song.analysis = analyzeSong(song); current = item; mix = {}; manualVoices.clear(); interpretation=interpretationFor(item); $('#interpretation').hidden=!interpretation; applyInterpretation(); displayLibrary(); renderParts(); renderSections();
     $('#track-title').textContent = item.title;
     $('#track-kicker').textContent = item.variant === 'Imported' ? 'YOUR MIDI · REIMAGINED' : item.variant === 'Demo' ? 'LIFESTREAM · ORIGINAL DEMO' : `${collections[collectionOf(item)].name.toUpperCase()} · ${item.disc ? `DISC ${String(item.disc).padStart(2, '0')} · ` : ''}${item.variant}`;
     $('.breadcrumb b').textContent = collections[collectionOf(item)].name;
-    $('#track-description').textContent = palettes[palette].description;
+    $('#track-description').textContent = interpretation?.description || palettes[palette].description;
     $('#note-count').textContent = `${song.notes.length.toLocaleString()} notes`;
     $('#part-count').textContent = `${song.parts.length} parts`;
     $('#tempo').textContent = `${Math.round(song.bpm)} BPM${song.tempos.length > 1 ? ' · variable' : ''}`;
@@ -79,7 +92,7 @@ async function loadSong(item) {
 function selectedVoice(part) {
   const analyzed = song.analysis.parts.find(p => p.channel === part.channel);
   const role = mix[part.channel]?.role || analyzed.role;
-  const id = chooseInstrument({channel:part.channel,program:part.programs[0]}, role, palettes[palette], mix[part.channel]?.instrument);
+  const id = instrumentFor({channel:part.channel,program:part.programs[0]}, song.analysis, palettes[palette], mix[part.channel]);
   return { id, role, name: instruments[id]?.name || `${palettes[palette].kit === 'glass' ? 'Glass' : palettes[palette].kit === 'machine' ? 'Machine' : 'Brush'} percussion` };
 }
 function renderParts() {
@@ -95,7 +108,7 @@ function renderParts() {
     for (const [key, label] of [['mute', 'M'], ['solo', 'S']]) {
       const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(mix[part.channel][key]));
       b.setAttribute('aria-label', `${key === 'mute' ? 'Mute' : 'Solo'} channel ${part.channel + 1}`);
-      b.onclick = () => { mix[part.channel][key] = !mix[part.channel][key]; b.setAttribute('aria-pressed', String(mix[part.channel][key])); invalidate(); renderLegend(); };
+      b.onclick = () => { customized(); mix[part.channel][key] = !mix[part.channel][key]; b.setAttribute('aria-pressed', String(mix[part.channel][key])); invalidate(); renderLegend(); };
       top.append(b);
     }
     const detail = document.createElement('small'); detail.textContent = `CH ${String(part.channel + 1).padStart(2, '0')} · ${part.family} · ${part.count.toLocaleString()} notes`;
@@ -104,18 +117,18 @@ function renderParts() {
     roleSelect.append(new Option(`Auto · ${roleNames[song.analysis.parts.find(p=>p.channel===part.channel).role]}`, ''));
     for(const role of roles) if(role !== 'percussion' || part.channel === 9) roleSelect.append(new Option(roleNames[role], role));
     roleSelect.value = mix[part.channel].role; roleSelect.disabled = part.channel === 9;
-    roleSelect.onchange = () => { mix[part.channel].role = roleSelect.value; invalidate(); renderParts(); };
+    roleSelect.onchange = () => { customized(); mix[part.channel].role = roleSelect.value; invalidate(); renderParts(); };
     roleLabel.append(roleSelect);
     const voiceLabel = document.createElement('label'); voiceLabel.textContent = 'Instrument';
     const voiceSelect = document.createElement('select'); voiceSelect.setAttribute('aria-label', `Instrument for channel ${part.channel + 1}`);
     voiceSelect.append(new Option('Auto · follows the palette', ''));
     if(part.channel !== 9) for(const [id, voice] of Object.entries(instruments)) voiceSelect.append(new Option(voice.name, id));
     voiceSelect.value = mix[part.channel].instrument; voiceSelect.disabled = part.channel === 9;
-    voiceSelect.onchange = () => { mix[part.channel].instrument = voiceSelect.value; invalidate(); renderParts(); };
+    voiceSelect.onchange = () => { customized(); manualVoices.add(part.channel); mix[part.channel].instrument = voiceSelect.value; invalidate(); renderParts(); };
     voiceLabel.append(voiceSelect);
     const gain = document.createElement('input'); gain.type = 'range'; gain.min = 0; gain.max = 1.6; gain.step = 0.01; gain.value = mix[part.channel].gain;
     gain.setAttribute('aria-label', `Volume for channel ${part.channel + 1}`);
-    gain.onchange = () => { mix[part.channel].gain = Number(gain.value); invalidate(); };
+    gain.onchange = () => { customized(); mix[part.channel].gain = Number(gain.value); invalidate(); };
     card.append(top, detail, roleLabel, voiceLabel, gain); fragment.append(card);
   });
   $('#parts').replaceChildren(fragment); renderLegend();
@@ -132,13 +145,13 @@ function renderLegend() {
 }
 function isolateChannel(channel) {
   if(!song)return;
-  const wasSolo = mix[channel]?.solo;
+  customized(); const wasSolo = mix[channel]?.solo;
   for(const part of song.parts) mix[part.channel].solo = !wasSolo && part.channel === channel;
   if(!wasSolo)mix[channel].mute=false;
   invalidate(wasSolo ? 'Ensemble restored · press play to render' : `Channel ${channel + 1} isolated · press play to render`);
   renderParts();
 }
-$('#clear-solo').onclick = () => { for(const m of Object.values(mix))m.solo=false; invalidate(); renderParts(); };
+$('#clear-solo').onclick = () => { customized(); for(const m of Object.values(mix))m.solo=false; invalidate(); renderParts(); };
 function seekTo(value) {
   const wasPlaying = playing; stopSource(); offset = Math.max(0,Math.min(value,audioBuffer?.duration || song?.duration || 0));
   $('#seek').value=offset; $('#elapsed').textContent=formatTime(offset); if(wasPlaying)startPlayback();
@@ -215,7 +228,7 @@ $('#collection-select').onchange = async () => {
   if(first) await loadSong(first);
 };
 document.querySelectorAll('[data-palette]').forEach(b => b.onclick = () => {
-  palette = b.dataset.palette;
+  customized(); releaseAuthoredVoices(mix,interpretation,manualVoices); palette = b.dataset.palette;
   document.querySelectorAll('[data-palette]').forEach(x => { x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', String(x === b)); });
   $('#brightness').value = palettes[palette].brightness; $('#brightness-value').textContent = `${Math.round(palettes[palette].brightness * 100)}%`;
   $('#space').value = palettes[palette].space; $('#space-value').textContent = `${Math.round(palettes[palette].space * 100)}%`;
@@ -223,11 +236,11 @@ document.querySelectorAll('[data-palette]').forEach(b => b.onclick = () => {
 });
 for (const id of ['brightness', 'space', 'expression', 'resonance']) {
   $('#' + id).oninput = () => $('#' + id + '-value').textContent = Math.round(Number($('#' + id).value) * 100) + '%';
-  $('#' + id).onchange = () => invalidate();
+  $('#' + id).onchange = () => { customized(); invalidate(); };
 }
 $('#quality').onchange = () => invalidate();
-$('#smart-balance').onchange = () => invalidate();
-$('#reset').onclick = () => { $('#brightness').value = palettes[palette].brightness; $('#space').value = palettes[palette].space; $('#expression').value = .75; $('#resonance').value = .4; $('#smart-balance').checked = true; for (const id of ['brightness', 'space', 'expression', 'resonance']) $('#' + id).oninput(); invalidate(); };
+$('#smart-balance').onchange = () => { customized(); invalidate(); };
+$('#reset').onclick = () => { customized(); $('#brightness').value = palettes[palette].brightness; $('#space').value = palettes[palette].space; $('#expression').value = .75; $('#resonance').value = .4; $('#smart-balance').checked = true; for (const id of ['brightness', 'space', 'expression', 'resonance']) $('#' + id).oninput(); invalidate(); };
 $('#export').onclick = () => {
   if (!rendered) return;
   const url = URL.createObjectURL(new Blob([encodeWav(rendered)], { type: 'audio/wav' }));
