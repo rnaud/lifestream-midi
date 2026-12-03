@@ -20,6 +20,11 @@ test('Pages build includes playable soundtrack variants and demo with subpath-sa
   assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/);
   const app = await readFile(new URL('src/app.js', dist), 'utf8');
   assert.doesNotMatch(app, /(?:fetch|Worker)\('\//);
+  // Every relative module dependency, including the trained weights, must ship.
+  for(const file of (await readdir(new URL('src/',dist))).filter(f=>f.endsWith('.js'))){
+    const module = new URL('src/'+file,dist), source=await readFile(module,'utf8');
+    for(const match of source.matchAll(/from ['"](\.\/?[^'"]+)['"]/g)) await readFile(new URL(match[1],module));
+  }
   const library = JSON.parse(await readFile(new URL('library/index.json', dist)));
   assert.equal(library.length, 385); // 384 playable soundtrack files plus the original demo.
   assert.equal(library.filter(item => item.variant === 'GM').length, 94);

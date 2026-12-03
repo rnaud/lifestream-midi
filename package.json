@@ -1,12 +1,13 @@
 {
   "name": "lifestream-midi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node scripts/server.mjs",
     "start": "node scripts/server.mjs",
     "build": "node scripts/build.mjs",
+    "train:expression": "node scripts/train-expression.mjs",
     "test": "node --test test/*.test.mjs",
     "inspect": "node scripts/inspect.mjs",
     "benchmark": "node scripts/benchmark.mjs --full"

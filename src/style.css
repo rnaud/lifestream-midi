@@ -146,7 +146,8 @@ main { padding:0 25px; }
 .brand { font-size:22px; gap:6px; }
 .version { margin-left:0; }
 }
-@media(max-width:760px) { .shell { grid-template-columns:1fr; }
+@media(max-width:760px) { .shell { grid-template-columns:minmax(0,1fr); }
+.library { min-width:0; }
 .library { height:auto; position:relative; border-right:0; border-bottom:1px solid var(--border); padding:18px; }
 .brand { margin:0 0 18px; }
 .library-heading,.collection,.local-note,.list-meta { display:none; }
@@ -182,3 +183,41 @@ footer>span { font-size:11px; letter-spacing:1px; }
 }
 @media(prefers-reduced-motion:reduce) { * { transition:none !important; }
 }
+
+/* Expressive renderer and score exploration. */
+.visual-toolbar { display:flex; align-items:center; gap:16px; margin:15px 0 12px; }
+.view-switch { display:flex; padding:3px; background:#111f1d; border:1px solid #2a4037; border-radius:7px; }
+.view-switch button { background:none; border:0; border-radius:4px; padding:7px 12px; font-size:14px; color:#91ab9e; }
+.view-switch button[aria-pressed=true] { color:#d7f3e1; background:#2a4437; }
+#section-label { font-family:Georgia,serif; font-style:italic; font-size:17px; color:#abc6b6; }
+#clear-solo { margin-left:auto; font-size:14px; }
+.voice-legend { display:flex; flex-wrap:wrap; gap:7px; max-height:99px; overflow:auto; scrollbar-width:thin; }
+.voice-legend button { font-size:12px; background:#111c1b; border:1px solid #293d34; border-left:3px solid var(--voice-color); color:#b1c8b9; border-radius:5px; padding:7px 9px; }
+.voice-legend button[aria-pressed=true] { border-color:var(--voice-color); background:#294333; color:#e2f4e6; }
+.voice-legend button.muted { opacity:.4; }
+.section-map-heading { display:flex; justify-content:space-between; gap:12px; margin:18px 0 9px; font-size:12px; color:#b6ccbe; }
+.section-map-heading small { color:#7c9987; font-size:12px; margin-left:5px; }
+#visual-hint { color:#829e8d; font-size:12px; }
+.sections { display:flex; overflow-x:auto; gap:4px; scrollbar-width:thin; padding-bottom:4px; }
+.sections button { white-space:nowrap; font-size:12px; color:#95b29e; border:0; border-bottom:2px solid #395341; background:#15221b; padding:9px 10px; border-radius:4px 4px 0 0; }
+.sections button[aria-current=true] { background:#2a4031; border-color:#b5efca; color:#d8efdf; }
+.stage canvas { cursor:default; }
+.stage-top,.stage-bottom { pointer-events:none; }
+.stage.piano-mode .track-heading { top:57px; left:48px; }
+.stage.piano-mode h1 { font:26px Georgia,serif; letter-spacing:0; }
+.stage.piano-mode .track-kicker,.stage.piano-mode .track-heading p { display:none; }
+.performance-controls { display:grid; grid-template-columns:1fr 1fr; gap:33px; padding:28px 0; border-bottom:1px solid var(--border); }
+.performance-controls>div:first-child { padding-right:33px; border-right:1px solid var(--border); }
+.performance-controls .parameter { margin-bottom:0; }
+.model-badge { font-size:11px !important; letter-spacing:0 !important; color:#b5d7c0 !important; white-space:nowrap; }
+.toggle { display:flex; align-items:center; gap:6px; white-space:nowrap; color:#aec5b5; font-size:13px; }
+.toggle input { accent-color:var(--mint); width:16px; height:16px; }
+.parts { grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); }
+.part { padding:15px; }
+.part-name { font-size:14px; font-weight:500; }
+.part label { display:flex; flex-direction:column; gap:6px; color:#9bb8a6; font-size:12px; margin-bottom:11px; }
+.part select { width:100%; font-size:14px; padding:8px 25px 8px 9px; background-color:#14251d; }
+.part input[type=range] { margin-top:10px; }
+.part select:disabled { opacity:.6; }
+@media(max-width:1100px) { .performance-controls { gap:22px; } .performance-controls>div:first-child { padding-right:22px; } .performance-controls .section-heading { flex-wrap:wrap; gap:8px; } #visual-hint { display:none; } }
+@media(max-width:760px) { .performance-controls { grid-template-columns:1fr; gap:30px; } .performance-controls>div:first-child { border:0; padding:0; } .model-badge { font-size:12px !important; } .voice-legend { max-height:78px; } .visual-toolbar { flex-wrap:wrap; gap:10px; } .view-switch button { font-size:13px; padding:7px 10px; } .section-map-heading small { display:block; margin:4px 0 0; } .palettes .palette small { font-size:11px; line-height:1.5; } .parts { grid-template-columns:1fr; } .stage.piano-mode h1 { font-size:22px; } }

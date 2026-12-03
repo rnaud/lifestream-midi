@@ -8,7 +8,7 @@ await rm(output, { recursive: true, force: true });
 await mkdir(new URL('src/', output), { recursive: true });
 await mkdir(new URL('library/', output), { recursive: true });
 // Explicit allowlist: publish app assets and indexed MIDI, not archives or recordings.
-for (const file of ['index.html', 'src/app.js', 'src/midi.js', 'src/synth.js', 'src/render-worker.js', 'src/style.css']) {
+for (const file of ['index.html', 'src/app.js', 'src/midi.js', 'src/synth.js', 'src/render-worker.js', 'src/style.css', 'src/instruments.js', 'src/arrangement.js', 'src/expression.js', 'src/expression-features.js', 'src/expression-model.js', 'src/visualizer.js']) {
   await copyFile(new URL('../' + file, import.meta.url), new URL(file, output));
 }
 const soundtrack = JSON.parse(await readFile(new URL('../public/library/index.json', import.meta.url)));

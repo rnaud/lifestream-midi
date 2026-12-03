@@ -1,9 +1,14 @@
 import { parseMidi } from './midi.js';
-import { palettes, encodeWav } from './synth.js';
+import { encodeWav } from './synth.js';
+import { instruments, palettes, chooseInstrument } from './instruments.js';
+import { analyzeSong, roles, roleNames } from './arrangement.js';
+import { createVisualizer, partColors } from './visualizer.js';
 const $ = s => document.querySelector(s);
-const colors = ['#a8e8bc', '#a5cfe7', '#d6bfec', '#f1cc9a', '#a1dbc8', '#ebafae', '#b5c3ee', '#cce39a'];
+const colors = partColors;
+const visualizer = createVisualizer($('#visualizer'), isolateChannel);
+let viewMode = 'landscape';
 let library = [], imported = [], current = null, song = null, songToken = 0;
-let palette = 'lifestream', mix = {}, worker = null, rendered = null, audioBuffer = null;
+let palette = 'crystal', mix = {}, worker = null, rendered = null, audioBuffer = null;
 let audioContext = null, output = null, source = null, playing = false, offset = 0, startedAt = 0, looping = false;
 let wavePeaks = null, noticeTimer;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +58,7 @@ async function loadSong(item) {
     if (response && !response.ok) throw new Error('This MIDI file could not be loaded.');
     const next = parseMidi(item.bytes || await response.arrayBuffer(), item.original || item.title);
     if (token !== songToken) return;
-    song = next; current = item; mix = {}; displayLibrary(); renderParts();
+    song = next; song.analysis = analyzeSong(song); current = item; mix = {}; displayLibrary(); renderParts(); renderSections();
     $('#track-title').textContent = item.title;
     $('#track-kicker').textContent = item.variant === 'Imported' ? 'YOUR MIDI · REIMAGINED' : item.variant === 'Demo' ? 'LIFESTREAM · ORIGINAL DEMO' : `FINAL FANTASY VII · ${item.disc ? `DISC ${String(item.disc).padStart(2, '0')}` : 'BONUS TRACK'} · ${item.variant}`;
     $('.breadcrumb b').textContent = item.variant === 'Imported' ? 'Your collection' : item.variant === 'Demo' ? 'First light' : 'Final Fantasy VII';
@@ -68,29 +73,83 @@ async function loadSong(item) {
   } catch (error) { if (token === songToken) { notice(error.message); status('Could not load this piece'); } }
   finally { if (token === songToken) $('#play').disabled = !song; }
 }
+function selectedVoice(part) {
+  const analyzed = song.analysis.parts.find(p => p.channel === part.channel);
+  const role = mix[part.channel]?.role || analyzed.role;
+  const id = chooseInstrument({channel:part.channel,program:part.programs[0]}, role, palettes[palette], mix[part.channel]?.instrument);
+  return { id, role, name: instruments[id]?.name || `${palettes[palette].kit === 'glass' ? 'Glass' : palettes[palette].kit === 'machine' ? 'Machine' : 'Brush'} percussion` };
+}
 function renderParts() {
   const fragment = document.createDocumentFragment();
   song.parts.forEach((part, i) => {
-    mix[part.channel] = { mute: false, solo: false, gain: 1 };
+    mix[part.channel] ||= { mute:false, solo:false, gain:1, role:'', instrument:'' };
+    const chosen = selectedVoice(part);
     const card = document.createElement('div'); card.className = 'part';
     const top = document.createElement('div'); top.className = 'part-top';
     const bar = document.createElement('span'); bar.className = 'part-color'; bar.style.background = colors[i % colors.length];
-    const name = document.createElement('span'); name.className = 'part-name'; name.textContent = part.family; name.title = part.name;
+    const name = document.createElement('span'); name.className = 'part-name'; name.textContent = chosen.name; name.title = part.name;
     top.append(bar, name);
     for (const [key, label] of [['mute', 'M'], ['solo', 'S']]) {
-      const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', 'false');
-      b.setAttribute('aria-label', `${key === 'mute' ? 'Mute' : 'Solo'} ${part.family}, channel ${part.channel + 1}`);
-      b.onclick = () => { mix[part.channel][key] = !mix[part.channel][key]; b.setAttribute('aria-pressed', String(mix[part.channel][key])); invalidate(); };
+      const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(mix[part.channel][key]));
+      b.setAttribute('aria-label', `${key === 'mute' ? 'Mute' : 'Solo'} channel ${part.channel + 1}`);
+      b.onclick = () => { mix[part.channel][key] = !mix[part.channel][key]; b.setAttribute('aria-pressed', String(mix[part.channel][key])); invalidate(); renderLegend(); };
       top.append(b);
     }
-    const detail = document.createElement('small'); detail.textContent = `CH ${String(part.channel + 1).padStart(2, '0')} · ${part.count.toLocaleString()} notes`;
-    const gain = document.createElement('input'); gain.type = 'range'; gain.min = 0; gain.max = 1.6; gain.step = 0.01; gain.value = 1;
-    gain.setAttribute('aria-label', `${part.family} volume, channel ${part.channel + 1}`);
+    const detail = document.createElement('small'); detail.textContent = `CH ${String(part.channel + 1).padStart(2, '0')} · ${part.family} · ${part.count.toLocaleString()} notes`;
+    const roleLabel = document.createElement('label'); roleLabel.textContent = 'Musical role';
+    const roleSelect = document.createElement('select'); roleSelect.setAttribute('aria-label', `Musical role for channel ${part.channel + 1}`);
+    roleSelect.append(new Option(`Auto · ${roleNames[song.analysis.parts.find(p=>p.channel===part.channel).role]}`, ''));
+    for(const role of roles) if(role !== 'percussion' || part.channel === 9) roleSelect.append(new Option(roleNames[role], role));
+    roleSelect.value = mix[part.channel].role; roleSelect.disabled = part.channel === 9;
+    roleSelect.onchange = () => { mix[part.channel].role = roleSelect.value; invalidate(); renderParts(); };
+    roleLabel.append(roleSelect);
+    const voiceLabel = document.createElement('label'); voiceLabel.textContent = 'Instrument';
+    const voiceSelect = document.createElement('select'); voiceSelect.setAttribute('aria-label', `Instrument for channel ${part.channel + 1}`);
+    voiceSelect.append(new Option('Auto · follows the palette', ''));
+    if(part.channel !== 9) for(const [id, voice] of Object.entries(instruments)) voiceSelect.append(new Option(voice.name, id));
+    voiceSelect.value = mix[part.channel].instrument; voiceSelect.disabled = part.channel === 9;
+    voiceSelect.onchange = () => { mix[part.channel].instrument = voiceSelect.value; invalidate(); renderParts(); };
+    voiceLabel.append(voiceSelect);
+    const gain = document.createElement('input'); gain.type = 'range'; gain.min = 0; gain.max = 1.6; gain.step = 0.01; gain.value = mix[part.channel].gain;
+    gain.setAttribute('aria-label', `Volume for channel ${part.channel + 1}`);
     gain.onchange = () => { mix[part.channel].gain = Number(gain.value); invalidate(); };
-    card.append(top, detail, gain); fragment.append(card);
+    card.append(top, detail, roleLabel, voiceLabel, gain); fragment.append(card);
   });
-  $('#parts').replaceChildren(fragment);
+  $('#parts').replaceChildren(fragment); renderLegend();
 }
+function renderLegend() {
+  $('#voice-legend').replaceChildren(...song.parts.map((part,i)=>{
+    const b = document.createElement('button'); b.style.setProperty('--voice-color', colors[i % colors.length]);
+    b.textContent = `${part.channel + 1} · ${selectedVoice(part).name}`;
+    b.setAttribute('aria-label', `Isolate channel ${part.channel + 1}: ${selectedVoice(part).name}`);
+    b.setAttribute('aria-pressed',String(mix[part.channel].solo)); b.classList.toggle('muted',mix[part.channel].mute);
+    b.onclick=()=>isolateChannel(part.channel); return b;
+  }));
+  $('#clear-solo').hidden = !Object.values(mix).some(m=>m.solo);
+}
+function isolateChannel(channel) {
+  if(!song)return;
+  const wasSolo = mix[channel]?.solo;
+  for(const part of song.parts) mix[part.channel].solo = !wasSolo && part.channel === channel;
+  if(!wasSolo)mix[channel].mute=false;
+  invalidate(wasSolo ? 'Ensemble restored · press play to render' : `Channel ${channel + 1} isolated · press play to render`);
+  renderParts();
+}
+$('#clear-solo').onclick = () => { for(const m of Object.values(mix))m.solo=false; invalidate(); renderParts(); };
+function seekTo(value) {
+  const wasPlaying = playing; stopSource(); offset = Math.max(0,Math.min(value,audioBuffer?.duration || song?.duration || 0));
+  $('#seek').value=offset; $('#elapsed').textContent=formatTime(offset); if(wasPlaying)startPlayback();
+}
+function renderSections() {
+  $('#sections').replaceChildren(...song.analysis.sections.map(section=>{
+    const b=document.createElement('button'); b.textContent=`${section.label} ${formatTime(section.start)}`;
+    b.style.flexGrow=Math.max(1,section.end-section.start); b.onclick=()=>seekTo(section.start);return b;
+  }));
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+  viewMode=b.dataset.view; document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('.stage').classList.toggle('piano-mode',viewMode==='piano');
+});
 async function ensureAudio() {
   if (!audioContext) { audioContext = new AudioContext(); output = audioContext.createGain(); output.gain.value = Number($('#volume').value); output.connect(audioContext.destination); }
   await audioContext.resume();
@@ -105,7 +164,7 @@ function startPlayback() {
 }
 function renderSong() {
   if (!song) return;
-  cancelRender(); pause(); offset = 0;
+  cancelRender(); pause();
   const localWorker = new Worker(new URL('./render-worker.js', import.meta.url), { type: 'module' }); worker = localWorker;
   updatePlayButton(); status('Shaping instruments…'); $('#visual-status').textContent = 'RENDERING';
   worker.onmessage = async ({ data }) => {
@@ -122,17 +181,14 @@ function renderSong() {
     }
   };
   worker.onerror = event => { if (worker !== localWorker) return; cancelRender(); notice(event.message || 'The audio renderer stopped unexpectedly.'); status('Render failed'); };
-  worker.postMessage({ song, options: { palette, mix, brightness: Number($('#brightness').value), space: Number($('#space').value), sampleRate: Number($('#quality').value) } });
+  worker.postMessage({ song, options: { palette, mix, brightness: Number($('#brightness').value), space: Number($('#space').value), sampleRate: Number($('#quality').value), expression: Number($('#expression').value), resonance: Number($('#resonance').value), arrangement: $('#smart-balance').checked } });
 }
 $('#play').onclick = async () => {
   if (worker) { cancelRender(); status('Rendering cancelled'); $('#visual-status').textContent = 'READY TO RENDER'; return; }
   try { await ensureAudio(); if (playing) { pause(); status('Paused'); $('#visual-status').textContent = 'PAUSED'; } else if (audioBuffer) startPlayback(); else renderSong(); }
   catch (error) { notice(error.message); }
 };
-$('#seek').addEventListener('input', () => {
-  const wasPlaying = playing; stopSource(); offset = Number($('#seek').value);
-  $('#elapsed').textContent = formatTime(offset); if (wasPlaying) startPlayback();
-});
+$('#seek').addEventListener('input', () => seekTo(Number($('#seek').value)));
 $('#volume').oninput = () => { if (output) output.gain.setTargetAtTime(Number($('#volume').value), audioContext.currentTime, 0.02); };
 $('#loop').onclick = () => { looping = !looping; $('#loop').setAttribute('aria-pressed', String(looping)); };
 function adjacent(direction) { const items = filteredLibrary(); if (!items.length) return; const i = items.findIndex(s => s.id === current?.id); loadSong(items[(i + direction + items.length) % items.length]); }
@@ -142,14 +198,16 @@ document.querySelectorAll('[data-palette]').forEach(b => b.onclick = () => {
   palette = b.dataset.palette;
   document.querySelectorAll('[data-palette]').forEach(x => { x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', String(x === b)); });
   $('#brightness').value = palettes[palette].brightness; $('#brightness-value').textContent = `${Math.round(palettes[palette].brightness * 100)}%`;
-  $('#track-description').textContent = palettes[palette].description; invalidate();
+  $('#space').value = palettes[palette].space; $('#space-value').textContent = `${Math.round(palettes[palette].space * 100)}%`;
+  $('#track-description').textContent = palettes[palette].description; invalidate(); if(song)renderParts();
 });
-for (const id of ['brightness', 'space']) {
+for (const id of ['brightness', 'space', 'expression', 'resonance']) {
   $('#' + id).oninput = () => $('#' + id + '-value').textContent = Math.round(Number($('#' + id).value) * 100) + '%';
   $('#' + id).onchange = () => invalidate();
 }
 $('#quality').onchange = () => invalidate();
-$('#reset').onclick = () => { $('#brightness').value = palettes[palette].brightness; $('#space').value = 0.35; for (const id of ['brightness', 'space']) $('#' + id).oninput(); invalidate(); };
+$('#smart-balance').onchange = () => invalidate();
+$('#reset').onclick = () => { $('#brightness').value = palettes[palette].brightness; $('#space').value = palettes[palette].space; $('#expression').value = .75; $('#resonance').value = .4; $('#smart-balance').checked = true; for (const id of ['brightness', 'space', 'expression', 'resonance']) $('#' + id).oninput(); invalidate(); };
 $('#export').onclick = () => {
   if (!rendered) return;
   const url = URL.createObjectURL(new Blob([encodeWav(rendered)], { type: 'audio/wav' }));
@@ -198,59 +256,11 @@ function drawWave(time) {
     ctx.fillStyle = i / bars <= ratio ? '#b4eac8' : '#365449'; ctx.fillRect(i * 4, (h - height) / 2, 2, height);
   }
 }
-function drawScene(time, now) {
-  const { ctx, w, h } = sizeCanvas($('#visualizer'));
-  const phase = reducedMotion ? 0 : now / 1000;
-  const tint = palette === 'velvet' ? [94, 78, 121] : palette === 'prism' ? [130, 103, 58] : [64, 115, 88];
-  ctx.fillStyle = '#10231f'; ctx.fillRect(0, 0, w, h);
-  const glow = ctx.createRadialGradient(w * 0.73, h * 0.35, 0, w * 0.63, h * 0.4, w * 0.73);
-  glow.addColorStop(0, `rgba(${tint},.8)`); glow.addColorStop(.4, `rgba(${tint},.22)`); glow.addColorStop(1, '#091c1c'); ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
-  // Fine contour lines form a gently moving landscape, drawn entirely in code.
-  for (let row = 0; row < 30; row++) {
-    ctx.beginPath();
-    for (let x = 0; x <= w + 8; x += 8) {
-      const nx = x / w;
-      const ridge = Math.sin(nx * 6 + 0.4) * 25 + Math.sin(nx * 11.2 - row * 0.065) * 14;
-      const y = h * 0.75 + row * 5.3 + ridge * (1 + row * 0.012) + Math.sin(nx * 3 + phase * 0.12) * 6;
-      if (!x) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = `rgba(145,207,166,${0.12 - row * 0.0025})`; ctx.lineWidth = 0.7; ctx.stroke();
-  }
-  const orbX = w * 0.78, orbY = h * 0.39;
-  for (let i = 0; i < 4; i++) {
-    ctx.beginPath(); ctx.ellipse(orbX, orbY, 55 + i * 15, 83 + i * 9, -.5 + i * .23 + phase * .015, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(191,232,188,${0.09 - i * .014})`; ctx.lineWidth = 0.8; ctx.stroke();
-  }
-  for (let i = 0; i < 85; i++) {
-    const x = (Math.sin(i * 127.1) * 43758.54 % 1 + 1) % 1 * w;
-    const y = ((Math.cos(i * 311.7) * 17381.1 % 1 + 1) % 1 * h - phase * (i % 4 + 1) * 0.8 + h * 100) % h;
-    ctx.fillStyle = `rgba(197,234,202,${0.12 + (Math.sin(phase * .6 + i) + 1) * .1})`; ctx.fillRect(x, y, i % 5 === 0 ? 2 : 1, i % 5 === 0 ? 2 : 1);
-  }
-  if (song) {
-    const horizon = h * .86, span = 7;
-    const at = playing || offset > 0 ? time : Math.min(12, song.duration * .1);
-    for (const n of song.notes) {
-      if (n.start > at + span) break;
-      if (n.start + n.duration < at - 0.5) continue;
-      const part = song.parts.findIndex(p => p.channel === n.channel);
-      const x = w * .47 + (n.pitch - 34) / 64 * w * .48;
-      if (x < w * .42 || x > w - 20) continue;
-      const y = horizon - (n.start - at) / span * h * .8;
-      const nh = Math.min(60, Math.max(3, n.duration / span * h * .8));
-      const active = playing && n.start <= at && n.start + n.duration >= at;
-      ctx.globalAlpha = active ? .9 : .3; ctx.fillStyle = colors[Math.max(0, part) % colors.length];
-      ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = active ? 14 : 0;
-      ctx.beginPath(); ctx.roundRect(x, y - nh, 3 + n.velocity * 2, nh, 2); ctx.fill();
-      if (active) { ctx.beginPath(); ctx.arc(x + 2, horizon, 3 + n.velocity * 2, 0, Math.PI * 2); ctx.fill(); }
-    }
-    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
-  }
-  const shade = ctx.createLinearGradient(0, 0, w, 0); shade.addColorStop(0, '#10231f90'); shade.addColorStop(.55, '#10231f00'); ctx.fillStyle = shade; ctx.fillRect(0, 0, w, h);
-}
 let lastFrame = 0;
 function animate(now) {
   if (now - lastFrame > (reducedMotion ? 150 : 32)) {
-    const time = currentTime(); drawScene(time, now); drawWave(time);
+    const time = currentTime(); visualizer.draw({song, analysis:song?.analysis, palette, mix, mode:viewMode, time, playing, now, reducedMotion}); drawWave(time);
+    if(song) { const section=song.analysis.sections.find(s=>time>=s.start&&time<s.end)||song.analysis.sections.at(-1); $('#section-label').textContent=section?.label||'Opening'; $('#sections').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(song.analysis.sections[i]===section))); }
     $('#elapsed').textContent = formatTime(time);
     if (document.activeElement !== $('#seek')) $('#seek').value = time;
     lastFrame = now;

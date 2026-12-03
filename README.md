@@ -33,27 +33,33 @@ The ZIP archive is ignored by Git; the extracted MIDI files and index are tracke
 ## Listening
 
 - Pick a piece and press Play. Rendering happens in a worker and automatically starts playback when complete. The same button cancels a render.
-- Choose Lifestream, Velvet dusk, or Prism; adjust brilliance and space. Press Play again to render changes.
+- Choose Crystal, Industrial, or Nocturne. Each changes instruments, articulation, percussion, balance, and effects. Adjust brilliance, space, expression, and shared resonance, then press Play to render changes.
 - Use the waveform to seek, the loop button to repeat, or Space to play/pause when not focused in a control.
-- Mute, solo, or adjust individual MIDI channels. Changes require a new render.
+- Mute, solo, or adjust individual MIDI channels. Override their inferred musical roles or select any of the 19 instruments. Smart balance follows melody, bass, arpeggios, harmony, and texture. Changes require a new render.
+- Switch between the interactive landscape and piano roll. Click a voice or note to isolate its channel, use Hear the ensemble to clear solos, and click an estimated musical section to seek. The piano roll shows note pitch, duration, and phrase spans.
 - Export the rendered stereo mix as a 16-bit WAV at 32 kHz or 44.1 kHz.
 
 ## Engine
 
 `src/midi.js` parses format 0/1 SMF files, running status, tempo maps, SMPTE timing, programs, sustain, channel volume/expression/pan, modulation, pitch bends, and RPN bend range. Notes on channel 10 use percussion. Unsupported or damaged files produce visible errors.
 
-`src/synth.js` creates audio using additive oscillators, FM, filtered noise, envelopes, and damped feedback delays. Voice families include keys, bells, organ, plucks/harp, bass, strings, choir, brass, reeds, air, lead, pads, mallets, and percussion. Three palettes modify brightness, motion, and release. Deterministic synthesis supports reproducible comparisons. Band-limited harmonic counts reduce aliasing, though this is not an oversampled production synthesizer.
+`src/instruments.js` defines 19 voices: Glass harp, Silver wire, Cedar strings, Felt & copper, Amber tines, Crystal bells, Rosewood marimba, Bowed bronze, Silk ensemble, Breathing choir, Reed & air, Amber brass, Hollow reed, Velvet organ, Roundwood bass, Iron bass, Pulse filament, Frost halo, and Ember cloud. Three procedural drum treatments provide glass, machine, and brushed percussion, including open/closed hi-hat choking.
 
-`src/render-worker.js` keeps the interface responsive while rendering. Playback uses a stereo Web Audio buffer; seeking therefore preserves note tails and effect state. A peak-based master gain keeps the output below 0.88 full scale.
+`src/synth.js` combines modal resonators, fractional-delay plucked strings, FM, band-limited harmonic synthesis, formants, filtered noise, and evolving envelopes. Notes feed shared nonlinear wood and metal resonators, followed by a damped eight-line feedback room and palette-specific echo. Connected sustained lines use short expressive glides. No samples, SoundFonts, or impulse-response files are loaded.
 
-**This version contains no trained neural network.** It is the procedural baseline needed to evaluate whether a learned controller improves the sound. The architecture deliberately separates MIDI parsing, voice controls, rendering, and playback.
+`src/arrangement.js` estimates changing roles and phrases from register, density, duration, and overlap. Smooth adaptive balance makes room for melody and centers bass. Manual role and instrument choices take precedence. Source MIDI notes and rhythm remain intact.
+
+**The expression controller is a trained 872-parameter neural network**, with 18 inputs, 32 hidden units, and eight outputs controlling brightness, excitation, attack, release, vibrato, swell, decay, and legato. It was trained on 4,096 synthetic examples from a designed articulation teacher, with 768 held-out examples. It has not learned from recordings or human preferences; validation measures reproduction of the teacher, not perceived musical quality. See the [model card](models/README.md) and [validation report](models/expression-report.json).
+
+`src/render-worker.js` keeps the interface responsive during full offline rendering. Playback uses a stereo Web Audio buffer, preserving note tails and effect state when seeking. A peak-based master gain keeps output below 0.88 full scale. Sound edits require a new render; there is no streaming render cache or listening-lab feature.
 
 ## Scope and limitations
 
 - General MIDI programs map to synthesized families; this does not reproduce the original FFVII sound banks.
 - XG/AWE/YGM bank variations and manufacturer SysEx effects are approximated. Polyphonic aftertouch, channel pressure, fine tuning, and some controllers are not yet implemented. Format 2 files require conversion.
-- Rendering stores the full stereo waveform in memory. A 24-million-frame ceiling bounds memory use (about 12.5 minutes at 32 kHz or 9 minutes at 44.1 kHz, including tails). MIDI input is limited to 20 MB and 20 minutes.
+- Rendering stores the full stereo waveform in memory. An 18-million-frame ceiling bounds memory use (about 9.4 minutes at 32 kHz or 6.8 minutes at 44.1 kHz, including tails). MIDI input is limited to 20 MB and 20 minutes.
 - The supplied archive has 385 files, including 94 GM tracks. 384 contain playable MIDI; `YGM - Bonus - Ygm079.mid` contains no playable notes and is omitted from the hosted library.
+- Musical roles, phrases, and section labels are heuristic estimates and may need manual correction.
 - The controls and animations are browser-tested; audio quality still needs a subjective listening comparison. Numerical checks establish valid audio, not listener preference.
 
 ## Verification
@@ -64,12 +70,17 @@ npm run inspect
 npm run benchmark
 ```
 
-Tests cover tempo changes, running status, overlapping notes, sustain, programs, RPN bends, SMPTE, malformed input, percussion, the full archive, deterministic synthesis, peak limits, mute/solo, and WAV encoding. The benchmark writes three full rendered WAVs and measurements into `artifacts/`.
+The 22 tests cover MIDI parsing and the full archive, role changes, connected phrases, piano-roll geometry, trained model validation, all 19 distinct voices, shared-body coupling, percussion choking, determinism, mute/solo, peak limits, WAV encoding, and complete static deployment dependencies.
 
-On this machine, the initial full-song 32 kHz benchmark rendered Prelude in 5.0 seconds, Tifa's Theme in 1.2 seconds, and Opening / Bombing Mission in 3.3 seconds. Those are Node measurements, not guarantees for other devices. Desktop browser checks verified rendering, playback, pause, seeking, search, palette selection, and the export action. The WAV encoder is unit-tested; the in-app browser's final download delivery could not be confirmed. The layout was also inspected at a 390-pixel phone width.
+The full-song 32 kHz benchmark rendered Prelude in 2.6 seconds, Tifa's Theme in 1.8 seconds, and Opening / Bombing Mission in 2.7 seconds on the development machine. Those are Node measurements, not device guarantees. Generated WAVs and measurements go into ignored `artifacts/`.
 
-## Next model experiment
+To reproduce training without external packages:
 
-Start with one plucked/bell-like instrument. Build a richer procedural teacher with better transient and resonance controls, then train a small controller to reproduce time-varying harmonic amplitudes, excitation, and decay. Keep pitch and event timing explicit. Evaluate on held-out pitches, velocities, repeated notes, and chords, then conduct blind comparisons against this baseline on short passages from Prelude, Tifa's Theme, and a dense battle arrangement. A model should ship only if it earns its size through sound quality, expressiveness, or compression; training on MIDI alone cannot teach timbre.
+```sh
+npm run train:expression
+npm test
+```
+
+Training regenerates the shipped weights and validation report with a fixed seed. The useful next research step is to gather listening feedback and improve the teacher or training targets; a low prediction error alone cannot establish better sound.
 
 The supplied archive credits Nobuo Uematsu, various MIDI sequencers, and Mirsoft. The soundtrack is included in the repository and hosted player at the project owner's request. See [collection attribution](public/library/README.md).

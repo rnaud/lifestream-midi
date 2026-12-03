@@ -1,182 +1,245 @@
-const TAU = Math.PI * 2;
-const TABLE_SIZE = 16384;
-const SINE = Float32Array.from({ length: TABLE_SIZE + 1 }, (_, i) => Math.sin(i / TABLE_SIZE * TAU));
-function sin(phase) { const p = (phase - Math.floor(phase)) * TABLE_SIZE, i = p | 0; return SINE[i] + (SINE[i + 1] - SINE[i]) * (p - i); }
-const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-export const palettes = {
-  lifestream: { name: 'Lifestream', brightness: 0.68, motion: 0.35, release: 1, description: 'Glass, warm strings & luminous air' },
-  velvet: { name: 'Velvet dusk', brightness: 0.32, motion: 0.2, release: 1.3, description: 'Soft edges & deeper resonance' },
-  prism: { name: 'Prism', brightness: 0.95, motion: 0.6, release: 0.8, description: 'Brilliant attacks & electric color' }
-};
+import { instruments, palettes, resolvePalette, chooseInstrument } from './instruments.js';
+import { analyzeSong, roleAt, balanceAt } from './arrangement.js';
+import { predictExpression, expressionModelInfo } from './expression.js';
+export { palettes } from './instruments.js';
+const TAU=Math.PI*2, TABLE_SIZE=16384;
+const SINE=Float32Array.from({length:TABLE_SIZE+1},(_,i)=>Math.sin(i/TABLE_SIZE*TAU));
+function sin(phase){const p=(phase-Math.floor(phase))*TABLE_SIZE,i=p|0;return SINE[i]+(SINE[i+1]-SINE[i])*(p-i);}
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function rng(seed){let s=seed|0 || 1;return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return (s>>>0)/2147483648-1;};}
+const saturate=(x,drive)=>x*(1+drive*.25)/(1+Math.abs(x)*drive);
+const isSustained=engine=>['ensemble','formant','bow','air','brass','reed','organ','pulse'].includes(engine);
 
-function voiceFor(program, channel, pitch) {
-  if (channel === 9) return { kind: 'drum', attack: 0.001, release: 0.06, decay: 0.2, level: 0.65 };
-  const group = program >> 3;
-  return [
-    { kind: 'keys', attack: 0.004, decay: 1.8, release: 0.5, level: 0.65 },
-    { kind: 'bell', attack: 0.002, decay: 1.4, release: 0.8, level: 0.6 },
-    { kind: 'organ', attack: 0.012, decay: 20, release: 0.14, level: 0.4 },
-    { kind: 'pluck', attack: 0.002, decay: 0.75, release: 0.2, level: 0.65 },
-    { kind: 'bass', attack: 0.006, decay: 1.2, release: 0.14, level: 0.8 },
-    { kind: program === 46 ? 'pluck' : 'strings', attack: program === 45 ? 0.008 : 0.08, decay: 12, release: 0.55, level: 0.42 },
-    { kind: program >= 52 && program <= 54 ? 'choir' : 'strings', attack: 0.13, decay: 15, release: 0.7, level: 0.42 },
-    { kind: 'brass', attack: 0.028, decay: 8, release: 0.2, level: 0.45 },
-    { kind: 'reed', attack: 0.02, decay: 9, release: 0.16, level: 0.42 },
-    { kind: 'air', attack: 0.03, decay: 12, release: 0.27, level: 0.55 },
-    { kind: 'lead', attack: 0.008, decay: 8, release: 0.2, level: 0.4 },
-    { kind: 'pad', attack: 0.22, decay: 20, release: 1.05, level: 0.38 },
-    { kind: 'bell', attack: 0.02, decay: 2.5, release: 1, level: 0.5 },
-    { kind: 'pluck', attack: 0.003, decay: 0.6, release: 0.3, level: 0.6 },
-    { kind: 'mallet', attack: 0.002, decay: 0.5, release: 0.25, level: 0.65 },
-    { kind: 'air', attack: 0.08, decay: 2, release: 0.4, level: 0.35 }
-  ][group];
+export function createRenderPlan(song,options={}){
+  const analysis=song.analysis || analyzeSong(song), palette=resolvePalette(options.palette),mix=options.mix||{};
+  const plan=song.notes.map((note,index)=>{
+    const role=roleAt(analysis,note.channel,note.start,mix[note.channel]?.role);
+    const instrument=chooseInstrument(note,role,palette,mix[note.channel]?.instrument);
+    const context=analysis.contexts[index];
+    const bin=analysis.bins[Math.min(analysis.bins.length-1,Math.floor(note.start/analysis.window))];
+    const expression=predictExpression(note,context,role,instruments[instrument]?.engine || 'drums',bin?.density||0,options.expression??.75);
+    return {note,index,role,instrument,context,expression};
+  });
+  return {analysis,palette,plan};
 }
 
-// Deterministic, sample-free rendering; the model experiment can replace voice controls here.
-export function renderAudio(song, options = {}, onProgress = () => {}) {
-  const sampleRate = options.sampleRate || 32000;
-  const maxDuration = options.maxDuration ?? song.duration;
-  const duration = Math.min(song.duration, maxDuration) + 3;
-  if (duration * sampleRate > 24000000) throw new Error('This render is too long for the selected quality. Try a shorter MIDI file.');
-  const length = Math.ceil(duration * sampleRate);
-  const left = new Float32Array(length), right = new Float32Array(length);
-  const palette = palettes[options.palette] || palettes.lifestream;
-  const brightness = clamp(options.brightness ?? palette.brightness, 0, 1);
-  const space = clamp(options.space ?? 0.35, 0, 1);
-  const mix = options.mix || {};
-  const hasSolo = Object.values(mix).some(v => v.solo);
-  let randomState = 0x12345678;
-  const noise = () => { randomState ^= randomState << 13; randomState ^= randomState >>> 17; randomState ^= randomState << 5; return (randomState >>> 0) / 2147483648 - 1; };
-  let renderedNotes = 0;
-  for (let ni = 0; ni < song.notes.length; ni++) {
-    const note = song.notes[ni];
-    if (note.start >= maxDuration) break;
-    const setting = mix[note.channel] || {};
-    if (setting.mute || (hasSolo && !setting.solo)) continue;
-    const voice = voiceFor(note.program, note.channel, note.pitch);
-    let hold = Math.min(note.duration, maxDuration - note.start), tail = voice.release * palette.release;
-    if (voice.kind === 'drum') { hold = drumDuration(note.pitch); tail = 0.02; }
-    const start = Math.floor(note.start * sampleRate), count = Math.min(length - start, Math.ceil((hold + tail) * sampleRate));
-    const hz = 440 * Math.pow(2, (note.pitch - 69) / 12);
-    const velocity = Math.pow(note.velocity, 1.35);
-    const gain = velocity * voice.level * (setting.gain ?? 1) * 0.17;
-    const auto = song.automation[note.channel];
-    let ai = 0;
-    while (ai + 1 < auto.length && auto[ai + 1].time <= note.start) ai++;
-    let state = auto[ai], phase = 0, phase2 = (note.pitch * 0.618) % 1;
-    let control = 0, panL = 0, panR = 0, increment = hz / sampleRate, lowNoise = 0;
-    let smoothedVolume = state.volume * state.expression;
-    const decayFactor = Math.exp(-1 / (sampleRate * voice.decay)); let decay = 1;
-    const releaseFactor = Math.exp(-7 / Math.max(1, tail * sampleRate)); let release = 1;
-    const modDecayFactor = Math.exp(-1 / (sampleRate * (0.06 + voice.decay * 0.18))); let modDecay = 1;
-    const highLimit = sampleRate * 0.43;
-    const maxHarmonic = Math.max(1, Math.min(8, Math.floor(highLimit / hz)));
-    for (let j = 0; j < count; j++) {
-      const t = j / sampleRate;
-      if ((j & 63) === 0) {
-        const at = note.start + t;
-        while (ai + 1 < auto.length && auto[ai + 1].time <= at) state = auto[++ai];
-        const vibrato = (voice.kind === 'strings' || voice.kind === 'air' || voice.kind === 'reed' || voice.kind === 'choir' ? 0.07 : 0.01) + state.modulation * 0.3;
-        increment = hz * Math.pow(2, (state.bend + sin(t * 5.1) * vibrato * Math.min(1, t * 3)) / 12) / sampleRate;
-        panL = Math.cos(state.pan * Math.PI / 2); panR = Math.sin(state.pan * Math.PI / 2);
-        control = state.volume * state.expression;
-      }
-      smoothedVolume += (control - smoothedVolume) * 0.002;
-      const attack = Math.min(1, t / voice.attack);
-      if (t > hold) release *= releaseFactor;
-      decay *= decayFactor; modDecay *= modDecayFactor;
-      let env = attack * release, sample = 0;
-      const b = brightness * (0.35 + note.velocity * 0.65);
-      if (voice.kind === 'drum') {
-        sample = drumSample(note.pitch, t, sampleRate, noise, phase);
-      } else if (voice.kind === 'keys' || voice.kind === 'bell' || voice.kind === 'mallet') {
-        const bell = voice.kind === 'bell', ratio = bell ? 2.756 : voice.kind === 'mallet' ? 3.99 : 2;
-        const index = Math.min(b * modDecay * (bell ? 0.65 : 0.32), Math.max(0, (highLimit / hz - 1) / (ratio * 12)));
-        sample = sin(phase + index * sin(phase * ratio)) * decay;
-        if (maxHarmonic > 2) sample += 0.15 * b * sin(phase * 3) * modDecay;
-      } else if (voice.kind === 'bass') {
-        sample = sin(phase) * (0.55 + 0.45 * decay);
-        if (maxHarmonic > 1) sample += sin(phase * 2) * 0.28 * b * (0.2 + modDecay);
-        if (maxHarmonic > 2) sample += sin(phase * 3) * 0.1 * b * modDecay;
-      } else if (voice.kind === 'pluck') {
-        for (let h = 1; h <= Math.min(6, maxHarmonic); h++) sample += sin(phase * h) * Math.pow(b * 0.7 + 0.2, h - 1) / h * Math.pow(decay, h * 0.7);
-      } else if (voice.kind === 'strings' || voice.kind === 'pad' || voice.kind === 'choir') {
-        const choir = voice.kind === 'choir';
-        for (let h = 1; h <= Math.min(6, maxHarmonic); h++) {
-          const weight = Math.pow(0.3 + b * 0.5, h - 1) / h;
-          sample += (sin(phase * h) + sin(phase2 * h)) * weight * 0.48;
-          if (choir && h === 3) sample += sin(phase * h) * 0.15;
+// Full offline rendering remains intentional. No streaming, caching, or listening-lab UI.
+export function renderAudio(song,options={},onProgress=()=>{}){
+  const sampleRate=options.sampleRate||32000;
+  if(!Number.isFinite(sampleRate)||sampleRate<8000||sampleRate>96000)throw new Error('Unsupported sample rate.');
+  const maxDuration=Math.min(song.duration,options.maxDuration??song.duration),duration=maxDuration+4;
+  if(!Number.isFinite(duration)||duration<=0||duration*sampleRate>18000000)throw new Error('This render is too long for the selected quality. Try a shorter MIDI file.');
+  const length=Math.ceil(duration*sampleRate),left=new Float32Array(length),right=new Float32Array(length);
+  const wood=new Float32Array(length),metal=new Float32Array(length);
+  const {analysis,palette,plan}=createRenderPlan(song,options);
+  const brilliance=clamp(options.brightness??palette.brightness,0,1),space=clamp(options.space??palette.space,0,1);
+  const resonance=clamp(options.resonance??.4,0,1),mix=options.mix||{},smart=options.arrangement!==false;
+  const hasSolo=Object.values(mix).some(v=>v.solo),voiceCounts={};
+  let renderedNotes=0;
+  // Closed/pedal hats choke preceding open hats; repeated notes still keep their MIDI timing.
+  const hatTimes=song.notes.filter(n=>n.channel===9&&[42,44].includes(n.pitch)).map(n=>n.start);
+  for(const entry of plan){
+    const {note,index,role,instrument,context,expression:e}=entry;
+    if(note.start>=maxDuration)break;
+    const setting=mix[note.channel]||{};
+    if(setting.mute||(hasSolo&&!setting.solo))continue;
+    const voice=instruments[instrument];
+    const start=Math.floor(note.start*sampleRate);
+    if(instrument==='drums'){
+      let choke=Infinity;
+      if(note.pitch===46){const at=hatTimes.find(t=>t>note.start+.001);if(at!==undefined)choke=at-note.start;}
+      renderDrum(note,{left,right,start,sampleRate,palette,automation:song.automation[note.channel],gain:(setting.gain??1)*palette.balance.percussion,choke});
+    }else{
+      const sustained=isSustained(voice.engine);
+      const hold=Math.min(note.duration,maxDuration-note.start);
+      const tail=voice.release*palette.release*(.55+e.release*.9);
+      const count=Math.min(length-start,Math.ceil((hold+tail)*sampleRate));
+      const noise=rng((index+1)*2654435761+note.pitch*97);
+      const baseHz=440*2**((note.pitch-69)/12),previousHz=context.legatoFrom===null?baseHz:440*2**((context.legatoFrom-69)/12);
+      const linked=sustained&&context.legatoFrom!==null;
+      const glideTime=linked?(.012+e.legato*.03):0;
+      const attack=voice.attack*(.45+e.attack*1.4)*(linked?.35:1);
+      const amp=note.velocity**1.25*voice.level*(setting.gain??1)*.2;
+      const decayTime=voice.decay*(.65+e.decay*.8),releaseFactor=Math.exp(-9/(tail*sampleRate));
+      const attackNoiseFactor=Math.exp(-1/(sampleRate*(.008+e.excitation*.024)));
+      const transientFactor=Math.exp(-1/(sampleRate*(.055+e.excitation*.12)));
+      let tailEnv=1,attackNoise=1,transient=1,noiseLP=0,phase=0,phase2=(note.channel*.137)%1;
+      let state,ai=0,increment=baseHz/sampleRate,volume=0,targetVolume=0,panL=.707,panR=.707,timbre=.5,swell=1;
+      const auto=song.automation[note.channel];while(ai+1<auto.length&&auto[ai+1].time<=note.start)ai++;state=auto[ai];
+      volume=state.volume*state.expression;
+      const ratios=voice.ratios||voice.harmonics.map((_,i)=>i+1);
+      const partials=Float64Array.from(voice.harmonics),partialDecay=Float64Array.from(ratios,r=>Math.exp(-1/(sampleRate*decayTime/(1+(r-1)*.28))));
+      const weights=new Float64Array(ratios.length);
+      let sustainDecay=1;const sustainFactor=Math.exp(-1/(sampleRate*decayTime));
+      const ringSize=voice.engine==='string'?Math.ceil(sampleRate/Math.max(8,Math.min(baseHz,previousHz)))+4:0;
+      const ring=new Float32Array(ringSize);let ringPos=0,ringFilter=0;
+      if(ringSize)for(let i=0;i<ringSize;i++)ring[i]=noise()*(.5+.4*e.excitation)*Math.sin(Math.PI*i/ringSize);
+      const body=voice.body==='metal'?metal:wood;
+      for(let j=0;j<count;j++){
+        const t=j/sampleRate,at=note.start+t;
+        if((j&63)===0){
+          while(ai+1<auto.length&&auto[ai+1].time<=at)state=auto[++ai];
+          const vibrato=sustained?(.005+.12*e.vibrato)*Math.min(1,t*2):.002;
+          const glide=glideTime?Math.min(1,t/glideTime):1;
+          const nominal=previousHz*(1-glide)+baseHz*glide;
+          const hz=clamp(nominal*2**((state.bend+sin(at*(4.6+note.channel*.031))*(vibrato+state.modulation*.25))/12),5,sampleRate*.44);
+          increment=hz/sampleRate;
+          const roleGain=balanceAt(analysis,note.channel,at,role,palette,smart);
+          targetVolume=state.volume*state.expression*roleGain;
+          const pan=role==='bass'&&smart?.5+(state.pan-.5)*.25:state.pan;
+          panL=Math.cos(pan*Math.PI/2);panR=Math.sin(pan*Math.PI/2);
+          timbre=clamp(brilliance*.45+voice.brightness*.25+e.brightness*.3,0,1);
+          if(smart&&(role==='harmony'||role==='texture'))timbre*=.88;
+          swell=sustained?1+(e.swell-.35)*.32*Math.sin(Math.PI*Math.min(1,t/Math.max(.2,hold))):1;
+          for(let h=0;h<ratios.length;h++){
+            const ratio=ratios[h];
+            let weight=ratio*hz<sampleRate*.43?voice.harmonics[h]*Math.pow(.4+timbre*.7,h*.38):0;
+            if(voice.engine==='formant'){
+              const freq=ratio*hz,formant=650+sin(at*.3)*90;
+              weight*=.35+1.2*Math.exp(-(((freq-formant)/330)**2))+.8*Math.exp(-(((freq-1250)/550)**2));
+            }
+            if(voice.engine==='brass')weight*=h?(.3+.7*Math.min(1,t/.09))*(.6+.4*transient):1;
+            weights[h]=weight;
+          }
         }
-        sample *= 0.85 + 0.15 * sin(t * 0.7 + note.pitch * 0.1);
-      } else if (voice.kind === 'air') {
-        lowNoise += (noise() - lowNoise) * 0.09;
-        sample = sin(phase) * 0.9 + lowNoise * 0.12 * b;
-        if (maxHarmonic > 1) sample += sin(phase * 2) * 0.12 * b;
-      } else {
-        const odd = voice.kind === 'reed' || voice.kind === 'lead';
-        for (let h = 1; h <= Math.min(7, maxHarmonic); h++) {
-          if (odd && h % 2 === 0) continue;
-          sample += sin(phase * h) * Math.pow(0.3 + b * 0.55, h - 1) / (voice.kind === 'organ' ? Math.sqrt(h) : h);
+        volume+=(targetVolume-volume)*.003;
+        const attackEnv=Math.min(1,t/Math.max(.001,attack));
+        if(t>hold)tailEnv*=releaseFactor;
+        attackNoise*=attackNoiseFactor;transient*=transientFactor;sustainDecay*=sustainFactor;
+        const env=attackEnv*(2-attackEnv)*tailEnv*swell;
+        let sample=0;
+        if(voice.engine==='fm'){
+          const budget=Math.max(0,(sampleRate*.42/(increment*sampleRate)-1)/(voice.ratio*12));
+          const indexFM=Math.min(budget,voice.index*timbre*(.2+.8*transient)*(.7+e.excitation));
+          sample=sin(phase+indexFM*sin(phase*voice.ratio))*sustainDecay;
+          if(baseHz*3<sampleRate*.42)sample+=sin(phase*3)*.06*timbre*transient;
+        }else if(voice.engine==='string'){
+          const delay=clamp(1/increment-.5,2,ringSize-2);
+          let read=(ringPos-delay+ringSize)%ringSize;const a=Math.floor(read),f=read-a;
+          sample=ring[a]*(1-f)+ring[(a+1)%ringSize]*f;
+          ringFilter+=(sample-ringFilter)*(.45+timbre*.48);
+          ring[ringPos]=ringFilter*Math.exp(-3/(decayTime*Math.max(10,increment*sampleRate)));
+          ringPos=(ringPos+1)%ringSize;
+          sample*=1.6;
+        }else if(voice.engine==='modal'){
+          for(let h=0;h<ratios.length;h++){sample+=sin(phase*ratios[h])*weights[h]*(partials[h]/voice.harmonics[h]);partials[h]*=partialDecay[h];}
+        }else{
+          for(let h=0;h<ratios.length;h++){
+            let wave=sin(phase*ratios[h]);
+            if(voice.detune)wave=(wave+sin(phase2*ratios[h]))*.5;
+            if(voice.engine==='pulse')wave*=.65+.35*sin(.18*at+h*.13);
+            sample+=wave*weights[h];
+          }
+          sample*=sustained?(.82+.18*sustainDecay):sustainDecay;
+          if(voice.engine==='bass')sample*=.75+.25*transient;
         }
-        sample *= 0.8 + 0.2 * decay;
+        if(voice.engine==='air'||voice.engine==='bow'||attackNoise>.001){
+          const raw=noise();noiseLP+=(raw-noiseLP)*(.08+timbre*.22);
+          const high=raw-noiseLP;
+          sample+=noiseLP*(voice.engine==='air'?.1:voice.engine==='bow'?.055:0);
+          sample+=(high*.4+noiseLP*.6)*attackNoise*(.015+.04*e.excitation)*(voice.engine==='string'?0:1);
+        }
+        sample=saturate(sample,(voice.drive||0)+palette.drive)*env*amp*volume;
+        left[start+j]+=sample*panL;right[start+j]+=sample*panR;
+        body[start+j]+=sample*voice.send;
+        phase+=increment;phase2+=increment*(1+(voice.detune||0)*(.6+palette.motion));
       }
-      phase += increment; phase2 += increment * (1 + 0.002 * palette.motion);
-      if (phase > 1000) phase -= 1000;
-      if (phase2 > 1000) phase2 -= 1000;
-      const value = sample * env * gain * smoothedVolume;
-      left[start + j] += value * panL; right[start + j] += value * panR;
     }
-    renderedNotes++;
-    if (ni % 40 === 0) onProgress({ progress: ni / song.notes.length * 0.85, stage: 'Shaping instruments' });
+    voiceCounts[instrument]=(voiceCounts[instrument]||0)+1;renderedNotes++;
+    if(index%40===0)onProgress({progress:index/song.notes.length*.78,stage:'Voicing the arrangement'});
   }
-  onProgress({ progress: 0.87, stage: 'Creating space' });
-  // Four damped feedback delay lines. No impulse recordings or external sound assets.
-  const delays = [0.0371, 0.0437, 0.0531, 0.0617].map(s => new Float32Array(Math.floor(s * sampleRate)));
-  const positions = [0, 0, 0, 0], damp = [0, 0, 0, 0];
-  let peak = 0, energy = 0, dcL = 0, dcR = 0;
-  for (let i = 0; i < length; i++) {
-    const input = (left[i] + right[i]) * 0.5;
-    let wetL = 0, wetR = 0;
-    for (let d = 0; d < 4; d++) {
-      const echo = delays[d][positions[d]];
-      damp[d] += (echo - damp[d]) * (0.18 + brightness * 0.2);
-      delays[d][positions[d]] = input + damp[d] * (0.65 + space * 0.16);
-      positions[d] = (positions[d] + 1) % delays[d].length;
-      if (d & 1) wetR += echo; else wetL += echo;
-    }
-    let l = left[i] + wetL * space * 0.27, r = right[i] + wetR * space * 0.27;
-    dcL += (l - dcL) * 0.0008; dcR += (r - dcR) * 0.0008;
-    l -= dcL; r -= dcR;
-    left[i] = l; right[i] = r;
-    peak = Math.max(peak, Math.abs(l), Math.abs(r)); energy += l * l + r * r;
+  onProgress({progress:.8,stage:'Coupling instrument bodies'});
+  coupleBodies(left,right,wood,metal,analysis.pitchClasses,sampleRate,resonance);
+  onProgress({progress:.88,stage:'Shaping the acoustic space'});
+  room(left,right,sampleRate,space,palette,60/song.bpm);
+  let peak=0,energy=0,dcL=0,dcR=0;
+  const dc=1-Math.exp(-TAU*12/sampleRate);
+  for(let i=0;i<length;i++){
+    dcL+=(left[i]-dcL)*dc;dcR+=(right[i]-dcR)*dc;left[i]-=dcL;right[i]-=dcR;
+    const l=left[i],r=right[i];
+    if(!Number.isFinite(l)||!Number.isFinite(r))throw new Error('The renderer produced invalid audio.');
+    peak=Math.max(peak,Math.abs(l),Math.abs(r));energy+=l*l+r*r;
   }
-  onProgress({ progress: 0.96, stage: 'Balancing the master' });
-  const rms = Math.sqrt(energy / (length * 2));
-  const masterGain = peak ? Math.min(3, 0.88 / peak) : 1;
-  for (let i = 0; i < length; i++) {
-    const fade = Math.min(1, (length - 1 - i) / (sampleRate * 0.08));
-    left[i] *= masterGain * fade; right[i] *= masterGain * fade;
-  }
-  onProgress({ progress: 1, stage: 'Ready to play' });
-  return { left, right, sampleRate, duration, stats: { peak: peak * masterGain, rms: rms * masterGain, renderedNotes } };
+  const masterGain=peak?Math.min(3,.88/peak):1;
+  for(let i=0;i<length;i++){const fade=Math.min(1,(length-1-i)/(sampleRate*.1));left[i]*=masterGain*fade;right[i]*=masterGain*fade;}
+  left[length-1]=0;right[length-1]=0;
+  onProgress({progress:1,stage:'Ready to play'});
+  return {left,right,sampleRate,duration,stats:{peak:peak*masterGain,rms:Math.sqrt(energy/(length*2))*masterGain,renderedNotes,voiceCounts,expressionParameters:expressionModelInfo.parameters}};
 }
 
-function drumDuration(p) {
-  if ([49, 51, 52, 55, 57, 59].includes(p)) return 1.8;
-  if (p === 46) return 0.42;
-  if ([42, 44].includes(p)) return 0.09;
-  if ([35, 36].includes(p)) return 0.36;
-  return 0.28;
-}
-function drumSample(p, t, sr, noise, phase) {
-  if (p === 35 || p === 36) return sin(48 * t + 1.5 * (1 - Math.exp(-t * 35))) * Math.exp(-t * 13) + noise() * Math.exp(-t * 180) * 0.12;
-  if ([38, 40, 39, 37].includes(p)) return noise() * Math.exp(-t * (p === 37 ? 65 : 24)) * 0.65 + sin(t * 175) * Math.exp(-t * 32) * 0.4;
-  if ([42, 44, 46, 49, 51, 52, 55, 57, 59].includes(p)) {
-    const decay = [42, 44].includes(p) ? 65 : p === 46 ? 12 : 4;
-    return (noise() * 0.65 + sin(t * 6137) * sin(t * 4021) * 0.25) * Math.exp(-t * decay) * 0.7;
+// Two common nonlinear soundboards: every overlapping note excites the same state.
+export function coupleBodies(left,right,wood,metal,pitchClasses,sampleRate,amount){
+  if(!amount)return;
+  const pitches=pitchClasses.map((weight,pitch)=>({weight,pitch})).sort((a,b)=>b.weight-a.weight).slice(0,4).map(p=>p.pitch);
+  const modes=[];
+  for(let b=0;b<2;b++)for(let k=0;k<6;k++){
+    const midi=48+pitches[k%4]+(k>=4?12:0), hz=440*2**((midi-69)/12)*(b?1.003+(k%3)*.001:1);
+    const r=Math.exp(-1/(sampleRate*(b?.65:.3)));
+    modes.push({b,a:2*r*Math.cos(TAU*hz/sampleRate),r2:r*r,g:(1-r)*1.7,y1:0,y2:0});
   }
-  const hz = 440 * Math.pow(2, (p - 64) / 12);
-  return (sin(t * hz + 0.35 * (1 - Math.exp(-t * 30))) * 0.8 + noise() * 0.13) * Math.exp(-t * 19);
+  for(let i=0;i<left.length;i++){
+    const inputWood=saturate(wood[i],.7),inputMetal=saturate(metal[i],1.2);let l=0,r=0;
+    for(let k=0;k<modes.length;k++){
+      const m=modes[k],y=m.a*m.y1-m.r2*m.y2+(m.b?inputMetal:inputWood)*m.g;m.y2=m.y1;m.y1=y;
+      l+=y*(k%2?.5:.8);r+=y*(k%2?.8:.5);
+    }
+    left[i]+=l*amount;right[i]+=r*amount;
+  }
+}
+function room(left,right,sr,space,palette,beat){
+  if(!space)return;
+  const times=[.0297,.0371,.0411,.0437,.0531,.0617,.0671,.0713];
+  const lines=times.map(t=>new Float32Array(Math.floor(t*sr))),pos=Array(8).fill(0),damp=Array(8).fill(0);
+  const predelay=new Float32Array(Math.max(1,Math.floor(sr*(.012+space*.025))));let prePos=0;
+  const echoL=new Float32Array(Math.max(1,Math.floor(sr*beat*.75))),echoR=new Float32Array(Math.max(1,Math.floor(sr*beat*1.25)));let epL=0,epR=0;
+  for(let i=0;i<left.length;i++){
+    const dry=(left[i]+right[i])*.5,early=predelay[prePos];predelay[prePos]=dry;prePos=(prePos+1)%predelay.length;
+    let sum=0;for(let d=0;d<8;d++){const value=lines[d][pos[d]];damp[d]+=(value-damp[d])*palette.damping;sum+=damp[d];}
+    let wetL=0,wetR=0;
+    for(let d=0;d<8;d++){
+      lines[d][pos[d]]=early*.4+(sum*.25-damp[d])*palette.feedback;
+      pos[d]=(pos[d]+1)%lines[d].length;
+      if(d&1)wetR+=damp[d]*(d<4?1:-.7);else wetL+=damp[d]*(d<4?1:-.7);
+    }
+    const el=echoL[epL],er=echoR[epR];echoL[epL]=dry+er*.25;echoR[epR]=dry+el*.25;
+    epL=(epL+1)%echoL.length;epR=(epR+1)%echoR.length;
+    left[i]+=space*(wetL*.45+el*palette.delay);right[i]+=space*(wetR*.45+er*palette.delay);
+  }
+}
+function renderDrum(note,{left,right,start,sampleRate:sr,palette,automation,gain,choke}){
+  const p=note.pitch,noise=rng((start+1)^p*7919),machine=palette.kit==='machine',brush=palette.kit==='brush',glass=palette.kit==='glass';
+  const kick=[35,36].includes(p),snare=[38,40].includes(p),clap=p===39,rim=p===37;
+  const hat=[42,44,46].includes(p),cymbal=[49,51,52,53,55,57,59].includes(p),tom=[41,43,45,47,48,50].includes(p);
+  const shaker=[69,70,73,74,82].includes(p),triangle=[80,81].includes(p);
+  const duration=kick?.48:snare?.32:clap?.22:rim?.12:hat?(p===46?.5:.1):cymbal?2.3:triangle?.85:shaker?.17:.42;
+  const count=Math.min(left.length-start,Math.ceil(Math.min(duration,choke+.025)*sr));
+  let ai=0;while(ai+1<automation.length&&automation[ai+1].time<=note.start)ai++;let state=automation[ai];
+  let lp=0,phase=0,volume=state.volume*state.expression;
+  const amp=note.velocity**1.2*gain*.19;
+  const hz=tom?70*2**((p-41)/12):220*2**((p-60)/12);
+  for(let i=0;i<count;i++){
+    const t=i/sr;while(ai+1<automation.length&&automation[ai+1].time<=note.start+t)state=automation[++ai];
+    volume+=(state.volume*state.expression-volume)*.004;
+    const raw=noise();lp+=(raw-lp)*(brush?.1:.35);const high=raw-lp;
+    let value=0;
+    if(kick){phase+=(43+(machine?150:100)*Math.exp(-t*38))/sr;value=sin(phase)*Math.exp(-t*11)+high*Math.exp(-t*150)*.16;}
+    else if(snare){value=(lp*.45+high*(brush?.35:.7))*Math.exp(-t*(brush?16:25))+(sin(t*182)+sin(t*329)*.4)*Math.exp(-t*35)*.3;}
+    else if(clap){const burst=Math.exp(-t*65)+.8*Math.exp(-Math.abs(t-.013)*210)+.6*Math.exp(-Math.abs(t-.027)*190);value=high*burst*.45;}
+    else if(rim)value=(sin(t*970)+sin(t*1530)*.5)*Math.exp(-t*70)*.5;
+    else if(hat||cymbal){
+      const decay=hat?(p===46?10:65):3.3;
+      value=high*(brush?.25:.45);
+      for(const f of [3179,4231,5791,6137,8111])if(f<sr*.42)value+=sin(t*f)*.065;
+      value*=Math.exp(-t*decay)*(glass?1.1:1);
+    }else if(triangle){value=(sin(t*2200)+sin(t*3687)*.4+sin(t*4979)*.2)*Math.exp(-t*(p===80?25:6))*.35;}
+    else if(shaker)value=high*Math.sin(Math.PI*Math.min(1,t/.17))*Math.exp(-t*17)*.7;
+    else{phase+=(hz*(1+.25*Math.exp(-t*28)))/sr;value=(sin(phase)+sin(phase*1.59)*.17)*Math.exp(-t*(tom?12:20))+lp*Math.exp(-t*70)*.12;}
+    const chokeEnv=t>choke?Math.max(0,1-(t-choke)/.025):1;
+    const end=Math.min(1,(count-1-i)/(sr*.008)),attack=Math.min(1,t/.001);
+    value=saturate(value,machine?1.8:.15)*amp*volume*end*attack*chokeEnv;
+    const pan=.5+(state.pan-.5)*.6+((p%5)-2)*.035;
+    left[start+i]+=value*Math.cos(pan*Math.PI/2);right[start+i]+=value*Math.sin(pan*Math.PI/2);
+  }
 }
 
 export function encodeWav({ left, right, sampleRate }) {

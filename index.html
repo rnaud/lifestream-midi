@@ -22,14 +22,18 @@
     </aside>
 
     <main>
-      <header class="topbar"><span class="breadcrumb">THE LISTENING ROOM <span>/</span> <b>Your collection</b></span><div class="engine-label"><span class="signal-bars">▂▄▆</span> Procedural sound engine</div></header>
+      <header class="topbar"><span class="breadcrumb">THE LISTENING ROOM <span>/</span> <b>Your collection</b></span><div class="engine-label"><span class="signal-bars">▂▄▆</span> Synthesis + learned expression</div></header>
       <section class="stage" aria-label="Music visualization">
-        <canvas id="visualizer" aria-label="Animated MIDI notes and luminous landscape"></canvas>
+        <canvas id="visualizer" aria-label="Interactive music visualization. Use the voice buttons below to isolate a part."></canvas>
         <div class="stage-grain"></div>
         <div class="stage-top"><span class="eyebrow">MIDI, REIMAGINED</span><span id="visual-status" class="pill">READY TO EXPLORE</span></div>
         <div class="track-heading"><div class="track-kicker" id="track-kicker">YOUR MIDI · REIMAGINED</div><h1 id="track-title">Your next world</h1><p id="track-description">A familiar world. A different kind of sound.</p></div>
         <div class="stage-bottom"><div class="stage-meta"><span id="note-count">— notes</span><span id="part-count">— voices</span><span id="tempo">— BPM</span></div><span class="stage-caption">SYNTHESIZED FROM SILENCE</span></div>
       </section>
+      <div class="visual-toolbar"><div class="view-switch" role="group" aria-label="Visualization mode"><button data-view="landscape" aria-pressed="true">Landscape</button><button data-view="piano" aria-pressed="false">Piano roll</button></div><span id="section-label">Opening</span><button id="clear-solo" class="text-button" hidden>Hear the ensemble</button></div>
+      <div id="voice-legend" class="voice-legend" role="group" aria-label="Isolate a voice"></div>
+      <div class="section-map-heading"><span>Musical sections <small>estimated from the arrangement</small></span><span id="visual-hint">Select a voice to isolate it on the next render.</span></div>
+      <nav id="sections" class="sections" aria-label="Musical sections"></nav>
 
       <section class="transport" aria-label="Playback controls">
         <div class="transport-main"><button id="previous" class="icon-button skip" aria-label="Previous track">Ⅰ◀</button><button id="play" class="play-button" aria-label="Render and play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button><button id="next" class="icon-button skip" aria-label="Next track">▶Ⅰ</button><button id="loop" class="icon-button loop" aria-label="Loop track" aria-pressed="false">↻</button></div>
@@ -39,26 +43,31 @@
       <div class="progress-line"><div id="render-progress"></div></div>
 
       <section class="workbench">
-        <div class="palette-panel"><div class="section-heading"><h2>The sound palette</h2><span>01 — 03</span></div><p class="section-description">Three colors for the same composition.</p>
+        <div class="palette-panel"><div class="section-heading"><h2>Three interpretations</h2><span>01 — 03</span></div><p class="section-description">Different instruments, articulation, percussion, and space.</p>
           <div class="palettes" role="group" aria-label="Sound palette">
-            <button class="palette selected" data-palette="lifestream" aria-pressed="true"><span class="palette-orb green"></span><span><strong>Lifestream</strong><small>Luminous · organic</small></span><span class="palette-check">✓</span></button>
-            <button class="palette" data-palette="velvet" aria-pressed="false"><span class="palette-orb violet"></span><span><strong>Velvet dusk</strong><small>Warm · intimate</small></span><span class="palette-check">✓</span></button>
-            <button class="palette" data-palette="prism" aria-pressed="false"><span class="palette-orb amber"></span><span><strong>Prism</strong><small>Bright · electric</small></span><span class="palette-check">✓</span></button>
+            <button class="palette selected" data-palette="crystal" aria-pressed="true"><span class="palette-orb green"></span><span><strong>Crystal</strong><small>Glass · silver · luminous air</small></span><span class="palette-check">✓</span></button>
+            <button class="palette" data-palette="industrial" aria-pressed="false"><span class="palette-orb amber"></span><span><strong>Industrial</strong><small>Bronze · iron · machine drums</small></span><span class="palette-check">✓</span></button>
+            <button class="palette" data-palette="nocturne" aria-pressed="false"><span class="palette-orb violet"></span><span><strong>Nocturne</strong><small>Felt · cedar · breathing choir</small></span><span class="palette-check">✓</span></button>
           </div>
         </div>
         <div class="sculpt-panel"><div class="section-heading"><h2>Shape the atmosphere</h2><button id="reset" class="text-button">Reset</button></div><p class="section-description">Small changes. A different feeling.</p>
-          <label class="parameter" for="brightness"><span>Brilliance <output id="brightness-value">68%</output></span><input id="brightness" type="range" min="0" max="1" value="0.68" step="0.01"><small><span>Soft & rounded</span><span>Clear & sparkling</span></small></label>
-          <label class="parameter" for="space"><span>Space <output id="space-value">35%</output></span><input id="space" type="range" min="0" max="1" value="0.35" step="0.01"><small><span>Close</span><span>Expansive</span></small></label>
+          <label class="parameter" for="brightness"><span>Brilliance <output id="brightness-value">70%</output></span><input id="brightness" type="range" min="0" max="1" value="0.7" step="0.01"><small><span>Soft & rounded</span><span>Clear & sparkling</span></small></label>
+          <label class="parameter" for="space"><span>Space <output id="space-value">42%</output></span><input id="space" type="range" min="0" max="1" value="0.42" step="0.01"><small><span>Close</span><span>Expansive</span></small></label>
           <div class="quality-row"><label for="quality">Render quality</label><select id="quality"><option value="32000">Standard · 32 kHz</option><option value="44100">High · 44.1 kHz</option></select></div>
         </div>
       </section>
 
-      <section class="ensemble"><div class="section-heading"><div><h2>Inside the arrangement</h2><p class="section-description">Every part, its own voice. Mix changes apply on the next render.</p></div><button id="export" class="export-button" disabled><span>↓</span> Export WAV</button></div><div id="parts" class="parts"></div></section>
+      <section class="performance-controls" aria-label="Performance and resonance">
+        <div><div class="section-heading"><h2>Let the phrase breathe</h2><span class="model-badge">872 learned parameters</span></div><p class="section-description">A tiny model shapes each note from its musical context.</p><label class="parameter" for="expression"><span>Expression <output id="expression-value">75%</output></span><input id="expression" type="range" min="0" max="1" value="0.75" step="0.01"><small><span>Even</span><span>Expressive</span></small></label></div>
+        <div><div class="section-heading"><h2>A shared instrument body</h2><label class="toggle"><input id="smart-balance" type="checkbox" checked> Smart balance</label></div><p class="section-description">Overlapping notes excite common wood and metal resonators.</p><label class="parameter" for="resonance"><span>Resonance <output id="resonance-value">40%</output></span><input id="resonance" type="range" min="0" max="1" value="0.4" step="0.01"><small><span>Dry body</span><span>Sympathetic ringing</span></small></label></div>
+      </section>
+
+      <section class="ensemble"><div class="section-heading"><div><h2>Inside the arrangement</h2><p class="section-description">Roles follow the music automatically. Override any role or instrument; changes apply on the next render.</p></div><button id="export" class="export-button" disabled><span>↓</span> Export WAV</button></div><div id="parts" class="parts"></div></section>
       <footer><span>NO SAMPLES. JUST POSSIBILITY.</span><button id="about" class="text-button">About this experiment</button></footer>
       <div id="notice" class="notice" hidden role="alert"></div>
     </main>
   </div>
-  <dialog id="about-dialog"><button class="dialog-close icon-button" aria-label="Close">×</button><span class="eyebrow">LIFESTREAM / EXPERIMENT 01</span><h2>A new voice for old worlds.</h2><p>Every sound is generated from oscillators, FM, harmonics, filtered noise, and resonators. No SoundFonts, recorded instruments, or audio samples are loaded.</p><p>This first version is a procedural synthesis baseline. It does not contain a trained neural model yet. The next experiment is to learn expressive control of this engine, and compare the result by listening.</p><p>The imported soundtrack is credited to Nobuo Uematsu. The supplied archive credits various MIDI sequencers and Mirsoft. The bundled MIDI collection is available in this player. Files you import stay in your browser. Device-specific XG/AWE sound banks and SysEx effects are approximated by the custom palette; this is a reinterpretation.</p><div id="midi-warnings"></div><button class="dialog-close export-button">Back to listening</button></dialog>
+  <dialog id="about-dialog"><button class="dialog-close icon-button" aria-label="Close">×</button><span class="eyebrow">LIFESTREAM / EXPERIMENT 02</span><h2>A new voice for old worlds.</h2><p>Nineteen synthesized voices combine vibrating strings, FM, modal overtones, moving formants, and shared resonators. Three percussion treatments are also generated mathematically. No SoundFonts or recorded instruments are loaded.</p><p>An 872-parameter neural controller was trained on 4,096 synthetic articulation examples. It shapes brightness, excitation, attack, release, vibrato, swell, decay, and legato from pitch, velocity, neighboring notes, role, and instrument class. It has not been trained on recordings or human listening preferences, and its measured prediction accuracy is not proof of better musical quality.</p><p>Musical roles and sections are estimates. Smart balance lowers competing accompaniment; manual role and instrument choices take precedence. Visual isolation and sound changes require a new render.</p><p>The soundtrack is credited to Nobuo Uematsu, various MIDI sequencers, and Mirsoft. Imported files stay in your browser. Device-specific sound banks and SysEx effects are approximated by this custom palette.</p><div id="midi-warnings"></div><button class="dialog-close export-button">Back to listening</button></dialog>
   <script type="module" src="./src/app.js"></script>
 </body>
 </html>

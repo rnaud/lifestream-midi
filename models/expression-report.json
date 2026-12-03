@@ -1,0 +1,51 @@
+{
+  "parameters": 872,
+  "trainingExamples": 4096,
+  "validationExamples": 768,
+  "epochs": 100,
+  "seed": 20261203,
+  "initialMSE": 0.09244425513673055,
+  "constantBaselineMSE": 0.02448279312356715,
+  "validationMSE": 0.00011533888420425503,
+  "validationMAE": [
+    0.006272120013158301,
+    0.008360245500598199,
+    0.005427395957371069,
+    0.007090858126387731,
+    0.004810847988727557,
+    0.008370161036021848,
+    0.005953450261850137,
+    0.0058291531250030905
+  ],
+  "source": "Synthetic articulation teacher; no recordings or human preference data",
+  "features": [
+    "pitch",
+    "velocity",
+    "duration",
+    "previousGap",
+    "nextGap",
+    "interval",
+    "density",
+    "phrasePosition",
+    "melody",
+    "bass",
+    "arpeggio",
+    "harmony",
+    "texture",
+    "percussion",
+    "pitchedStrike",
+    "string",
+    "sustained",
+    "noise"
+  ],
+  "outputs": [
+    "brightness",
+    "excitation",
+    "attack",
+    "release",
+    "vibrato",
+    "swell",
+    "decay",
+    "legato"
+  ]
+}
