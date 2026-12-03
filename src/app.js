@@ -287,7 +287,7 @@ function animate(now) {
 }
 requestAnimationFrame(animate);
 try {
-  const response = await fetch(new URL('./library/index.json', document.baseURI));
+  const response = await fetch(new URL('./library/index.json', document.baseURI), { cache: 'no-cache' });
   if (response.ok) library = await response.json();
   const available=Object.keys(collections).filter(id=>id==='imported'||library.some(item=>collectionOf(item)===id));
   $('#collection-select').replaceChildren(...available.map(id=>new Option(collections[id].name,id)));
