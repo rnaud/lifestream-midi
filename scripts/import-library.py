@@ -5,6 +5,8 @@ root = pathlib.Path(__file__).resolve().parents[1]
 archive = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'data/ff7-ost.zip'
 destination = root / 'public/library'
 destination.mkdir(parents=True, exist_ok=True)
+existing = destination / 'index.json'
+other_collections = [item for item in json.loads(existing.read_text()) if item.get('collection')] if existing.exists() else []
 items = []
 with zipfile.ZipFile(archive) as source:
     for name in sorted(source.namelist()):
@@ -23,5 +25,5 @@ with zipfile.ZipFile(archive) as source:
                       'title': order[3].strip() if order else title,
                       'disc': int(order[1]) if order else 0,
                       'number': int(order[2]) if order else 0, 'original': filename})
-(destination / 'index.json').write_text(json.dumps(items, indent=2))
+(destination / 'index.json').write_text(json.dumps(items + other_collections, indent=2))
 print(f'Imported {len(items)} MIDI files into {destination}')

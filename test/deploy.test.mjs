@@ -26,9 +26,11 @@ test('Pages build includes playable soundtrack variants and demo with subpath-sa
     for(const match of source.matchAll(/from ['"](\.\/?[^'"]+)['"]/g)) await readFile(new URL(match[1],module));
   }
   const library = JSON.parse(await readFile(new URL('library/index.json', dist)));
-  assert.equal(library.length, 385); // 384 playable soundtrack files plus the original demo.
+  assert.equal(library.length, 556); // 384 FFVII + 171 OoT + original demo.
+  assert.equal(library.filter(item => item.collection === 'oot').length, 171);
+  assert.equal(new Set(library.map(item=>item.id)).size, library.length);
   assert.equal(library.filter(item => item.variant === 'GM').length, 94);
-  assert.deepEqual([...new Set(library.map(item => item.variant))].sort(), ['AWE', 'Demo', 'GM', 'XG', 'YGM']);
+  assert.deepEqual([...new Set(library.map(item => item.variant))].sort(), ['AWE', 'Arrangements', 'Demo', 'GM', 'Remixes', 'XG', 'YGM']);
   assert.ok(!library.some(item => item.original === 'YGM - Bonus - Ygm079.mid'));
   const files = await readdir(new URL('library/', dist));
   assert.equal(files.length, library.length + 1);

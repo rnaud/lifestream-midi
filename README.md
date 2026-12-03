@@ -4,7 +4,7 @@ A local MIDI listening room with a fully procedural sound engine. The first prot
 
 ## GitHub Pages
 
-The [hosted player](https://rnaud.github.io/lifestream-midi/) includes **384 playable Final Fantasy VII MIDI files** across GM, AWE, XG, and YGM variants, plus **First light**, a short original demo. It opens on the GM version of Prelude. Pick a track and press Play, or use the variant selector to browse another edition. You can also use **Import your MIDI**; imported files remain in browser memory and are not uploaded to GitHub or another service.
+The [hosted player](https://rnaud.github.io/lifestream-midi/) includes **384 playable Final Fantasy VII MIDI files** across GM, AWE, XG, and YGM variants, **171 Ocarina of Time MIDI arrangements and remixes** from [Zelda Dungeon](https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Midis), plus **First light**, a short original demo. It opens on the GM version of Prelude. Use the Collection selector to switch soundtracks, then pick a track and press Play. Zelda opens on Title Theme 1; its variant selector filters Arrangements or Remixes. FFVII retains its GM/AWE/XG/YGM editions. You can also use **Import your MIDI**; imported files remain in browser memory and are not uploaded to GitHub or another service.
 
 Every push to `main` runs tests, builds an allowlisted static bundle, and deploys it using `.github/workflows/pages.yml`. The repository's Pages source must be **GitHub Actions**. `npm run build` writes `dist/`, containing the app, indexed playable soundtrack files, and the original demo. The ZIP archive and rendered recordings remain excluded from both Git and deployment.
 
@@ -70,7 +70,7 @@ npm run inspect
 npm run benchmark
 ```
 
-The 22 tests cover MIDI parsing and the full archive, role changes, connected phrases, piano-roll geometry, trained model validation, all 19 distinct voices, shared-body coupling, percussion choking, determinism, mute/solo, peak limits, WAV encoding, and complete static deployment dependencies.
+The tests cover MIDI parsing and the full archive, role changes, connected phrases, piano-roll geometry, trained model validation, all 19 distinct voices, shared-body coupling, percussion choking, determinism, mute/solo, peak limits, WAV encoding, and complete static deployment dependencies.
 
 The full-song 32 kHz benchmark rendered Prelude in 2.6 seconds, Tifa's Theme in 1.8 seconds, and Opening / Bombing Mission in 2.7 seconds on the development machine. Those are Node measurements, not device guarantees. Generated WAVs and measurements go into ignored `artifacts/`.
 

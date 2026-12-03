@@ -1,3 +1,4 @@
+import { collections, collectionOf, collectionTracks, collectionVariants } from './collections.js';
 import { parseMidi } from './midi.js';
 import { encodeWav } from './synth.js';
 import { instruments, palettes, chooseInstrument } from './instruments.js';
@@ -7,6 +8,7 @@ const $ = s => document.querySelector(s);
 const colors = partColors;
 const visualizer = createVisualizer($('#visualizer'), isolateChannel);
 let viewMode = 'landscape';
+let collection = 'ff7';
 let library = [], imported = [], current = null, song = null, songToken = 0;
 let palette = 'crystal', mix = {}, worker = null, rendered = null, audioBuffer = null;
 let audioContext = null, output = null, source = null, playing = false, offset = 0, startedAt = 0, looping = false;
@@ -17,7 +19,7 @@ function notice(message) { $('#notice').textContent = message; $('#notice').hidd
 function status(message) { $('#render-status').textContent = message; }
 function filteredLibrary() {
   const query = $('#search').value.toLowerCase(), variant = $('#variant').value;
-  return (variant === 'Imported' ? imported : library.filter(s => s.variant === variant)).filter(s => s.title.toLowerCase().includes(query));
+  return collectionTracks(library, imported, collection, variant, query);
 }
 function displayLibrary() {
   const items = filteredLibrary(); $('#library-count').textContent = `${items.length} ${items.length === 1 ? 'piece' : 'pieces'}`;
@@ -25,7 +27,7 @@ function displayLibrary() {
   for (const item of items) {
     if (item.disc !== disc) {
       const heading = document.createElement('div'); heading.className = 'disc-label';
-      heading.textContent = item.disc ? `DISC ${String(item.disc).padStart(2, '0')}` : item.variant === 'Imported' ? 'YOUR MIDI FILES' : item.variant === 'Demo' ? 'ORIGINAL DEMO' : 'BONUS TRACKS';
+      heading.textContent = item.disc ? `DISC ${String(item.disc).padStart(2, '0')}` : item.variant === 'Imported' ? 'YOUR MIDI FILES' : item.variant === 'Demo' ? 'ORIGINAL DEMO' : collectionOf(item) === 'oot' ? 'OCARINA OF TIME' : 'BONUS TRACKS';
       fragment.append(heading); disc = item.disc;
     }
     const b = document.createElement('button'); b.className = 'song' + (current?.id === item.id ? ' active' : '');
@@ -60,8 +62,8 @@ async function loadSong(item) {
     if (token !== songToken) return;
     song = next; song.analysis = analyzeSong(song); current = item; mix = {}; displayLibrary(); renderParts(); renderSections();
     $('#track-title').textContent = item.title;
-    $('#track-kicker').textContent = item.variant === 'Imported' ? 'YOUR MIDI · REIMAGINED' : item.variant === 'Demo' ? 'LIFESTREAM · ORIGINAL DEMO' : `FINAL FANTASY VII · ${item.disc ? `DISC ${String(item.disc).padStart(2, '0')}` : 'BONUS TRACK'} · ${item.variant}`;
-    $('.breadcrumb b').textContent = item.variant === 'Imported' ? 'Your collection' : item.variant === 'Demo' ? 'First light' : 'Final Fantasy VII';
+    $('#track-kicker').textContent = item.variant === 'Imported' ? 'YOUR MIDI · REIMAGINED' : item.variant === 'Demo' ? 'LIFESTREAM · ORIGINAL DEMO' : `${collections[collectionOf(item)].name.toUpperCase()} · ${item.disc ? `DISC ${String(item.disc).padStart(2, '0')} · ` : ''}${item.variant}`;
+    $('.breadcrumb b').textContent = collections[collectionOf(item)].name;
     $('#track-description').textContent = palettes[palette].description;
     $('#note-count').textContent = `${song.notes.length.toLocaleString()} notes`;
     $('#part-count').textContent = `${song.parts.length} parts`;
@@ -194,6 +196,22 @@ $('#loop').onclick = () => { looping = !looping; $('#loop').setAttribute('aria-p
 function adjacent(direction) { const items = filteredLibrary(); if (!items.length) return; const i = items.findIndex(s => s.id === current?.id); loadSong(items[(i + direction + items.length) % items.length]); }
 $('#previous').onclick = () => adjacent(-1); $('#next').onclick = () => adjacent(1);
 $('#search').oninput = displayLibrary; $('#variant').onchange = displayLibrary;
+function configureCollection() {
+  const info=collections[collection];
+  $('#collection-name').textContent=info.name; $('#collection-credit').textContent=info.credit; $('#collection-art').textContent=info.art;
+  $('#collection-source').hidden=!info.source;
+  if(info.source) $('#collection-source').href=info.source;
+  const variants=collectionVariants(collection==='imported'?imported:library,collection);
+  $('#variant').replaceChildren(...variants.map(v=>new Option(v,v)));
+  $('#variant').disabled=variants.length<2;
+  $('#search').value=''; displayLibrary();
+}
+$('#collection-select').onchange = async () => {
+  collection=$('#collection-select').value; configureCollection();
+  const tracks=filteredLibrary();
+  const first=tracks.find(t=>t.title===(collection==='oot'?'Title Theme 1':'Prelude'))||tracks[0];
+  if(first) await loadSong(first);
+};
 document.querySelectorAll('[data-palette]').forEach(b => b.onclick = () => {
   palette = b.dataset.palette;
   document.querySelectorAll('[data-palette]').forEach(x => { x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', String(x === b)); });
@@ -226,7 +244,7 @@ async function importFiles(files) {
       imported.push(item); first ||= item;
     } catch (error) { notice(`${file.name}: ${error.message}`); }
   }
-  if (first) { $('#variant').value = 'Imported'; $('#search').value = ''; await loadSong(first); }
+  if (first) { collection='imported'; $('#collection-select').value=collection; configureCollection(); await loadSong(first); }
 }
 $('#file-input').onchange = async e => { await importFiles([...e.target.files]); e.target.value = ''; };
 let dragDepth = 0;
@@ -271,13 +289,9 @@ requestAnimationFrame(animate);
 try {
   const response = await fetch(new URL('./library/index.json', document.baseURI));
   if (response.ok) library = await response.json();
-  const variants = [...new Set(library.map(item => item.variant))].sort((a, b) => a === 'GM' ? -1 : b === 'GM' ? 1 : a.localeCompare(b));
-  $('#variant').replaceChildren(...[...variants, 'Imported'].map(value => new Option(value, value)));
-  const hasSoundtrack = library.some(item => item.variant === 'GM');
-  $('#collection-name').textContent = hasSoundtrack ? 'Final Fantasy VII' : 'Lifestream sessions';
-  $('#collection-credit').textContent = hasSoundtrack ? 'Nobuo Uematsu · MIDI collection' : 'Original demo · bring your own MIDI';
-  $('#collection-art').textContent = hasSoundtrack ? 'VII' : '◈';
-  displayLibrary();
+  const available=Object.keys(collections).filter(id=>id==='imported'||library.some(item=>collectionOf(item)===id));
+  $('#collection-select').replaceChildren(...available.map(id=>new Option(collections[id].name,id)));
+  collection=available[0]; configureCollection();
   const initial = library.find(s => s.variant === 'GM' && s.title === 'Prelude') || library[0];
   if (initial) await loadSong(initial);
   else { $('#track-title').textContent = 'Your next world'; $('#track-kicker').textContent = 'DROP IN A MIDI FILE'; $('#play').disabled = true; status('Import a MIDI file to begin'); }
