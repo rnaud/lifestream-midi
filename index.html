@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1214">
+  <title>Lifestream — MIDI, reimagined</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230b1819'/%3E%3Cpath d='M10 28L20 8l10 20-10-5z' fill='%23a4efcb'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="library">
+      <a class="brand" href="./" aria-label="Lifestream home"><span class="brand-mark">◈</span> lifestream<span class="version">LAB</span></a>
+      <div class="library-heading"><span>YOUR COLLECTION</span><button id="import-small" class="icon-button" aria-label="Import MIDI">＋</button></div>
+      <div class="collection"><span id="collection-art" class="collection-art">◈</span><span><strong id="collection-name">Your collection</strong><small id="collection-credit">A new world of MIDI</small></span></div>
+      <div class="library-tools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a piece…" aria-label="Search soundtrack"></label><select id="variant" aria-label="MIDI variant"><option>GM</option><option>AWE</option><option>XG</option><option>YGM</option><option>Imported</option></select></div>
+      <div class="list-meta"><span id="library-count">Loading collection</span><span>TRACK</span></div>
+      <nav id="song-list" class="song-list" aria-label="Soundtrack tracks"></nav>
+      <button id="import" class="import-button"><span>＋</span> Import your MIDI <kbd>.mid</kbd></button>
+      <input id="file-input" type="file" accept=".mid,.midi,audio/midi" multiple hidden>
+      <p class="local-note"><span>◇</span> Your files stay on this device.</p>
+    </aside>
+
+    <main>
+      <header class="topbar"><span class="breadcrumb">THE LISTENING ROOM <span>/</span> <b>Your collection</b></span><div class="engine-label"><span class="signal-bars">▂▄▆</span> Procedural sound engine</div></header>
+      <section class="stage" aria-label="Music visualization">
+        <canvas id="visualizer" aria-label="Animated MIDI notes and luminous landscape"></canvas>
+        <div class="stage-grain"></div>
+        <div class="stage-top"><span class="eyebrow">MIDI, REIMAGINED</span><span id="visual-status" class="pill">READY TO EXPLORE</span></div>
+        <div class="track-heading"><div class="track-kicker" id="track-kicker">YOUR MIDI · REIMAGINED</div><h1 id="track-title">Your next world</h1><p id="track-description">A familiar world. A different kind of sound.</p></div>
+        <div class="stage-bottom"><div class="stage-meta"><span id="note-count">— notes</span><span id="part-count">— voices</span><span id="tempo">— BPM</span></div><span class="stage-caption">SYNTHESIZED FROM SILENCE</span></div>
+      </section>
+
+      <section class="transport" aria-label="Playback controls">
+        <div class="transport-main"><button id="previous" class="icon-button skip" aria-label="Previous track">Ⅰ◀</button><button id="play" class="play-button" aria-label="Render and play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button><button id="next" class="icon-button skip" aria-label="Next track">▶Ⅰ</button><button id="loop" class="icon-button loop" aria-label="Loop track" aria-pressed="false">↻</button></div>
+        <div class="timeline"><div class="timeline-track"><canvas id="waveform"></canvas><input id="seek" type="range" min="0" max="100" value="0" step="0.01" aria-label="Seek playback"></div><div class="timeline-labels"><span id="elapsed">0:00</span><span id="render-status" role="status" aria-live="polite">Choose a piece, then press play</span><span id="duration">0:00</span></div></div>
+        <div class="volume"><label for="volume" title="Playback volume">◖))</label><input id="volume" type="range" min="0" max="1" value="0.7" step="0.01" aria-label="Playback volume"></div>
+      </section>
+      <div class="progress-line"><div id="render-progress"></div></div>
+
+      <section class="workbench">
+        <div class="palette-panel"><div class="section-heading"><h2>The sound palette</h2><span>01 — 03</span></div><p class="section-description">Three colors for the same composition.</p>
+          <div class="palettes" role="group" aria-label="Sound palette">
+            <button class="palette selected" data-palette="lifestream" aria-pressed="true"><span class="palette-orb green"></span><span><strong>Lifestream</strong><small>Luminous · organic</small></span><span class="palette-check">✓</span></button>
+            <button class="palette" data-palette="velvet" aria-pressed="false"><span class="palette-orb violet"></span><span><strong>Velvet dusk</strong><small>Warm · intimate</small></span><span class="palette-check">✓</span></button>
+            <button class="palette" data-palette="prism" aria-pressed="false"><span class="palette-orb amber"></span><span><strong>Prism</strong><small>Bright · electric</small></span><span class="palette-check">✓</span></button>
+          </div>
+        </div>
+        <div class="sculpt-panel"><div class="section-heading"><h2>Shape the atmosphere</h2><button id="reset" class="text-button">Reset</button></div><p class="section-description">Small changes. A different feeling.</p>
+          <label class="parameter" for="brightness"><span>Brilliance <output id="brightness-value">68%</output></span><input id="brightness" type="range" min="0" max="1" value="0.68" step="0.01"><small><span>Soft & rounded</span><span>Clear & sparkling</span></small></label>
+          <label class="parameter" for="space"><span>Space <output id="space-value">35%</output></span><input id="space" type="range" min="0" max="1" value="0.35" step="0.01"><small><span>Close</span><span>Expansive</span></small></label>
+          <div class="quality-row"><label for="quality">Render quality</label><select id="quality"><option value="32000">Standard · 32 kHz</option><option value="44100">High · 44.1 kHz</option></select></div>
+        </div>
+      </section>
+
+      <section class="ensemble"><div class="section-heading"><div><h2>Inside the arrangement</h2><p class="section-description">Every part, its own voice. Mix changes apply on the next render.</p></div><button id="export" class="export-button" disabled><span>↓</span> Export WAV</button></div><div id="parts" class="parts"></div></section>
+      <footer><span>NO SAMPLES. JUST POSSIBILITY.</span><button id="about" class="text-button">About this experiment</button></footer>
+      <div id="notice" class="notice" hidden role="alert"></div>
+    </main>
+  </div>
+  <dialog id="about-dialog"><button class="dialog-close icon-button" aria-label="Close">×</button><span class="eyebrow">LIFESTREAM / EXPERIMENT 01</span><h2>A new voice for old worlds.</h2><p>Every sound is generated from oscillators, FM, harmonics, filtered noise, and resonators. No SoundFonts, recorded instruments, or audio samples are loaded.</p><p>This first version is a procedural synthesis baseline. It does not contain a trained neural model yet. The next experiment is to learn expressive control of this engine, and compare the result by listening.</p><p>The imported soundtrack is credited to Nobuo Uematsu. The supplied archive credits various MIDI sequencers and Mirsoft. Files remain local to this project. Device-specific XG/AWE sound banks and SysEx effects are approximated by the custom palette; this is a reinterpretation.</p><div id="midi-warnings"></div><button class="dialog-close export-button">Back to listening</button></dialog>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

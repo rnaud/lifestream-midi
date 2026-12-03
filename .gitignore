@@ -1,0 +1,9 @@
+data/
+public/library/*.mid
+public/library/index.json
+artifacts/
+dist/
+node_modules/
+.env
+.env.*
+.DS_Store
